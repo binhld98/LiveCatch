@@ -15,7 +15,7 @@ type ErrorBoundaryState = {
 }
 
 // Our own boundary: declarative routing has no errorElement. Render errors only, not event handlers or async code.
-class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   state: ErrorBoundaryState = { hasError: false, resetKey: this.props.resetKey }
 
   static getDerivedStateFromError(): Partial<ErrorBoundaryState> {
@@ -44,5 +44,3 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
     return this.state.hasError ? this.props.fallback(this.reset) : this.props.children
   }
 }
-
-export default ErrorBoundary

@@ -9,7 +9,7 @@ type AppSidebarTriggerProps = {
 // Our own trigger, since shadcn's SidebarTrigger always draws the panel icon.
 // Phones get a hamburger that opens the drawer; from 768px up it collapses and expands the rail.
 // Ctrl/Cmd+B does the same, through shadcn's SidebarProvider.
-function AppSidebarTrigger({ className }: AppSidebarTriggerProps) {
+export function AppSidebarTrigger({ className }: AppSidebarTriggerProps) {
   const { isMobile, open, openMobile, toggleSidebar } = useSidebar()
 
   return (
@@ -25,5 +25,3 @@ function AppSidebarTrigger({ className }: AppSidebarTriggerProps) {
     </Button>
   )
 }
-
-export default AppSidebarTrigger

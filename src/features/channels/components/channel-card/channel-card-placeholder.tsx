@@ -1,7 +1,7 @@
 import { Skeleton } from '@/components/ui/skeleton.tsx'
 
 // Mirrors ChannelCard's rows at their heights, so a placeholder is as tall as a real card.
-function ChannelCardPlaceholder() {
+export function ChannelCardPlaceholder() {
   return (
     <div className="flex flex-col gap-3 rounded-xl border bg-card p-4">
       <div className="flex items-center gap-3">
@@ -24,5 +24,3 @@ function ChannelCardPlaceholder() {
     </div>
   )
 }
-
-export default ChannelCardPlaceholder

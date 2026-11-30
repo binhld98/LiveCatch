@@ -21,9 +21,9 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar.tsx'
 import type { NavItem } from './nav-menu-item.tsx'
-import NavMenuItem from './nav-menu-item.tsx'
-import PlanUsage from './plan-usage.tsx'
-import useCloseDrawerOnPick from './use-close-drawer-on-pick.ts'
+import { NavMenuItem } from './nav-menu-item.tsx'
+import { PlanUsage } from './plan-usage.tsx'
+import { useCloseDrawerOnPick } from './use-close-drawer-on-pick.ts'
 
 // Overview matches only `/`. The rest also match their child URLs, once areas have them.
 // Account and Billing live in the user menu, so no link here is active on their pages.
@@ -35,7 +35,7 @@ const navItems: NavItem[] = [
   { label: 'Notifications', to: '/notifications', icon: BellIcon },
 ]
 
-function AppSidebar() {
+export function AppSidebar() {
   const { isMobile } = useSidebar()
   const closeDrawer = useCloseDrawerOnPick()
 
@@ -99,5 +99,3 @@ function AppSidebar() {
     </Sidebar>
   )
 }
-
-export default AppSidebar

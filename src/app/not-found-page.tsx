@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { buttonVariants } from '@/components/ui/button.tsx'
 
 // Rendered by the `*` route, a full page outside the app layout.
-function NotFoundPage() {
+export function NotFoundPage() {
   return (
     <main className="flex min-h-svh items-center justify-center bg-background p-4 text-center">
       <div className="flex max-w-md flex-col items-center gap-6">
@@ -17,5 +17,3 @@ function NotFoundPage() {
     </main>
   )
 }
-
-export default NotFoundPage

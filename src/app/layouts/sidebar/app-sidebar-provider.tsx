@@ -28,7 +28,7 @@ type AppSidebarProviderProps = {
 // Remembers whether the desktop sidebar is expanded or collapsed to the rail, across reloads.
 // shadcn's own sidebar_state cookie still gets written, but nothing reads it.
 // The phone drawer's open state isn't stored, so it always starts closed.
-function AppSidebarProvider({ children }: AppSidebarProviderProps) {
+export function AppSidebarProvider({ children }: AppSidebarProviderProps) {
   const [open, setOpen] = useState(readOpen)
 
   function handleOpenChange(nextOpen: boolean) {
@@ -42,5 +42,3 @@ function AppSidebarProvider({ children }: AppSidebarProviderProps) {
     </SidebarProvider>
   )
 }
-
-export default AppSidebarProvider

@@ -2,8 +2,8 @@ import type { LucideIcon } from 'lucide-react'
 import { ClockIcon, InfoIcon, RadioIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { Channel } from '../../api/channel.ts'
-import LastChecked from './last-checked.tsx'
-import LiveStatusBadge from './live-status-badge.tsx'
+import { LastChecked } from './last-checked.tsx'
+import { LiveStatusBadge } from './live-status-badge.tsx'
 
 const dash = <span className="text-muted-foreground">—</span>
 
@@ -30,7 +30,7 @@ type ChannelCardDetailsProps = {
   channel: Channel
 }
 
-function ChannelCardDetails({ channel }: ChannelCardDetailsProps) {
+export function ChannelCardDetails({ channel }: ChannelCardDetailsProps) {
   const { lastCheckedAt, liveStatus, broadcastTitle } = channel
 
   return (
@@ -51,5 +51,3 @@ function ChannelCardDetails({ channel }: ChannelCardDetailsProps) {
     </dl>
   )
 }
-
-export default ChannelCardDetails

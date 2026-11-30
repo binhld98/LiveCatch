@@ -7,7 +7,7 @@ type PageHeaderProps = {
 }
 
 // Actions sit beside the title on wider screens and wrap below it on phones.
-function PageHeader({ title, description, actions }: PageHeaderProps) {
+export function PageHeader({ title, description, actions }: PageHeaderProps) {
   return (
     <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
       <div className="min-w-0 space-y-1">
@@ -18,5 +18,3 @@ function PageHeader({ title, description, actions }: PageHeaderProps) {
     </header>
   )
 }
-
-export default PageHeader

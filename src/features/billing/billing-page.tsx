@@ -1,7 +1,5 @@
-import PageHeader from '@/components/page-header.tsx'
+import { PageHeader } from '@/components/page-header.tsx'
 
-function BillingPage() {
+export function BillingPage() {
   return <PageHeader title="Billing" />
 }
-
-export default BillingPage

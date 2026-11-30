@@ -6,7 +6,7 @@ type LastCheckedProps = {
 }
 
 // Its own component, so the minute clock re-renders only this text, not the card.
-function LastChecked({ lastCheckedAt }: LastCheckedProps) {
+export function LastChecked({ lastCheckedAt }: LastCheckedProps) {
   const now = useMinuteClock()
 
   return (
@@ -15,5 +15,3 @@ function LastChecked({ lastCheckedAt }: LastCheckedProps) {
     </time>
   )
 }
-
-export default LastChecked

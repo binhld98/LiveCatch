@@ -1,9 +1,9 @@
-import PageHeader from '@/components/page-header.tsx'
+import { PageHeader } from '@/components/page-header.tsx'
 import { useChannels } from './api/use-channels.ts'
-import ChannelGrid from './components/channel-grid.tsx'
-import ChannelGridPlaceholder from './components/channel-grid-placeholder.tsx'
-import LoadFailed from './components/load-failed.tsx'
-import NoChannels from './components/no-channels.tsx'
+import { ChannelGrid } from './components/channel-grid.tsx'
+import { ChannelGridPlaceholder } from './components/channel-grid-placeholder.tsx'
+import { LoadFailed } from './components/load-failed.tsx'
+import { NoChannels } from './components/no-channels.tsx'
 
 // Picks the state from whether there's data, not from the query's status, so a refetch, failed or not,
 // leaves the grid as it was.
@@ -20,7 +20,7 @@ function ChannelsContent() {
   return <ChannelGridPlaceholder />
 }
 
-function ChannelsPage() {
+export function ChannelsPage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader title="Channels" description="Add channels and choose which ones to listen to." />
@@ -28,5 +28,3 @@ function ChannelsPage() {
     </div>
   )
 }
-
-export default ChannelsPage

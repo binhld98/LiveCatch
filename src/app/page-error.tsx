@@ -6,7 +6,7 @@ type PageErrorProps = {
 }
 
 // Shown centered in the content area when a page throws, so the sidebar and top bar keep working.
-function PageError({ onRetry }: PageErrorProps) {
+export function PageError({ onRetry }: PageErrorProps) {
   return (
     <div className="flex flex-1 items-center justify-center text-center">
       <div className="flex max-w-md flex-col items-center gap-6">
@@ -28,5 +28,3 @@ function PageError({ onRetry }: PageErrorProps) {
     </div>
   )
 }
-
-export default PageError

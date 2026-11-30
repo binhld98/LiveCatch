@@ -81,7 +81,7 @@ const toggleItemClassName =
 const rowClassName = 'h-10 justify-start gap-2 px-2 text-sm font-normal'
 
 // A Popover, not a Menu: the Theme and Language button groups don't fit a Menu's arrow-key rows.
-function UserMenu() {
+export function UserMenu() {
   // Placeholders: theming and translation are out of scope, so a choice changes nothing and lasts until reload.
   // The state lives here rather than in the panel, so it survives closing the panel.
   const [theme, setTheme] = useState('system')
@@ -170,5 +170,3 @@ function UserMenu() {
     </Popover>
   )
 }
-
-export default UserMenu

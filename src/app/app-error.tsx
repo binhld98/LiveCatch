@@ -6,7 +6,7 @@ type AppErrorProps = {
 
 // The last resort, when the layout itself throws, shown as a full page. "Go to Overview" is a plain link that
 // reloads the page, because a router link alone wouldn't clear the boundary or rely on a router that may be broken.
-function AppError({ onRetry }: AppErrorProps) {
+export function AppError({ onRetry }: AppErrorProps) {
   return (
     <main className="flex min-h-svh items-center justify-center bg-background p-4 text-center">
       <div className="flex max-w-md flex-col items-center gap-6">
@@ -28,5 +28,3 @@ function AppError({ onRetry }: AppErrorProps) {
     </main>
   )
 }
-
-export default AppError

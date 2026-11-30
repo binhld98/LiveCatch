@@ -1,13 +1,13 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar.tsx'
 import type { Channel } from '../../api/channel.ts'
 import { accountName, channelInitials, platformNames } from '../../lib/channel-identity.ts'
-import ChannelStatusBadge from './channel-status-badge.tsx'
+import { ChannelStatusBadge } from './channel-status-badge.tsx'
 
 type ChannelCardHeaderProps = {
   channel: Channel
 }
 
-function ChannelCardHeader({ channel }: ChannelCardHeaderProps) {
+export function ChannelCardHeader({ channel }: ChannelCardHeaderProps) {
   const account = accountName(channel)
 
   return (
@@ -38,5 +38,3 @@ function ChannelCardHeader({ channel }: ChannelCardHeaderProps) {
     </div>
   )
 }
-
-export default ChannelCardHeader

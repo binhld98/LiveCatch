@@ -1,7 +1,5 @@
-import PageHeader from '@/components/page-header.tsx'
+import { PageHeader } from '@/components/page-header.tsx'
 
-function ExportsPage() {
+export function ExportsPage() {
   return <PageHeader title="Exports" />
 }
-
-export default ExportsPage

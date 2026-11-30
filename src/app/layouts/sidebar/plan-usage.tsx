@@ -6,8 +6,8 @@ import { buttonVariants } from '@/components/ui/button.tsx'
 import { SidebarMenu } from '@/components/ui/sidebar.tsx'
 import type { PlanUsage as PlanUsageData } from '@/features/billing/api/plan-usage.ts'
 import { usePlanUsage } from '@/features/billing/api/use-plan-usage.ts'
-import NavMenuItem from './nav-menu-item.tsx'
-import useCloseDrawerOnPick from './use-close-drawer-on-pick.ts'
+import { NavMenuItem } from './nav-menu-item.tsx'
+import { useCloseDrawerOnPick } from './use-close-drawer-on-pick.ts'
 
 type UsageMeterProps = {
   label: string
@@ -46,7 +46,7 @@ function planName({ plan, isEnded }: PlanUsageData) {
 }
 
 // The card shows in the expanded sidebar and the phone drawer. The rail shows a gauge link instead.
-function PlanUsage() {
+export function PlanUsage() {
   const closeDrawer = useCloseDrawerOnPick()
   const { data: usage } = usePlanUsage()
   const planText = usage && planName(usage)
@@ -87,5 +87,3 @@ function PlanUsage() {
     </>
   )
 }
-
-export default PlanUsage

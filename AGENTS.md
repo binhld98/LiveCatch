@@ -34,6 +34,8 @@ Code in `src/` is grouped by feature. Create a folder when you have a file to pu
 
 A feature can import from another feature's `api/` but from nothing else in it.
 
+Use named exports only, never `export default`, except where a tool requires one, such as `vite.config.ts`.
+
 ## Code Comments
 
 Comment only what the code can't say, such as a reason, a constraint, or surprising library or browser behavior. When code needs a comment to say what it does, rename or rewrite it instead.
