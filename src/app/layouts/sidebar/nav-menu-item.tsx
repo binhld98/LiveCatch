@@ -2,7 +2,7 @@ import type { LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { NavLink, useMatch } from 'react-router'
 import { SidebarMenuButton, SidebarMenuItem, useSidebar } from '@/components/ui/sidebar.tsx'
-import useCloseDrawerOnPick from './use-close-drawer-on-pick.ts'
+import { useCloseDrawerOnPick } from './use-close-drawer-on-pick.ts'
 
 export type NavItem = {
   label: string
@@ -23,7 +23,7 @@ type NavMenuItemProps = NavItem & {
 // the sidebar and the rail, where shadcn's 32px width fits the icon. So icons don't move when the sidebar collapses.
 // shadcn shows the tooltip only in the rail, where the label is hidden. The drawer gets none:
 // there a focused link's hidden tooltip would still open and swallow the Esc that closes the drawer.
-function NavMenuItem({
+export function NavMenuItem({
   label,
   to,
   icon: Icon,
@@ -51,5 +51,3 @@ function NavMenuItem({
     </SidebarMenuItem>
   )
 }
-
-export default NavMenuItem

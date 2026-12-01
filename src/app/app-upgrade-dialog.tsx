@@ -35,7 +35,7 @@ function upgradeText(reason: UpgradeReason) {
  * openUpgradeDialog(reason) shows it, with "Maybe later" and "Upgrade plan".
  */
 // Phone below md, the app's breakpoint: shadcn's 16px from each side, with "Upgrade plan" above "Maybe later".
-function AppUpgradeDialog() {
+export function AppUpgradeDialog() {
   const { reason, open } = useUpgradeDialog()
   const text = reason && upgradeText(reason)
 
@@ -59,5 +59,3 @@ function AppUpgradeDialog() {
     </Dialog>
   )
 }
-
-export default AppUpgradeDialog

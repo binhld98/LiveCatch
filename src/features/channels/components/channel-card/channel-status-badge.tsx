@@ -5,7 +5,7 @@ type ChannelStatusBadgeProps = {
   status: ChannelStatus
 }
 
-function ChannelStatusBadge({ status }: ChannelStatusBadgeProps) {
+export function ChannelStatusBadge({ status }: ChannelStatusBadgeProps) {
   switch (status) {
     case 'stopped':
       return <Badge variant="outline">Stopped</Badge>
@@ -20,5 +20,3 @@ function ChannelStatusBadge({ status }: ChannelStatusBadgeProps) {
       )
   }
 }
-
-export default ChannelStatusBadge

@@ -13,7 +13,7 @@ type ListeningButtonProps = {
   channel: Channel
 }
 
-function ListeningButton({ channel }: ListeningButtonProps) {
+export function ListeningButton({ channel }: ListeningButtonProps) {
   const start = useStartListening()
   const stop = useStopListening()
   const busy = start.isPending || stop.isPending
@@ -49,5 +49,3 @@ function ListeningButton({ channel }: ListeningButtonProps) {
     </Button>
   )
 }
-
-export default ListeningButton

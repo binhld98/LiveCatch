@@ -1,7 +1,5 @@
-import PageHeader from '@/components/page-header.tsx'
+import { PageHeader } from '@/components/page-header.tsx'
 
-function OverviewPage() {
+export function OverviewPage() {
   return <PageHeader title="Overview" />
 }
-
-export default OverviewPage

@@ -1,6 +1,6 @@
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/ui/empty.tsx'
 
-function NoChannels() {
+export function NoChannels() {
   return (
     <Empty className="border">
       <EmptyHeader>
@@ -10,5 +10,3 @@ function NoChannels() {
     </Empty>
   )
 }
-
-export default NoChannels

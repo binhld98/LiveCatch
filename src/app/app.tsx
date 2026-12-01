@@ -1,11 +1,11 @@
 import { Toaster } from '@/components/ui/sonner.tsx'
 import { TooltipProvider } from '@/components/ui/tooltip.tsx'
-import AppError from './app-error.tsx'
-import AppRoutes from './app-routes.tsx'
-import AppUpgradeDialog from './app-upgrade-dialog.tsx'
-import ErrorBoundary from './error-boundary.tsx'
+import { AppError } from './app-error.tsx'
+import { AppRoutes } from './app-routes.tsx'
+import { AppUpgradeDialog } from './app-upgrade-dialog.tsx'
+import { ErrorBoundary } from './error-boundary.tsx'
 
-function App() {
+export function App() {
   return (
     <ErrorBoundary fallback={(reset) => <AppError onRetry={reset} />}>
       <TooltipProvider>
@@ -17,5 +17,3 @@ function App() {
     </ErrorBoundary>
   )
 }
-
-export default App

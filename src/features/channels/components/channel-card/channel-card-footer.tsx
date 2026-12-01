@@ -6,7 +6,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { cn } from '@/lib/utils.ts'
 import type { Channel } from '../../api/channel.ts'
 import { platformNames } from '../../lib/channel-identity.ts'
-import ListeningButton from './listening-button.tsx'
+import { ListeningButton } from './listening-button.tsx'
 
 const iconButtonClassName = 'h-10 w-full'
 
@@ -33,7 +33,7 @@ type ChannelCardFooterProps = {
   channel: Channel
 }
 
-function ChannelCardFooter({ channel }: ChannelCardFooterProps) {
+export function ChannelCardFooter({ channel }: ChannelCardFooterProps) {
   // cn, as in Button: buttonVariants alone keeps the base's transparent border and 32px size.
   const linkClassName = cn(buttonVariants({ variant: 'outline', size: 'icon' }), iconButtonClassName)
 
@@ -83,5 +83,3 @@ function ChannelCardFooter({ channel }: ChannelCardFooterProps) {
     </div>
   )
 }
-
-export default ChannelCardFooter

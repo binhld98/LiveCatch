@@ -5,7 +5,7 @@ type LoadFailedProps = {
   onRetry: () => void
 }
 
-function LoadFailed({ onRetry }: LoadFailedProps) {
+export function LoadFailed({ onRetry }: LoadFailedProps) {
   return (
     <Empty role="alert" className="border">
       <EmptyHeader>
@@ -20,5 +20,3 @@ function LoadFailed({ onRetry }: LoadFailedProps) {
     </Empty>
   )
 }
-
-export default LoadFailed

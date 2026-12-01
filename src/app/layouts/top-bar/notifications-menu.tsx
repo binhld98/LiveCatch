@@ -62,7 +62,7 @@ function NotificationRow({ title, detail, time, unread }: Notification) {
 }
 
 // A Popover at every width. Width and height follow the space Base UI reports, up to 360px and 720px.
-function NotificationsMenu() {
+export function NotificationsMenu() {
   // Controlled, so the link can close the panel. Like the user menu and the drawer, only picking a link closes it.
   const [open, setOpen] = useState(false)
 
@@ -120,5 +120,3 @@ function NotificationsMenu() {
     </Popover>
   )
 }
-
-export default NotificationsMenu

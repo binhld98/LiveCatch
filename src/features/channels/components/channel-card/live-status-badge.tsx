@@ -5,7 +5,7 @@ type LiveStatusBadgeProps = {
   liveStatus: LiveStatus
 }
 
-function LiveStatusBadge({ liveStatus }: LiveStatusBadgeProps) {
+export function LiveStatusBadge({ liveStatus }: LiveStatusBadgeProps) {
   switch (liveStatus) {
     case 'live':
       return <Badge>Live</Badge>
@@ -19,5 +19,3 @@ function LiveStatusBadge({ liveStatus }: LiveStatusBadgeProps) {
       )
   }
 }
-
-export default LiveStatusBadge
