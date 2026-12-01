@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
-import { startListening, stopListening } from '@/fake-api/channels.ts'
+import { startListening, stopListening, stopRecording } from '@/fake-api/channels.ts'
 import { openUpgradeDialog } from '@/hooks/use-upgrade-dialog.ts'
 
 // Each card calls these itself, so the busy state belongs to the card that was pressed. onSuccess returns
@@ -39,6 +39,22 @@ export function useStopListening() {
       ]),
     onError: () => {
       toast("Couldn't stop listening. Try again.")
+    },
+  })
+}
+
+export function useStopRecording() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (channelId: string) => stopRecording(channelId),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['channels'] }),
+        queryClient.invalidateQueries({ queryKey: ['plan-usage'] }),
+      ]),
+    onError: () => {
+      toast("Couldn't stop recording. Try again.")
     },
   })
 }

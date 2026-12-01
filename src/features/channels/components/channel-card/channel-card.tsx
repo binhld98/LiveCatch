@@ -2,17 +2,29 @@ import type { Channel } from '../../api/channel.ts'
 import { ChannelCardDetails } from './channel-card-details.tsx'
 import { ChannelCardFooter } from './channel-card-footer.tsx'
 import { ChannelCardHeader } from './channel-card-header.tsx'
+import { StopRecordingOverlay } from './stop-recording-overlay.tsx'
+
+/** S2-7 adds 'remove'. */
+export type CardOverlayKind = 'stopRecording'
 
 type ChannelCardProps = {
   channel: Channel
+  overlay: CardOverlayKind | null
+  onOverlayChange: (overlay: CardOverlayKind | null) => void
 }
 
-export function ChannelCard({ channel }: ChannelCardProps) {
+export function ChannelCard({ channel, overlay, onOverlayChange }: ChannelCardProps) {
   return (
-    <article className="flex min-w-0 flex-col gap-3 rounded-xl border bg-card p-4 text-card-foreground">
-      <ChannelCardHeader channel={channel} />
-      <ChannelCardDetails channel={channel} />
-      <ChannelCardFooter channel={channel} />
+    <article className="relative min-w-0 overflow-hidden rounded-xl border bg-card text-card-foreground">
+      {/* Inert under an overlay, so Tab skips the blurred controls. */}
+      <div inert={overlay !== null} className={`flex h-full flex-col gap-3 p-4 ${overlay ? 'blur-[3px]' : ''}`}>
+        <ChannelCardHeader channel={channel} />
+        <ChannelCardDetails channel={channel} />
+        <ChannelCardFooter channel={channel} onStopRecording={() => onOverlayChange('stopRecording')} />
+      </div>
+      {overlay === 'stopRecording' && (
+        <StopRecordingOverlay channelId={channel.id} onClose={() => onOverlayChange(null)} />
+      )}
     </article>
   )
 }
