@@ -38,6 +38,7 @@ export const channelsSeed: Channel[] = [
     liveStatus: 'live',
     lastCheckedAt: ago(0.3 * MINUTE),
     broadcastTitle: 'Sourdough from scratch: mixing, folding and shaping two loaves before the weekend market opens',
+    stopReason: null,
     addedAt: ago(1 * DAY),
   },
   {
@@ -51,6 +52,7 @@ export const channelsSeed: Channel[] = [
     liveStatus: 'live',
     lastCheckedAt: ago(1 * MINUTE),
     broadcastTitle: '周末家常菜直播',
+    stopReason: null,
     addedAt: ago(2 * DAY),
   },
   {
@@ -64,6 +66,7 @@ export const channelsSeed: Channel[] = [
     liveStatus: 'notLive',
     lastCheckedAt: ago(2 * MINUTE),
     broadcastTitle: null,
+    stopReason: null,
     addedAt: ago(4 * DAY),
   },
   {
@@ -77,6 +80,7 @@ export const channelsSeed: Channel[] = [
     liveStatus: null,
     lastCheckedAt: null,
     broadcastTitle: null,
+    stopReason: null,
     addedAt: ago(5 * DAY),
   },
   {
@@ -90,6 +94,7 @@ export const channelsSeed: Channel[] = [
     liveStatus: 'unknown',
     lastCheckedAt: ago(47 * MINUTE),
     broadcastTitle: null,
+    stopReason: null,
     addedAt: ago(8 * DAY),
   },
   {
@@ -103,6 +108,7 @@ export const channelsSeed: Channel[] = [
     liveStatus: null,
     lastCheckedAt: null,
     broadcastTitle: null,
+    stopReason: 'hoursRanOut',
     addedAt: ago(11 * DAY),
   },
   {
@@ -116,6 +122,7 @@ export const channelsSeed: Channel[] = [
     liveStatus: null,
     lastCheckedAt: null,
     broadcastTitle: null,
+    stopReason: null,
     addedAt: ago(15 * DAY),
   },
   {
@@ -129,6 +136,7 @@ export const channelsSeed: Channel[] = [
     liveStatus: null,
     lastCheckedAt: null,
     broadcastTitle: null,
+    stopReason: 'trialEnded',
     addedAt: ago(21 * DAY),
   },
   {
@@ -142,6 +150,7 @@ export const channelsSeed: Channel[] = [
     liveStatus: null,
     lastCheckedAt: null,
     broadcastTitle: null,
+    stopReason: 'planEnded',
     addedAt: ago(30 * DAY),
   },
   {
@@ -155,6 +164,7 @@ export const channelsSeed: Channel[] = [
     liveStatus: null,
     lastCheckedAt: null,
     broadcastTitle: null,
+    stopReason: 'planChanged',
     addedAt: ago(44 * DAY),
   },
   {
@@ -168,6 +178,7 @@ export const channelsSeed: Channel[] = [
     liveStatus: 'live',
     lastCheckedAt: ago(0.8 * MINUTE),
     broadcastTitle: '零基础古琴入门第十二课：左手按音与走手音的练习方法，欢迎新同学提问',
+    stopReason: null,
     addedAt: ago(60 * DAY),
   },
   {
@@ -181,6 +192,7 @@ export const channelsSeed: Channel[] = [
     liveStatus: null,
     lastCheckedAt: null,
     broadcastTitle: null,
+    stopReason: null,
     addedAt: ago(0.2 * DAY),
   },
 ]

@@ -67,6 +67,7 @@ export async function startListening(channelId: string): Promise<StartListeningR
       liveStatus: 'notLive',
       lastCheckedAt: new Date().toISOString(),
       broadcastTitle: null,
+      stopReason: null,
     } satisfies Partial<Channel>)
   }
   return { status: 'started', channel: structuredClone(channel) }
@@ -87,6 +88,7 @@ export async function stopListening(channelId: string): Promise<Channel> {
     liveStatus: null,
     lastCheckedAt: null,
     broadcastTitle: null,
+    stopReason: null,
   } satisfies Partial<Channel>)
   return structuredClone(channel)
 }

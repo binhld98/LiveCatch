@@ -1,11 +1,18 @@
 import type { LucideIcon } from 'lucide-react'
 import { ClockIcon, InfoIcon, RadioIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
-import type { Channel } from '../../api/channel.ts'
+import type { Channel, StopReason } from '../../api/channel.ts'
 import { LastChecked } from './last-checked.tsx'
 import { LiveStatusBadge } from './live-status-badge.tsx'
 
 const dash = <span className="text-muted-foreground">—</span>
+
+const stopReasonText: Record<StopReason, string> = {
+  hoursRanOut: 'Recording hours ran out',
+  trialEnded: 'Your trial ended',
+  planEnded: 'Your plan ended',
+  planChanged: 'Your plan changed',
+}
 
 type DetailLineProps = {
   // Read by screen readers in place of the icon.
@@ -31,7 +38,7 @@ type ChannelCardDetailsProps = {
 }
 
 export function ChannelCardDetails({ channel }: ChannelCardDetailsProps) {
-  const { lastCheckedAt, liveStatus, broadcastTitle } = channel
+  const { lastCheckedAt, liveStatus, broadcastTitle, stopReason } = channel
 
   return (
     <dl className="flex flex-col gap-2 rounded-lg border px-3 py-2.5 text-sm">
@@ -44,9 +51,8 @@ export function ChannelCardDetails({ channel }: ChannelCardDetailsProps) {
       <DetailLine label="Broadcast title" icon={RadioIcon}>
         {broadcastTitle === null ? dash : <span className="min-w-0 truncate">{broadcastTitle}</span>}
       </DetailLine>
-      {/* Always a dash until S2-5 adds the reasons the app stops a channel. */}
       <DetailLine label="System message" icon={InfoIcon}>
-        {dash}
+        {stopReason === null ? dash : <span className="min-w-0 truncate">{stopReasonText[stopReason]}</span>}
       </DetailLine>
     </dl>
   )

@@ -16,6 +16,7 @@ function createDb() {
         liveStatus: 'notLive',
         lastCheckedAt: new Date().toISOString(),
         broadcastTitle: null,
+        stopReason: null,
       } satisfies Partial<Channel>)
     }
   }
@@ -23,16 +24,19 @@ function createDb() {
     plan.hoursUsed = plan.hoursTotal
   }
   if (isScenarioOn('plan.trial-ended') || isScenarioOn('plan.plan-ended')) {
-    if (isScenarioOn('plan.trial-ended')) {
+    const isTrial = isScenarioOn('plan.trial-ended')
+    if (isTrial) {
       plan.plan = 'trial'
     }
     Object.assign(plan, { isEnded: true, listenerLimit: 0, hoursUsed: 0, hoursTotal: 0 })
-    for (const channel of channels) {
+    // Channels already stopped keep their reason, or none if the user stopped them.
+    for (const channel of channels.filter(({ status }) => status !== 'stopped')) {
       Object.assign(channel, {
         status: 'stopped',
         liveStatus: null,
         lastCheckedAt: null,
         broadcastTitle: null,
+        stopReason: isTrial ? 'trialEnded' : 'planEnded',
       } satisfies Partial<Channel>)
     }
   }
