@@ -4,6 +4,8 @@ export type ChannelStatus = 'stopped' | 'listening' | 'recording'
 
 export type LiveStatus = 'live' | 'notLive' | 'unknown'
 
+export type StopReason = 'hoursRanOut' | 'trialEnded' | 'planEnded' | 'planChanged'
+
 export type Channel = {
   id: string
   platform: Platform
@@ -20,6 +22,8 @@ export type Channel = {
   lastCheckedAt: string | null
   // The running broadcast's title. Null when there is no broadcast, or it has no title.
   broadcastTitle: string | null
+  // Why the app turned listening off. Null unless the channel is stopped and the app, not the user, stopped it.
+  stopReason: StopReason | null
   addedAt: string
 }
 
