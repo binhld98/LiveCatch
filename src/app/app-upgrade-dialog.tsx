@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+
 import { Button, buttonVariants } from '@/components/ui/button.tsx'
 import {
   Dialog,
@@ -9,7 +10,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog.tsx'
-import { useUpgradeDialog, closeUpgradeDialog, type UpgradeReason } from '@/hooks/use-upgrade-dialog.ts'
+import {
+  useUpgradeDialog,
+  closeUpgradeDialog,
+  type UpgradeReason,
+} from '@/hooks/use-upgrade-dialog.ts'
 
 function upgradeText(reason: UpgradeReason) {
   switch (reason) {
@@ -47,7 +52,9 @@ export function AppUpgradeDialog() {
           <DialogDescription>{text?.body}</DialogDescription>
         </DialogHeader>
         <DialogFooter className="sm:flex-col-reverse md:flex-row">
-          <DialogClose render={<Button variant="outline" className="h-10" />}>Maybe later</DialogClose>
+          <DialogClose render={<Button variant="outline" className="h-10" />}>
+            Maybe later
+          </DialogClose>
           <DialogClose
             nativeButton={false}
             render={<Link to="/billing" className={buttonVariants({ className: 'h-10' })} />}

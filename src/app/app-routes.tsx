@@ -1,6 +1,5 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router'
-import { AppLayout } from './layouts/app-layout.tsx'
-import { NotFoundPage } from './not-found-page.tsx'
+
 import { AccountPage } from '@/features/account/account-page.tsx'
 import { BillingPage } from '@/features/billing/billing-page.tsx'
 import { ChannelsPage } from '@/features/channels/channels-page.tsx'
@@ -8,6 +7,9 @@ import { ExportsPage } from '@/features/exports/exports-page.tsx'
 import { NotificationsPage } from '@/features/notifications/notifications-page.tsx'
 import { OverviewPage } from '@/features/overview/overview-page.tsx'
 import { RecordingsPage } from '@/features/recordings/recordings-page.tsx'
+
+import { AppLayout } from './layouts/app-layout.tsx'
+import { NotFoundPage } from './not-found-page.tsx'
 
 export function AppRoutes() {
   const { pathname, search, hash } = useLocation()

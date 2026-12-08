@@ -3,6 +3,7 @@ import type {
   ListeningRefusalCode,
   StartListeningResult,
 } from '@/features/channels/api/listening.ts'
+
 import { countListeners, db } from './db.ts'
 import { latency } from './network.ts'
 import { isScenarioOn } from './scenarios.ts'
@@ -16,7 +17,10 @@ let listedOnce = false
 /** Newest added first. */
 export async function listChannels(): Promise<ChannelList> {
   await latency()
-  if (isScenarioOn('channels.loading-fails') || (isScenarioOn('channels.reloading-fails') && listedOnce)) {
+  if (
+    isScenarioOn('channels.loading-fails') ||
+    (isScenarioOn('channels.reloading-fails') && listedOnce)
+  ) {
     // Logged because a failed refetch leaves the page as it was.
     console.info('Fake API: listChannels failed.')
     fail('listChannels failed')

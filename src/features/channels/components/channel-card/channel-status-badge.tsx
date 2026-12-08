@@ -1,4 +1,5 @@
 import { Badge } from '@/components/ui/badge.tsx'
+
 import type { ChannelStatus } from '../../api/channel.ts'
 
 type ChannelStatusBadgeProps = {

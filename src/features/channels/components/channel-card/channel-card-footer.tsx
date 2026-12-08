@@ -1,9 +1,11 @@
 import { ExternalLinkIcon, TrashIcon, VideoIcon } from 'lucide-react'
 import type { ReactElement, ReactNode } from 'react'
 import { Link } from 'react-router'
+
 import { Button, buttonVariants } from '@/components/ui/button.tsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip.tsx'
 import { cn } from '@/lib/utils.ts'
+
 import type { Channel } from '../../api/channel.ts'
 import { platformNames } from '../../lib/channel-identity.ts'
 import { ListeningButton } from './listening-button.tsx'
@@ -36,7 +38,10 @@ type ChannelCardFooterProps = {
 
 export function ChannelCardFooter({ channel, onStopRecording }: ChannelCardFooterProps) {
   // cn, as in Button: buttonVariants alone keeps the base's transparent border and 32px size.
-  const linkClassName = cn(buttonVariants({ variant: 'outline', size: 'icon' }), iconButtonClassName)
+  const linkClassName = cn(
+    buttonVariants({ variant: 'outline', size: 'icon' }),
+    iconButtonClassName,
+  )
 
   return (
     <div className="grid grid-cols-2 gap-2">

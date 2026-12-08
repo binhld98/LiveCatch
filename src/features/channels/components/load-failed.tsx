@@ -1,5 +1,11 @@
 import { Button } from '@/components/ui/button.tsx'
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/ui/empty.tsx'
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from '@/components/ui/empty.tsx'
 
 type LoadFailedProps = {
   onRetry: () => void

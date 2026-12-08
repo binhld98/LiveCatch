@@ -37,7 +37,8 @@ export const channelsSeed: Channel[] = [
     status: 'recording',
     liveStatus: 'live',
     lastCheckedAt: ago(0.3 * MINUTE),
-    broadcastTitle: 'Sourdough from scratch: mixing, folding and shaping two loaves before the weekend market opens',
+    broadcastTitle:
+      'Sourdough from scratch: mixing, folding and shaping two loaves before the weekend market opens',
     stopReason: null,
     addedAt: ago(1 * DAY),
   },

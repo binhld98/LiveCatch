@@ -20,12 +20,12 @@ The development server runs at <http://localhost:8484>.
 
 ## Scripts
 
-| Script | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite development server on port 8484 |
-| `npm run build` | Type-check with `tsc -b` and build production assets into `dist/` |
-| `npm run preview` | Serve the production build locally |
-| `npm run lint` | Lint the source with oxlint |
+| Script            | Description                                                       |
+| ----------------- | ----------------------------------------------------------------- |
+| `npm run dev`     | Start the Vite development server on port 8484                    |
+| `npm run build`   | Type-check with `tsc -b` and build production assets into `dist/` |
+| `npm run preview` | Serve the production build locally                                |
+| `npm run lint`    | Lint the source with oxlint                                       |
 
 ## UI components
 

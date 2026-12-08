@@ -1,5 +1,6 @@
 import { Toaster } from '@/components/ui/sonner.tsx'
 import { TooltipProvider } from '@/components/ui/tooltip.tsx'
+
 import { AppError } from './app-error.tsx'
 import { AppRoutes } from './app-routes.tsx'
 import { AppUpgradeDialog } from './app-upgrade-dialog.tsx'

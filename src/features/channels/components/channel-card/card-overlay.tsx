@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
+
 import { Button } from '@/components/ui/button.tsx'
 import { Spinner } from '@/components/ui/spinner.tsx'
 
@@ -16,7 +17,14 @@ type CardOverlayProps = {
  * A confirmation that covers its card, which ChannelCard blurs beneath it. Not modal: the rest of the grid
  * stays usable, so Escape works only while focus is inside.
  */
-export function CardOverlay({ title, description, confirmLabel, busy, onConfirm, onCancel }: CardOverlayProps) {
+export function CardOverlay({
+  title,
+  description,
+  confirmLabel,
+  busy,
+  onConfirm,
+  onCancel,
+}: CardOverlayProps) {
   const titleId = useId()
   const descriptionId = useId()
   const cancelRef = useRef<HTMLButtonElement>(null)
@@ -59,7 +67,7 @@ export function CardOverlay({ title, description, confirmLabel, busy, onConfirm,
         {/* Focusable while busy, as in ListeningButton. */}
         <Button
           variant="destructive"
-          className="h-10 flex-1 bg-destructive text-white hover:bg-destructive/90 data-disabled:opacity-50 dark:bg-destructive dark:hover:bg-destructive/90"
+          className="h-10 flex-1 bg-destructive text-white hover:bg-destructive/90 dark:bg-destructive dark:hover:bg-destructive/90 data-disabled:opacity-50"
           disabled={busy}
           focusableWhenDisabled
           onClick={onConfirm}
@@ -67,7 +75,13 @@ export function CardOverlay({ title, description, confirmLabel, busy, onConfirm,
           {busy && <Spinner aria-hidden="true" />}
           {confirmLabel}
         </Button>
-        <Button ref={cancelRef} variant="outline" className="h-10 flex-1" disabled={busy} onClick={onCancel}>
+        <Button
+          ref={cancelRef}
+          variant="outline"
+          className="h-10 flex-1"
+          disabled={busy}
+          onClick={onCancel}
+        >
           Cancel
         </Button>
       </div>

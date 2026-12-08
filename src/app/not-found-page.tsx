@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+
 import { buttonVariants } from '@/components/ui/button.tsx'
 
 // Rendered by the `*` route, a full page outside the app layout.
