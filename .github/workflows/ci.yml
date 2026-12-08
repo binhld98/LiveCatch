@@ -24,7 +24,12 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run check
+      # The same checks as `npm run check`, one step each so a failure names its check.
+      - run: npm run check-format
+      - run: npm run lint
+      - run: npm run check-types
+      - run: npm run test
+      - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
       # Pages has no SPA fallback: serve the app for unknown paths so deep links work.
