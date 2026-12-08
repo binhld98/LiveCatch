@@ -41,6 +41,7 @@ export function CardOverlay({ title, description, confirmLabel, busy, onConfirm,
   }
 
   return (
+    // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- a dialog handles Escape on its container
     <div
       role="alertdialog"
       aria-labelledby={titleId}
