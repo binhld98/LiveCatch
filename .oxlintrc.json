@@ -4,7 +4,8 @@
     "react",
     "typescript",
     "oxc",
-    "import"
+    "import",
+    "jsx-a11y"
   ],
   "rules": {
     "react/rules-of-hooks": "error",
@@ -21,6 +22,14 @@
       ],
       "rules": {
         "import/no-default-export": "off"
+      }
+    },
+    {
+      "files": [
+        "src/components/ui/**"
+      ],
+      "rules": {
+        "jsx-a11y/prefer-tag-over-role": "off"
       }
     }
   ]

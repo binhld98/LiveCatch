@@ -45,6 +45,7 @@ export function ChannelCardFooter({ channel, onStopRecording }: ChannelCardFoote
         <IconAction
           label={`Open on ${platformNames[channel.platform]}`}
           render={
+            // oxlint-disable-next-line jsx-a11y/control-has-associated-label -- TooltipTrigger adds the label and icon
             <a
               href={channel.profileUrl}
               target="_blank"
