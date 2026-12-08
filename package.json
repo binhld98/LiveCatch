@@ -5,14 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "format": "oxfmt",
-    "format:check": "oxfmt --check",
+    "check-format": "oxfmt --check",
     "check-types": "tsc -b",
     "test": "vitest run --passWithNoTests",
-    "check": "npm run format:check && npm run lint && npm run check-types && npm run test && npm run build"
+    "check": "npm run check-format && npm run lint && npm run check-types && npm run test && npm run build"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
