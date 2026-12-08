@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+
 import { Button, buttonVariants } from '@/components/ui/button.tsx'
 
 type PageErrorProps = {
@@ -11,7 +12,9 @@ export function PageError({ onRetry }: PageErrorProps) {
     <div className="flex flex-1 items-center justify-center text-center">
       <div className="flex max-w-md flex-col items-center gap-6">
         <div className="space-y-1">
-          <h1 className="font-heading text-2xl font-semibold tracking-tight">Something went wrong 😟</h1>
+          <h1 className="font-heading text-2xl font-semibold tracking-tight">
+            Something went wrong 😟
+          </h1>
           <p className="text-sm text-muted-foreground">
             This page hit an error. Try again, or go back to Overview.
           </p>

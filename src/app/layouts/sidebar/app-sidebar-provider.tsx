@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useState } from 'react'
+
 import { SidebarProvider } from '@/components/ui/sidebar.tsx'
 
 const storageKey = 'livecatch:sidebar-open'

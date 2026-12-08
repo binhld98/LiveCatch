@@ -1,4 +1,5 @@
 import { MenuIcon, PanelLeftIcon } from 'lucide-react'
+
 import { Button } from '@/components/ui/button.tsx'
 import { useSidebar } from '@/components/ui/sidebar.tsx'
 

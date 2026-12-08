@@ -1,13 +1,9 @@
 import { BellIcon } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
+
 import { Button } from '@/components/ui/button.tsx'
-import {
-  Popover,
-  PopoverContent,
-  PopoverTitle,
-  PopoverTrigger,
-} from '@/components/ui/popover.tsx'
+import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '@/components/ui/popover.tsx'
 
 type Notification = {
   id: number
@@ -19,18 +15,90 @@ type Notification = {
 
 // Placeholders until the app has notification data. The first three are unread.
 const notifications: Notification[] = [
-  { id: 1, title: 'A channel you follow went live and its recording has started automatically', detail: 'Recording started automatically', time: '2m ago', unread: true },
-  { id: 2, title: 'Recording ready', detail: 'Your recording is ready to watch and download', time: '1h ago', unread: true },
-  { id: 3, title: 'Recording failed', detail: 'The stream ended before the recording could start', time: '3h ago', unread: true },
-  { id: 4, title: 'Channel went live', detail: 'Recording started automatically', time: '5h ago', unread: false },
-  { id: 5, title: 'Recording ready', detail: 'Your recording is ready to watch and download', time: '8h ago', unread: false },
-  { id: 6, title: 'Channel went live', detail: 'Recording started automatically', time: 'Yesterday', unread: false },
-  { id: 7, title: 'Recording ready', detail: 'Your recording is ready to watch and download', time: 'Yesterday', unread: false },
-  { id: 8, title: 'Export finished', detail: 'Your export is ready to download', time: '2 days ago', unread: false },
-  { id: 9, title: 'Channel went live', detail: 'Recording started automatically', time: '2 days ago', unread: false },
-  { id: 10, title: 'Recording ready', detail: 'Your recording is ready to watch and download', time: '3 days ago', unread: false },
-  { id: 11, title: 'Channel went live', detail: 'Recording started automatically', time: '4 days ago', unread: false },
-  { id: 12, title: 'Recording ready', detail: 'Your recording is ready to watch and download', time: '5 days ago', unread: false },
+  {
+    id: 1,
+    title: 'A channel you follow went live and its recording has started automatically',
+    detail: 'Recording started automatically',
+    time: '2m ago',
+    unread: true,
+  },
+  {
+    id: 2,
+    title: 'Recording ready',
+    detail: 'Your recording is ready to watch and download',
+    time: '1h ago',
+    unread: true,
+  },
+  {
+    id: 3,
+    title: 'Recording failed',
+    detail: 'The stream ended before the recording could start',
+    time: '3h ago',
+    unread: true,
+  },
+  {
+    id: 4,
+    title: 'Channel went live',
+    detail: 'Recording started automatically',
+    time: '5h ago',
+    unread: false,
+  },
+  {
+    id: 5,
+    title: 'Recording ready',
+    detail: 'Your recording is ready to watch and download',
+    time: '8h ago',
+    unread: false,
+  },
+  {
+    id: 6,
+    title: 'Channel went live',
+    detail: 'Recording started automatically',
+    time: 'Yesterday',
+    unread: false,
+  },
+  {
+    id: 7,
+    title: 'Recording ready',
+    detail: 'Your recording is ready to watch and download',
+    time: 'Yesterday',
+    unread: false,
+  },
+  {
+    id: 8,
+    title: 'Export finished',
+    detail: 'Your export is ready to download',
+    time: '2 days ago',
+    unread: false,
+  },
+  {
+    id: 9,
+    title: 'Channel went live',
+    detail: 'Recording started automatically',
+    time: '2 days ago',
+    unread: false,
+  },
+  {
+    id: 10,
+    title: 'Recording ready',
+    detail: 'Your recording is ready to watch and download',
+    time: '3 days ago',
+    unread: false,
+  },
+  {
+    id: 11,
+    title: 'Channel went live',
+    detail: 'Recording started automatically',
+    time: '4 days ago',
+    unread: false,
+  },
+  {
+    id: 12,
+    title: 'Recording ready',
+    detail: 'Your recording is ready to watch and download',
+    time: '5 days ago',
+    unread: false,
+  },
 ]
 
 const unreadCount = notifications.filter((notification) => notification.unread).length

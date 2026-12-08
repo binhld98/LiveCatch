@@ -17,10 +17,16 @@ export function ChannelCard({ channel, overlay, onOverlayChange }: ChannelCardPr
   return (
     <article className="relative min-w-0 overflow-hidden rounded-xl border bg-card text-card-foreground">
       {/* Inert under an overlay, so Tab skips the blurred controls. */}
-      <div inert={overlay !== null} className={`flex h-full flex-col gap-3 p-4 ${overlay ? 'blur-[3px]' : ''}`}>
+      <div
+        inert={overlay !== null}
+        className={`flex h-full flex-col gap-3 p-4 ${overlay ? 'blur-[3px]' : ''}`}
+      >
         <ChannelCardHeader channel={channel} />
         <ChannelCardDetails channel={channel} />
-        <ChannelCardFooter channel={channel} onStopRecording={() => onOverlayChange('stopRecording')} />
+        <ChannelCardFooter
+          channel={channel}
+          onStopRecording={() => onOverlayChange('stopRecording')}
+        />
       </div>
       {overlay === 'stopRecording' && (
         <StopRecordingOverlay channelId={channel.id} onClose={() => onOverlayChange(null)} />

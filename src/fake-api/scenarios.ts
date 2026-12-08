@@ -9,7 +9,8 @@ const scenarios = {
   'channels.start-listening-fails': 'Starting listening always fails.',
   'channels.stop-listening-fails': 'Stopping listening always fails.',
   'channels.stop-recording-fails': 'Stopping a recording always fails.',
-  'plan.listener-limit-reached': 'Every listener on the plan is in use, until a channel stops listening.',
+  'plan.listener-limit-reached':
+    'Every listener on the plan is in use, until a channel stops listening.',
   'plan.no-hours-left': 'The plan has used all its recording hours.',
   'plan.trial-ended': 'The free trial has ended.',
   'plan.plan-ended': 'The Pro plan has ended.',
@@ -59,7 +60,9 @@ function readScenarios() {
     if (isScenario(name)) {
       active.add(name)
     } else {
-      console.warn(`Unknown scenario "${name}". Known scenarios: ${Object.keys(scenarios).join(', ')}.`)
+      console.warn(
+        `Unknown scenario "${name}". Known scenarios: ${Object.keys(scenarios).join(', ')}.`,
+      )
     }
   }
   for (const name of active) {

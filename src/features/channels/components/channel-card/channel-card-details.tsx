@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react'
 import { ClockIcon, InfoIcon, RadioIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
+
 import type { Channel, StopReason } from '../../api/channel.ts'
 import { LastChecked } from './last-checked.tsx'
 import { LiveStatusBadge } from './live-status-badge.tsx'
@@ -49,10 +50,18 @@ export function ChannelCardDetails({ channel }: ChannelCardDetailsProps) {
         {liveStatus !== null && <LiveStatusBadge liveStatus={liveStatus} />}
       </DetailLine>
       <DetailLine label="Broadcast title" icon={RadioIcon}>
-        {broadcastTitle === null ? dash : <span className="min-w-0 truncate">{broadcastTitle}</span>}
+        {broadcastTitle === null ? (
+          dash
+        ) : (
+          <span className="min-w-0 truncate">{broadcastTitle}</span>
+        )}
       </DetailLine>
       <DetailLine label="System message" icon={InfoIcon}>
-        {stopReason === null ? dash : <span className="min-w-0 truncate">{stopReasonText[stopReason]}</span>}
+        {stopReason === null ? (
+          dash
+        ) : (
+          <span className="min-w-0 truncate">{stopReasonText[stopReason]}</span>
+        )}
       </DetailLine>
     </dl>
   )

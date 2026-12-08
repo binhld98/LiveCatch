@@ -1,4 +1,5 @@
 import type { Channel } from '@/features/channels/api/channel.ts'
+
 import { isScenarioOn } from './scenarios.ts'
 import { channelsSeed, planSeed } from './seed.ts'
 

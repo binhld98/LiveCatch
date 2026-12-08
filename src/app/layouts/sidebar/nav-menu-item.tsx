@@ -1,7 +1,9 @@
 import type { LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { NavLink, useMatch } from 'react-router'
+
 import { SidebarMenuButton, SidebarMenuItem, useSidebar } from '@/components/ui/sidebar.tsx'
+
 import { useCloseDrawerOnPick } from './use-close-drawer-on-pick.ts'
 
 export type NavItem = {
@@ -39,7 +41,7 @@ export function NavMenuItem({
     <SidebarMenuItem>
       <SidebarMenuButton
         isActive={isActive}
-        className="h-10 p-1.5 text-base data-active:font-semibold group-data-[collapsible=icon]:h-10! group-data-[collapsible=icon]:p-1.5! [&_svg]:size-5"
+        className="h-10 p-1.5 text-base group-data-[collapsible=icon]:h-10! group-data-[collapsible=icon]:p-1.5! data-active:font-semibold [&_svg]:size-5"
         tooltip={isMobile ? undefined : { children: tooltip }}
         aria-label={ariaLabel}
         render={<NavLink to={to} end={end} />}

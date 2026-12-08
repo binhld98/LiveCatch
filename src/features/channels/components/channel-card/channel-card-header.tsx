@@ -1,4 +1,5 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar.tsx'
+
 import type { Channel } from '../../api/channel.ts'
 import { accountName, channelInitials, platformNames } from '../../lib/channel-identity.ts'
 import { ChannelStatusBadge } from './channel-status-badge.tsx'
@@ -20,9 +21,7 @@ export function ChannelCardHeader({ channel }: ChannelCardHeaderProps) {
         </AvatarFallback>
       </Avatar>
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <h2 className="truncate font-semibold">
-          {channel.name}
-        </h2>
+        <h2 className="truncate font-semibold">{channel.name}</h2>
         {/* Only the account name is cut off, so the platform always shows. */}
         <p className="flex text-sm text-muted-foreground">
           {account !== null && (

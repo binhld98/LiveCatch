@@ -1,7 +1,7 @@
 {
   "name": "livecatch",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,7 +12,7 @@
     "format:check": "oxfmt --check",
     "check-types": "tsc -b",
     "test": "vitest run --passWithNoTests",
-    "check": "npm run lint && npm run check-types && npm run test && npm run build"
+    "check": "npm run format:check && npm run lint && npm run check-types && npm run test && npm run build"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

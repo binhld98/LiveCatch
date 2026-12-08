@@ -1,8 +1,9 @@
 import { Outlet, useLocation } from 'react-router'
+
 import { ErrorBoundary } from '../error-boundary.tsx'
 import { PageError } from '../page-error.tsx'
-import { AppSidebar } from './sidebar/app-sidebar.tsx'
 import { AppSidebarProvider } from './sidebar/app-sidebar-provider.tsx'
+import { AppSidebar } from './sidebar/app-sidebar.tsx'
 import { TopBar } from './top-bar/top-bar.tsx'
 
 export function AppLayout() {

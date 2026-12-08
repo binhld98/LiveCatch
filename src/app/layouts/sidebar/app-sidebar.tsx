@@ -7,6 +7,7 @@ import {
   XIcon,
 } from 'lucide-react'
 import { Link } from 'react-router'
+
 import { Button } from '@/components/ui/button.tsx'
 import { SheetClose } from '@/components/ui/sheet.tsx'
 import {
@@ -20,6 +21,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@/components/ui/sidebar.tsx'
+
 import type { NavItem } from './nav-menu-item.tsx'
 import { NavMenuItem } from './nav-menu-item.tsx'
 import { PlanUsage } from './plan-usage.tsx'

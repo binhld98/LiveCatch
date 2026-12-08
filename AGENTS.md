@@ -8,11 +8,11 @@ This repository holds only the user app, a React + TypeScript SPA built with Vit
 
 Work is tracked on Trello, with one board and one design canvas per sprint.
 
-| Sprint | Board | Canvas |
-| --- | --- | --- |
-| `S0` | [Phase 0 - Concept/Requirements](https://trello.com/b/AWtmVjbe/phase-0-concept-requirements) | N/A |
-| `S1` | [Sprint 1 - App Shell](https://trello.com/b/4mU9eMMY/sprint-1-app-shell) | [LiveCatch Shell Layout](https://claude.ai/artifact/JaDArZNkSaYorXak31SKQb) |
-| `S2` | [Sprint 2 - Channels](https://trello.com/b/lNKyrJkq/sprint-2-channels) | [LiveCatch Channels artboards](https://claude.ai/artifact/Gqe9siuuEATWK1cPq7xhmj) |
+| Sprint | Board                                                                                        | Canvas                                                                            |
+| ------ | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `S0`   | [Phase 0 - Concept/Requirements](https://trello.com/b/AWtmVjbe/phase-0-concept-requirements) | N/A                                                                               |
+| `S1`   | [Sprint 1 - App Shell](https://trello.com/b/4mU9eMMY/sprint-1-app-shell)                     | [LiveCatch Shell Layout](https://claude.ai/artifact/JaDArZNkSaYorXak31SKQb)       |
+| `S2`   | [Sprint 2 - Channels](https://trello.com/b/lNKyrJkq/sprint-2-channels)                       | [LiveCatch Channels artboards](https://claude.ai/artifact/Gqe9siuuEATWK1cPq7xhmj) |
 
 - **Lists:** Backlog → Queued → In Progress → In Review → Closed.
 - **Access:** agents can read, edit and move cards, including comments and labels. Never create or delete a card.
@@ -21,16 +21,16 @@ Work is tracked on Trello, with one board and one design canvas per sprint.
 
 Code in `src/` is grouped by feature. Create a folder when you have a file to put in it.
 
-| Folder | Holds |
-| --- | --- |
-| `app/` | Routes, layouts, and the app shell |
-| `features/<feature>/` | Pages for an area of the app, such as Channels |
-| `features/<feature>/api/` | API types and hooks that fetch or change data |
-| `features/<feature>/components/` | Components used only by this feature |
-| `features/<feature>/hooks/` | Other hooks used only by this feature |
-| `features/<feature>/lib/` | Logic without React, and its unit tests |
-| `fake-api/` | The fake back end, deleted once the real API exists |
-| `components/`, `hooks/`, `lib/` | Code that isn't specific to one feature |
+| Folder                           | Holds                                               |
+| -------------------------------- | --------------------------------------------------- |
+| `app/`                           | Routes, layouts, and the app shell                  |
+| `features/<feature>/`            | Pages for an area of the app, such as Channels      |
+| `features/<feature>/api/`        | API types and hooks that fetch or change data       |
+| `features/<feature>/components/` | Components used only by this feature                |
+| `features/<feature>/hooks/`      | Other hooks used only by this feature               |
+| `features/<feature>/lib/`        | Logic without React, and its unit tests             |
+| `fake-api/`                      | The fake back end, deleted once the real API exists |
+| `components/`, `hooks/`, `lib/`  | Code that isn't specific to one feature             |
 
 A feature can import from another feature's `api/` but from nothing else in it.
 
