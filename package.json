@@ -9,7 +9,10 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "format": "oxfmt",
-    "format:check": "oxfmt --check"
+    "format:check": "oxfmt --check",
+    "check-types": "tsc -b",
+    "test": "vitest run --passWithNoTests",
+    "check": "npm run lint && npm run check-types && npm run test && npm run build"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -39,6 +42,7 @@
     "shadcn": "^4.22.1",
     "tailwindcss": "^4.3.3",
     "typescript": "~6.0.3",
-    "vite": "^8.3.4"
+    "vite": "^8.3.4",
+    "vitest": "^5.1.2"
   }
 }
