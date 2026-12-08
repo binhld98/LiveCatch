@@ -34,6 +34,16 @@ function findChannel(channelId: string) {
   return channel ?? fail(`no channel ${channelId}`)
 }
 
+function markStoppedByUser(channel: Channel) {
+  Object.assign(channel, {
+    status: 'stopped',
+    liveStatus: null,
+    lastCheckedAt: null,
+    broadcastTitle: null,
+    stopReason: null,
+  } satisfies Partial<Channel>)
+}
+
 // Null when listening may start. An ended trial or plan wins over hours, and hours over the listener limit.
 function getListeningRefusalCode(): ListeningRefusalCode | null {
   const { plan, isEnded, hoursUsed, hoursTotal, listenerLimit } = db.plan
@@ -83,12 +93,17 @@ export async function stopListening(channelId: string): Promise<Channel> {
   if (channel.status === 'recording') {
     fail(`channel ${channelId} is recording, so it needs stopRecording`)
   }
-  Object.assign(channel, {
-    status: 'stopped',
-    liveStatus: null,
-    lastCheckedAt: null,
-    broadcastTitle: null,
-    stopReason: null,
-  } satisfies Partial<Channel>)
+  markStoppedByUser(channel)
+  return structuredClone(channel)
+}
+
+/** Ends the recording, keeping what was captured, and stops listening. Any other channel just ends Stopped. */
+export async function stopRecording(channelId: string): Promise<Channel> {
+  await latency()
+  if (isScenarioOn('channels.stop-recording-fails')) {
+    fail('stopRecording failed')
+  }
+  const channel = findChannel(channelId)
+  markStoppedByUser(channel)
   return structuredClone(channel)
 }

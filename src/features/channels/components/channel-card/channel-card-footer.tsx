@@ -31,15 +31,16 @@ function IconAction({ label, render, children }: IconActionProps) {
 
 type ChannelCardFooterProps = {
   channel: Channel
+  onStopRecording: () => void
 }
 
-export function ChannelCardFooter({ channel }: ChannelCardFooterProps) {
+export function ChannelCardFooter({ channel, onStopRecording }: ChannelCardFooterProps) {
   // cn, as in Button: buttonVariants alone keeps the base's transparent border and 32px size.
   const linkClassName = cn(buttonVariants({ variant: 'outline', size: 'icon' }), iconButtonClassName)
 
   return (
     <div className="grid grid-cols-2 gap-2">
-      <ListeningButton channel={channel} />
+      <ListeningButton channel={channel} onStopRecording={onStopRecording} />
       <div className="grid grid-cols-3 gap-1">
         <IconAction
           label={`Open on ${platformNames[channel.platform]}`}

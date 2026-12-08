@@ -11,9 +11,11 @@ const looks = {
 
 type ListeningButtonProps = {
   channel: Channel
+  /** Opens the card's overlay, which asks before stopping. */
+  onStopRecording: () => void
 }
 
-export function ListeningButton({ channel }: ListeningButtonProps) {
+export function ListeningButton({ channel, onStopRecording }: ListeningButtonProps) {
   const start = useStartListening()
   const stop = useStopListening()
   const busy = start.isPending || stop.isPending
@@ -28,7 +30,7 @@ export function ListeningButton({ channel }: ListeningButtonProps) {
         stop.mutate(channel.id)
         break
       case 'recording':
-        // Does nothing yet: S2-6 adds the stop recording overlay.
+        onStopRecording()
         break
     }
   }
