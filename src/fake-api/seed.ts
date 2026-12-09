@@ -1,5 +1,4 @@
-import type { PlanUsage } from '@/features/billing/api/plan-usage.ts'
-import type { Channel } from '@/features/channels/api/channel.ts'
+import type { Channel, PlanUsage } from '@/types/api.ts'
 
 // The data the fake back end starts from. Never changed: db.ts copies it.
 

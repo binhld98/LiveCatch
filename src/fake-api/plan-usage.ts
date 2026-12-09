@@ -1,4 +1,4 @@
-import type { PlanUsage } from '@/features/billing/api/plan-usage.ts'
+import type { PlanUsage } from '@/types/api.ts'
 
 import { countListeners, db } from './db.ts'
 import { latency } from './network.ts'

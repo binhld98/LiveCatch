@@ -1,6 +1,5 @@
 import { Badge } from '@/components/ui/badge.tsx'
-
-import type { LiveStatus } from '../../api/channel.ts'
+import type { LiveStatus } from '@/types/api.ts'
 
 type LiveStatusBadgeProps = {
   liveStatus: LiveStatus

@@ -31,3 +31,22 @@ export type ChannelList = {
   items: Channel[]
   total: number
 }
+
+export type ListeningRefusalCode = 'trialEnded' | 'planEnded' | 'noHoursLeft' | 'listenerLimit'
+
+/** A refusal is an expected answer, not a failure: the plan doesn't allow another listener. */
+export type StartListeningResult =
+  | { status: 'started'; channel: Channel }
+  | { status: 'refused'; refusalCode: ListeningRefusalCode }
+
+export type Plan = 'trial' | 'plus' | 'pro' | 'max'
+
+export type PlanUsage = {
+  plan: Plan
+  isEnded: boolean
+  listenerLimit: number
+  // Channels that are Listening or Recording.
+  listenersUsed: number
+  hoursUsed: number
+  hoursTotal: number
+}

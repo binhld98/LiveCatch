@@ -1,4 +1,4 @@
-import type { Channel, Platform } from '../api/channel.ts'
+import type { Channel, Platform } from '@/types/api.ts'
 
 export const platformNames: Record<Platform, string> = {
   tiktok: 'TikTok',

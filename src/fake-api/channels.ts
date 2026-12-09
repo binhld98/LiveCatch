@@ -1,8 +1,9 @@
-import type { Channel, ChannelList } from '@/features/channels/api/channel.ts'
 import type {
+  Channel,
+  ChannelList,
   ListeningRefusalCode,
   StartListeningResult,
-} from '@/features/channels/api/listening.ts'
+} from '@/types/api.ts'
 
 import { countListeners, db } from './db.ts'
 import { latency } from './network.ts'
