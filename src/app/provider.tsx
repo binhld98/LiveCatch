@@ -13,12 +13,10 @@ type AppProviderProps = {
 }
 
 export function AppProvider({ children }: AppProviderProps) {
-  // One client per mount, so each test gets a fresh cache. The defaults already refetch on window focus
-  // and never poll, as livecatch.md asks.
+  // One client per mount, so each test gets a fresh cache.
   const [queryClient] = useState(() => new QueryClient())
 
   return (
-    // The last resort, for crashes outside the router.
     <ErrorBoundary fallback={(reset) => <AppError onRetry={reset} />}>
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>{children}</TooltipProvider>

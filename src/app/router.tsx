@@ -14,7 +14,6 @@ function PageFallback() {
   return <Head />
 }
 
-/** The app's routes. The shell loads eagerly, and each page loads its code on first visit. Loaders fill queryClient. */
 export function createAppRoutes(queryClient: QueryClient): RouteObject[] {
   return [
     {
@@ -73,7 +72,6 @@ export function createAppRoutes(queryClient: QueryClient): RouteObject[] {
         },
       ],
     },
-    // A full page outside the app layout.
     { path: '*', Component: NotFoundRoute },
   ]
 }

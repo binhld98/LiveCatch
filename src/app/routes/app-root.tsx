@@ -11,7 +11,6 @@ export function AppRoot() {
   )
 }
 
-/** Shown when the layout itself throws. */
 export function ErrorBoundary() {
   const navigate = useNavigate()
   const { pathname, search, hash, state } = useLocation()

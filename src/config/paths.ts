@@ -1,4 +1,4 @@
-/** Every page's route path, for the router, and its href, for links. Hrefs leave out the Pages base path. */
+/** Hrefs leave out the Pages base path. */
 export const paths = {
   overview: { path: '/', getHref: () => '/' },
   channels: { path: '/channels', getHref: () => '/channels' },

@@ -11,7 +11,6 @@ type TestRouterProps = {
   url: string
 }
 
-// Built once from the provider's client, as AppRouter does, but in memory.
 function TestRouter({ url }: TestRouterProps) {
   const queryClient = useQueryClient()
   const [router] = useState(() =>
