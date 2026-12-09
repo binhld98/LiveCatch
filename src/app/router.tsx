@@ -1,3 +1,4 @@
+import { type QueryClient, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { createBrowserRouter, type RouteObject, RouterProvider } from 'react-router'
 
@@ -13,8 +14,8 @@ function PageFallback() {
   return <Head />
 }
 
-/** The app's routes. The shell loads eagerly, and each page loads its code on first visit. */
-export function createRoutes(): RouteObject[] {
+/** The app's routes. The shell loads eagerly, and each page loads its code on first visit. Loaders fill queryClient. */
+export function createRoutes(queryClient: QueryClient): RouteObject[] {
   return [
     {
       Component: AppRoot,
@@ -33,9 +34,10 @@ export function createRoutes(): RouteObject[] {
             },
             {
               path: paths.channels.path,
-              lazy: async () => ({
-                Component: (await import('./routes/channels.tsx')).ChannelsRoute,
-              }),
+              lazy: async () => {
+                const { ChannelsRoute, clientLoader } = await import('./routes/channels.tsx')
+                return { Component: ChannelsRoute, loader: clientLoader(queryClient) }
+              },
             },
             {
               path: paths.recordings.path,
@@ -77,8 +79,9 @@ export function createRoutes(): RouteObject[] {
 }
 
 export function AppRouter() {
+  const queryClient = useQueryClient()
   const [router] = useState(() =>
-    createBrowserRouter(createRoutes(), { basename: import.meta.env.BASE_URL }),
+    createBrowserRouter(createRoutes(queryClient), { basename: import.meta.env.BASE_URL }),
   )
   return <RouterProvider router={router} />
 }
