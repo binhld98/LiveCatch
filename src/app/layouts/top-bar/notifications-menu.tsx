@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 
 import { Button } from '@/components/ui/button.tsx'
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '@/components/ui/popover.tsx'
+import { paths } from '@/config/paths.ts'
 
 type Notification = {
   id: number
@@ -178,7 +179,7 @@ export function NotificationsMenu() {
         </ul>
         {/* A plain link, closed through state: Base UI's Close would give it a button role. */}
         <Link
-          to="/notifications"
+          to={paths.notifications.getHref()}
           onClick={() => setOpen(false)}
           className="flex h-12 shrink-0 items-center justify-center border-t font-semibold outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset dark:hover:bg-muted/50"
         >

@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 
 import { Head } from '@/components/seo/head.tsx'
 import { Button, buttonVariants } from '@/components/ui/button.tsx'
+import { paths } from '@/config/paths.ts'
 
 type PageErrorProps = {
   onRetry: () => void
@@ -25,7 +26,10 @@ export function PageError({ onRetry }: PageErrorProps) {
           <Button variant="outline" className="h-10 px-4" onClick={onRetry}>
             Try again
           </Button>
-          <Link to="/" className={buttonVariants({ className: 'h-10 px-4' })}>
+          <Link
+            to={paths.overview.getHref()}
+            className={buttonVariants({ className: 'h-10 px-4' })}
+          >
             Go to Overview
           </Link>
         </div>

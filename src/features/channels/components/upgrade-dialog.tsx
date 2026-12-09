@@ -11,6 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog.tsx'
+import { paths } from '@/config/paths.ts'
 
 import {
   closeUpgradeDialog,
@@ -58,7 +59,12 @@ export function UpgradeDialog() {
           </DialogClose>
           <DialogClose
             nativeButton={false}
-            render={<Link to="/billing" className={buttonVariants({ className: 'h-10' })} />}
+            render={
+              <Link
+                to={paths.billing.getHref()}
+                className={buttonVariants({ className: 'h-10' })}
+              />
+            }
           >
             Upgrade plan
           </DialogClose>

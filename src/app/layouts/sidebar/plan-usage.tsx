@@ -5,6 +5,7 @@ import { Link } from 'react-router'
 import { Badge } from '@/components/ui/badge.tsx'
 import { buttonVariants } from '@/components/ui/button.tsx'
 import { SidebarMenu } from '@/components/ui/sidebar.tsx'
+import { paths } from '@/config/paths.ts'
 import type { PlanUsage as PlanUsageData } from '@/features/billing/api/plan-usage.ts'
 import { usePlanUsage } from '@/features/billing/api/use-plan-usage.ts'
 
@@ -76,7 +77,7 @@ export function PlanUsage() {
         />
         {/* No active state on /billing: only the rail gauge has one. */}
         <Link
-          to="/billing"
+          to={paths.billing.getHref()}
           onClick={closeDrawer}
           className={buttonVariants({ className: 'h-10 w-full' })}
         >
@@ -84,7 +85,7 @@ export function PlanUsage() {
         </Link>
       </section>
       <SidebarMenu className="hidden group-data-[collapsible=icon]:flex">
-        <NavMenuItem label="Plan usage" to="/billing" icon={GaugeIcon} />
+        <NavMenuItem label="Plan usage" to={paths.billing.getHref()} icon={GaugeIcon} />
       </SidebarMenu>
     </>
   )
