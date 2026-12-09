@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 
 import { AppProvider } from '@/app/provider.tsx'
-import { createRoutes } from '@/app/router.tsx'
+import { createAppRoutes } from '@/app/router.tsx'
 
 type TestRouterProps = {
   url: string
@@ -15,7 +15,7 @@ type TestRouterProps = {
 function TestRouter({ url }: TestRouterProps) {
   const queryClient = useQueryClient()
   const [router] = useState(() =>
-    createMemoryRouter(createRoutes(queryClient), { initialEntries: [url] }),
+    createMemoryRouter(createAppRoutes(queryClient), { initialEntries: [url] }),
   )
   return <RouterProvider router={router} />
 }

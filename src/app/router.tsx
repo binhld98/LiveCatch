@@ -15,7 +15,7 @@ function PageFallback() {
 }
 
 /** The app's routes. The shell loads eagerly, and each page loads its code on first visit. Loaders fill queryClient. */
-export function createRoutes(queryClient: QueryClient): RouteObject[] {
+export function createAppRoutes(queryClient: QueryClient): RouteObject[] {
   return [
     {
       Component: AppRoot,
@@ -81,7 +81,7 @@ export function createRoutes(queryClient: QueryClient): RouteObject[] {
 export function AppRouter() {
   const queryClient = useQueryClient()
   const [router] = useState(() =>
-    createBrowserRouter(createRoutes(queryClient), { basename: import.meta.env.BASE_URL }),
+    createBrowserRouter(createAppRoutes(queryClient), { basename: import.meta.env.BASE_URL }),
   )
   return <RouterProvider router={router} />
 }
