@@ -1,6 +1,5 @@
 import { env } from '@/config/env.ts'
 
-/** Starts the fake API in the browser when .env turns mocking on. Loads MSW only then. */
 export async function enableMocking() {
   if (!env.ENABLE_API_MOCKING) return
   const { worker } = await import('./browser.ts')

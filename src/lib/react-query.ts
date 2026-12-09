@@ -17,13 +17,11 @@ export const queryConfig = {
 
 type AsyncFn = (...args: never[]) => Promise<unknown>
 
-/** What a request's hook takes on top of its own options, as `useQuery` options minus key and fetcher. */
 export type QueryConfig<OptionsFn extends (...args: never[]) => object> = Omit<
   ReturnType<OptionsFn>,
   'queryKey' | 'queryFn'
 >
 
-/** A mutation hook's options, typed from its fetcher. */
 export type MutationConfig<MutationFn extends AsyncFn> = UseMutationOptions<
   Awaited<ReturnType<MutationFn>>,
   Error,

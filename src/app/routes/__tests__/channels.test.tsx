@@ -17,7 +17,6 @@ function fail(method: 'get' | 'post', path: string) {
   )
 }
 
-// Waits until the list has been fetched and the page has taken in the answer.
 async function waitForChannelList(queryClient: QueryClient) {
   await waitFor(() => expect(queryClient.isFetching({ queryKey: ['channels'] })).toBe(0))
   // TanStack Query hands results to React on a timer.
