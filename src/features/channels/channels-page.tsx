@@ -1,4 +1,4 @@
-import { PageHeader } from '@/components/page-header.tsx'
+import { ContentLayout } from '@/components/layouts/content-layout.tsx'
 
 import { useChannels } from './api/use-channels.ts'
 import { ChannelGridPlaceholder } from './components/channel-grid-placeholder.tsx'
@@ -24,10 +24,9 @@ function ChannelsContent() {
 
 export function ChannelsPage() {
   return (
-    <div className="flex flex-col gap-6">
-      <PageHeader title="Channels" description="Add channels and choose which ones to listen to." />
+    <ContentLayout title="Channels" description="Add channels and choose which ones to listen to.">
       <ChannelsContent />
       <UpgradeDialog />
-    </div>
+    </ContentLayout>
   )
 }

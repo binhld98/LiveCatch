@@ -1,5 +1,5 @@
-import { PageHeader } from '@/components/page-header.tsx'
+import { ContentLayout } from '@/components/layouts/content-layout.tsx'
 
 export function BillingPage() {
-  return <PageHeader title="Billing" />
+  return <ContentLayout title="Billing" />
 }

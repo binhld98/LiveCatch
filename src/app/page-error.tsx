@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 
+import { Head } from '@/components/seo/head.tsx'
 import { Button, buttonVariants } from '@/components/ui/button.tsx'
 
 type PageErrorProps = {
@@ -10,6 +11,7 @@ type PageErrorProps = {
 export function PageError({ onRetry }: PageErrorProps) {
   return (
     <div className="flex flex-1 items-center justify-center text-center">
+      <Head />
       <div className="flex max-w-md flex-col items-center gap-6">
         <div className="space-y-1">
           <h1 className="font-heading text-2xl font-semibold tracking-tight">
