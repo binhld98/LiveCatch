@@ -1,18 +1,14 @@
-import { Toaster } from '@/components/ui/sonner.tsx'
-import { TooltipProvider } from '@/components/ui/tooltip.tsx'
+import { BrowserRouter } from 'react-router'
 
-import { AppError } from './app-error.tsx'
 import { AppRoutes } from './app-routes.tsx'
-import { ErrorBoundary } from './error-boundary.tsx'
+import { AppProvider } from './provider.tsx'
 
 export function App() {
   return (
-    <ErrorBoundary fallback={(reset) => <AppError onRetry={reset} />}>
-      <TooltipProvider>
+    <AppProvider>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <AppRoutes />
-      </TooltipProvider>
-      {/* Light until the app has a theme switch: with no ThemeProvider, the Toaster would follow the OS. */}
-      <Toaster theme="light" position="top-center" />
-    </ErrorBoundary>
+      </BrowserRouter>
+    </AppProvider>
   )
 }
