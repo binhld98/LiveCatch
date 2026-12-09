@@ -1,4 +1,6 @@
 import '@testing-library/jest-dom/vitest'
+import { toast } from 'sonner'
+
 import { resetDb } from './mocks/db.ts'
 import { server } from './mocks/server.ts'
 
@@ -6,6 +8,8 @@ beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 afterEach(() => {
   server.resetHandlers()
   resetDb()
+  // Sonner keeps its toasts at module level, so they'd show again in the next test's Toaster.
+  toast.dismiss()
 })
 afterAll(() => server.close())
 
