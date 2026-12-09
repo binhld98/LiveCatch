@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc", "import", "jsx-a11y"],
+  "plugins": ["react", "typescript", "oxc", "import", "jsx-a11y", "vitest"],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "error",

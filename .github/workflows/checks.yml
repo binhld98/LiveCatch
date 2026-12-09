@@ -24,8 +24,8 @@ jobs:
           cache: npm
       - run: npm ci
       # The same checks as `npm run check`, one step each so a failure names its check.
-      - run: npm run check-format
+      - run: npm run formatcheck
       - run: npm run lint
-      - run: npm run check-types
+      - run: npm run typecheck
       - run: npm run test
       - run: npm run build
