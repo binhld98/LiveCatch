@@ -1,50 +1,48 @@
-import { focusManager } from '@tanstack/react-query'
-import { act, screen, within } from '@testing-library/react'
+import { focusManager, type QueryClient } from '@tanstack/react-query'
+import { act, screen, waitFor, within } from '@testing-library/react'
+import { http, HttpResponse } from 'msw'
 
+import { env } from '@/config/env.ts'
 import { paths } from '@/config/paths.ts'
-import { listChannels } from '@/fake-api/channels.ts'
-import { db } from '@/fake-api/db.ts'
-import type { Scenario } from '@/fake-api/scenarios.ts'
+import { buildChannel, buildPlanUsage } from '@/testing/data-generators.ts'
+import { db } from '@/testing/mocks/db.ts'
+import { server } from '@/testing/mocks/server.ts'
 import { renderApp } from '@/testing/test-utils.tsx'
 
-const scenarios = vi.hoisted(() => new Set<string>())
-
-vi.mock('@/fake-api/scenarios.ts', () => ({
-  isScenarioOn: (scenario: string) => scenarios.has(scenario),
-}))
-
-vi.mock('@/fake-api/network.ts', () => ({ latency: () => Promise.resolve() }))
-
-vi.mock('@/fake-api/channels.ts', async (importOriginal) => {
-  const original = await importOriginal<typeof import('@/fake-api/channels.ts')>()
-  return { ...original, listChannels: vi.fn<typeof original.listChannels>(original.listChannels) }
-})
-
-const initialDb = structuredClone(db)
-
-function turnOn(scenario: Scenario) {
-  scenarios.add(scenario)
+function fail(method: 'get' | 'post', path: string) {
+  server.use(
+    http[method](`${env.API_URL}${path}`, () =>
+      HttpResponse.json({ message: 'Server error' }, { status: 500 }),
+    ),
+  )
 }
 
-function turnOff(scenario: Scenario) {
-  scenarios.delete(scenario)
-}
-
-// Waits until the list was requested `count` times and the page has taken in the last answer.
-async function waitForListRequests(count: number) {
-  const { calls, results } = vi.mocked(listChannels).mock
-  await vi.waitFor(() => expect(calls).toHaveLength(count))
-  await act(async () => {
-    await Promise.allSettled(results.map(({ value }) => value))
-    // TanStack Query hands results to React on a timer.
-    await new Promise((resolve) => setTimeout(resolve, 0))
-  })
+// Waits until the list has been fetched and the page has taken in the answer.
+async function waitForChannelList(queryClient: QueryClient) {
+  await waitFor(() => expect(queryClient.isFetching({ queryKey: ['channels'] })).toBe(0))
+  // TanStack Query hands results to React on a timer.
+  await act(() => new Promise((resolve) => setTimeout(resolve, 0)))
 }
 
 beforeEach(() => {
-  scenarios.clear()
-  vi.mocked(listChannels).mockClear()
-  Object.assign(db, structuredClone(initialDb))
+  db.channels = [
+    buildChannel({ id: 'garden-hour', name: 'Garden Hour' }),
+    buildChannel({
+      id: 'night-desk',
+      name: 'Night Desk Radio',
+      status: 'listening',
+      liveStatus: 'notLive',
+      lastCheckedAt: '2026-01-01T00:00:00.000Z',
+    }),
+    buildChannel({
+      id: 'mai-bakes',
+      name: 'Mai Bakes',
+      status: 'recording',
+      liveStatus: 'live',
+      lastCheckedAt: '2026-01-01T00:00:00.000Z',
+    }),
+  ]
+  db.plan = buildPlanUsage()
 })
 
 afterEach(() => {
@@ -71,33 +69,33 @@ it('shows the empty state when the user has no channels', async () => {
 })
 
 it('shows "Try again" when loading fails, and loads on retry', async () => {
-  turnOn('channels.loading-fails')
+  fail('get', '/channels')
   const { user } = renderChannels()
 
   expect(await screen.findByText("Channels couldn't be loaded")).toBeInTheDocument()
 
-  turnOff('channels.loading-fails')
+  server.resetHandlers()
   await user.click(screen.getByRole('button', { name: 'Try again' }))
   expect(await screen.findByText('Garden Hour')).toBeInTheDocument()
 })
 
 it('keeps the grid when a reload fails', async () => {
-  renderChannels()
+  const { queryClient } = renderChannels()
   await screen.findByText('Garden Hour')
 
-  turnOn('channels.loading-fails')
+  fail('get', '/channels')
   act(() => {
     focusManager.setFocused(false)
     focusManager.setFocused(true)
   })
-  await waitForListRequests(2)
+  await waitForChannelList(queryClient)
 
   expect(screen.getByText('Garden Hour')).toBeInTheDocument()
   expect(screen.queryByText("Channels couldn't be loaded")).not.toBeInTheDocument()
 })
 
 it('toasts when starting listening fails', async () => {
-  turnOn('channels.start-listening-fails')
+  fail('post', '/channels/:channelId/start-listening')
   const { user } = renderChannels()
 
   await user.click((await findCard('Garden Hour')).getByRole('button', { name: 'Start listening' }))
@@ -106,7 +104,7 @@ it('toasts when starting listening fails', async () => {
 })
 
 it('toasts when stopping listening fails', async () => {
-  turnOn('channels.stop-listening-fails')
+  fail('post', '/channels/:channelId/stop-listening')
   const { user } = renderChannels()
 
   await user.click(
@@ -134,7 +132,7 @@ describe('stopping a recording', () => {
   })
 
   it('toasts when it fails', async () => {
-    turnOn('channels.stop-recording-fails')
+    fail('post', '/channels/:channelId/stop-recording')
     const { user } = renderChannels()
 
     await stopRecording(user)
@@ -152,7 +150,7 @@ describe('a start the plan refuses opens the upgrade dialog', () => {
   }
 
   it('when every listener is in use', async () => {
-    db.plan.listenerLimit = 5
+    db.plan.listenerLimit = 2
     await startListening()
 
     expect(

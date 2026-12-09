@@ -1,14 +1,14 @@
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
-import { getPlanUsage as fakeGetPlanUsage } from '@/fake-api/plan-usage.ts'
 import type { PlanUsage } from '@/types/api.ts'
 
+import { api } from './api-client.ts'
 import type { QueryConfig } from './react-query.ts'
 
 // Shared, not in a feature: the plan card shows it on every screen, and channels' changes refresh it.
 
 export function getPlanUsage(): Promise<PlanUsage> {
-  return fakeGetPlanUsage()
+  return api.get<PlanUsage, PlanUsage>('/plan-usage')
 }
 
 export function getPlanUsageQueryOptions() {

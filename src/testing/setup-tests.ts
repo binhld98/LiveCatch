@@ -1,4 +1,13 @@
 import '@testing-library/jest-dom/vitest'
+import { resetDb } from './mocks/db.ts'
+import { server } from './mocks/server.ts'
+
+beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
+afterEach(() => {
+  server.resetHandlers()
+  resetDb()
+})
+afterAll(() => server.close())
 
 function matchesWidthQuery(query: string) {
   const width = window.innerWidth

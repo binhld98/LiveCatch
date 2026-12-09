@@ -1,12 +1,12 @@
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
-import { listChannels } from '@/fake-api/channels.ts'
+import { api } from '@/lib/api-client.ts'
 import type { QueryConfig } from '@/lib/react-query.ts'
 import type { ChannelList } from '@/types/api.ts'
 
 /** Newest added first. */
 export function getChannelList(): Promise<ChannelList> {
-  return listChannels()
+  return api.get<ChannelList, ChannelList>('/channels')
 }
 
 export function getChannelListQueryOptions() {

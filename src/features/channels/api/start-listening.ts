@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 
-import { startListening as fakeStartListening } from '@/fake-api/channels.ts'
+import { api } from '@/lib/api-client.ts'
 import { getPlanUsageQueryOptions } from '@/lib/plan-usage.ts'
 import type { MutationConfig } from '@/lib/react-query.ts'
 import type { StartListeningResult } from '@/types/api.ts'
@@ -11,7 +11,9 @@ import { getChannelListQueryOptions } from './get-channel-list.ts'
 
 /** A channel already Listening or Recording comes back started and unchanged, never refused. */
 export function startListening(channelId: string): Promise<StartListeningResult> {
-  return fakeStartListening(channelId)
+  return api.post<StartListeningResult, StartListeningResult>(
+    `/channels/${channelId}/start-listening`,
+  )
 }
 
 type UseStartListeningOptions = {

@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 
-import { stopRecording as fakeStopRecording } from '@/fake-api/channels.ts'
+import { api } from '@/lib/api-client.ts'
 import { getPlanUsageQueryOptions } from '@/lib/plan-usage.ts'
 import type { MutationConfig } from '@/lib/react-query.ts'
 import type { Channel } from '@/types/api.ts'
@@ -10,7 +10,7 @@ import { getChannelListQueryOptions } from './get-channel-list.ts'
 
 /** Ends the recording, keeping what was captured, and stops listening. Any other channel just ends Stopped. */
 export function stopRecording(channelId: string): Promise<Channel> {
-  return fakeStopRecording(channelId)
+  return api.post<Channel, Channel>(`/channels/${channelId}/stop-recording`)
 }
 
 type UseStopRecordingOptions = {
