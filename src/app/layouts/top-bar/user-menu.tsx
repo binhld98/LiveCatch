@@ -19,14 +19,15 @@ import { Button, buttonVariants } from '@/components/ui/button.tsx'
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '@/components/ui/popover.tsx'
 import { Separator } from '@/components/ui/separator.tsx'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group.tsx'
+import { paths } from '@/config/paths.ts'
 
 // Placeholders until the app has user data.
 const userName = 'User'
 const userEmail = 'user@example.com'
 
 const menuLinks: { label: string; to: string; icon: LucideIcon }[] = [
-  { label: 'Account', to: '/account', icon: UserIcon },
-  { label: 'Billing', to: '/billing', icon: CreditCardIcon },
+  { label: 'Account', to: paths.account.getHref(), icon: UserIcon },
+  { label: 'Billing', to: paths.billing.getHref(), icon: CreditCardIcon },
 ]
 
 const themeOptions: { value: string; label: string; icon: LucideIcon }[] = [

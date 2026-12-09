@@ -1,14 +1,14 @@
-import { Outlet, useLocation } from 'react-router'
+import type { ReactNode } from 'react'
 
-import { ErrorBoundary } from '../error-boundary.tsx'
-import { PageError } from '../page-error.tsx'
 import { AppSidebarProvider } from './sidebar/app-sidebar-provider.tsx'
 import { AppSidebar } from './sidebar/app-sidebar.tsx'
 import { TopBar } from './top-bar/top-bar.tsx'
 
-export function AppLayout() {
-  const { pathname } = useLocation()
+type AppLayoutProps = {
+  children: ReactNode
+}
 
+export function AppLayout({ children }: AppLayoutProps) {
   return (
     <AppSidebarProvider>
       <AppSidebar />
@@ -17,10 +17,7 @@ export function AppLayout() {
         <TopBar />
         {/* Content stops growing at 1872px and centers. */}
         <main id="content" className="mx-auto flex w-full max-w-[1872px] flex-1 flex-col p-4">
-          {/* A crashing page shows PageError here while the nav keeps working. Navigating away clears it. */}
-          <ErrorBoundary resetKey={pathname} fallback={(reset) => <PageError onRetry={reset} />}>
-            <Outlet />
-          </ErrorBoundary>
+          {children}
         </main>
       </div>
     </AppSidebarProvider>

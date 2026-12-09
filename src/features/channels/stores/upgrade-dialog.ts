@@ -9,7 +9,7 @@ type UpgradeDialogState = {
   open: boolean
 }
 
-// One dialog for the whole app, mounted beside the toaster.
+// At module level, so a card can open it after the card itself has unmounted.
 let state: UpgradeDialogState = { reason: null, open: false }
 const listeners = new Set<() => void>()
 
@@ -29,7 +29,7 @@ function getSnapshot() {
   return state
 }
 
-/** Opens the upgrade dialog from anywhere, like sonner's toast(). */
+/** Opens the upgrade dialog, like sonner's toast(). The Channels route mounts it. */
 export function openUpgradeDialog(reason: UpgradeReason) {
   setState({ reason, open: true })
 }

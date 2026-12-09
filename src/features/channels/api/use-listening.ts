@@ -2,7 +2,8 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 
 import { startListening, stopListening, stopRecording } from '@/fake-api/channels.ts'
-import { openUpgradeDialog } from '@/hooks/use-upgrade-dialog.ts'
+
+import { openUpgradeDialog } from '../stores/upgrade-dialog.ts'
 
 // Each card calls these itself, so the busy state belongs to the card that was pressed. onSuccess returns
 // its refetches, so the mutation stays pending until the card and the sidebar count show the change.

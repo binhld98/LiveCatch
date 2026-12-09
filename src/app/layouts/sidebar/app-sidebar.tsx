@@ -21,6 +21,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@/components/ui/sidebar.tsx'
+import { paths } from '@/config/paths.ts'
 
 import type { NavItem } from './nav-menu-item.tsx'
 import { NavMenuItem } from './nav-menu-item.tsx'
@@ -30,11 +31,11 @@ import { useCloseDrawerOnPick } from './use-close-drawer-on-pick.ts'
 // Overview matches only `/`. The rest also match their child URLs, once areas have them.
 // Account and Billing live in the user menu, so no link here is active on their pages.
 const navItems: NavItem[] = [
-  { label: 'Overview', to: '/', icon: LayoutDashboardIcon, end: true },
-  { label: 'Channels', to: '/channels', icon: RadioIcon },
-  { label: 'Recordings', to: '/recordings', icon: VideoIcon },
-  { label: 'Exports', to: '/exports', icon: DownloadIcon },
-  { label: 'Notifications', to: '/notifications', icon: BellIcon },
+  { label: 'Overview', to: paths.overview.getHref(), icon: LayoutDashboardIcon, end: true },
+  { label: 'Channels', to: paths.channels.getHref(), icon: RadioIcon },
+  { label: 'Recordings', to: paths.recordings.getHref(), icon: VideoIcon },
+  { label: 'Exports', to: paths.exports.getHref(), icon: DownloadIcon },
+  { label: 'Notifications', to: paths.notifications.getHref(), icon: BellIcon },
 ]
 
 export function AppSidebar() {
@@ -53,7 +54,7 @@ export function AppSidebar() {
               size="lg"
               className="pl-0"
               tooltip={isMobile ? undefined : 'LiveCatch'}
-              render={<Link to="/" />}
+              render={<Link to={paths.overview.getHref()} />}
               onClick={closeDrawer}
             >
               <span
