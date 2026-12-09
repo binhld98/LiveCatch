@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 
 import { Toaster } from '@/components/ui/sonner.tsx'
 import { TooltipProvider } from '@/components/ui/tooltip.tsx'
-import { queryConfig } from '@/lib/react-query.ts'
+import { queryClientDefaults } from '@/lib/react-query.ts'
 
 import { AppError } from './app-error.tsx'
 import { ErrorBoundary } from './error-boundary.tsx'
@@ -19,7 +19,7 @@ export function AppProvider({ children }: AppProviderProps) {
   const [queryClient] = useState(
     () =>
       new QueryClient({
-        defaultOptions: queryConfig,
+        defaultOptions: queryClientDefaults,
         mutationCache: new MutationCache({
           // A mutation's own onError names what failed; this only catches one that forgot to.
           onError: (_error, _variables, _onMutateResult, mutation) => {

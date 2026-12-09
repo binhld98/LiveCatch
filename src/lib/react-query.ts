@@ -2,7 +2,7 @@ import type { DefaultOptions, UseMutationOptions } from '@tanstack/react-query'
 
 // Stated in full because livecatch.md asks for refetching on mount, focus and reconnect, and no polling.
 // Loaders don't wait, so staleTime: 0 causes no double fetch: useQuery joins the request already running.
-export const queryConfig = {
+export const queryClientDefaults = {
   queries: {
     retry: false,
     staleTime: 0,
