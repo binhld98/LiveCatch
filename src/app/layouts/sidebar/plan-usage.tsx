@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge.tsx'
 import { buttonVariants } from '@/components/ui/button.tsx'
 import { SidebarMenu } from '@/components/ui/sidebar.tsx'
 import { paths } from '@/config/paths.ts'
-import { usePlanUsage } from '@/features/billing/api/use-plan-usage.ts'
+import { usePlanUsage } from '@/lib/plan-usage.ts'
 import type { PlanUsage as PlanUsageData } from '@/types/api.ts'
 
 import { NavMenuItem } from './nav-menu-item.tsx'
