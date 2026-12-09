@@ -4,6 +4,7 @@ import { type ReactNode, useState } from 'react'
 
 import { Toaster } from '@/components/ui/sonner.tsx'
 import { TooltipProvider } from '@/components/ui/tooltip.tsx'
+import { queryConfig } from '@/lib/react-query.ts'
 
 import { AppError } from './app-error.tsx'
 import { ErrorBoundary } from './error-boundary.tsx'
@@ -14,7 +15,7 @@ type AppProviderProps = {
 
 export function AppProvider({ children }: AppProviderProps) {
   // One client per mount, so each test gets a fresh cache.
-  const [queryClient] = useState(() => new QueryClient())
+  const [queryClient] = useState(() => new QueryClient({ defaultOptions: queryConfig }))
 
   return (
     <ErrorBoundary fallback={(reset) => <AppError onRetry={reset} />}>
