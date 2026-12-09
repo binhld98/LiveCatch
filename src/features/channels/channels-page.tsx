@@ -5,6 +5,7 @@ import { ChannelGridPlaceholder } from './components/channel-grid-placeholder.ts
 import { ChannelGrid } from './components/channel-grid.tsx'
 import { LoadFailed } from './components/load-failed.tsx'
 import { NoChannels } from './components/no-channels.tsx'
+import { UpgradeDialog } from './components/upgrade-dialog.tsx'
 
 // Picks the state from whether there's data, not from the query's status, so a refetch, failed or not,
 // leaves the grid as it was.
@@ -26,6 +27,7 @@ export function ChannelsPage() {
     <div className="flex flex-col gap-6">
       <PageHeader title="Channels" description="Add channels and choose which ones to listen to." />
       <ChannelsContent />
+      <UpgradeDialog />
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router'
 
 import { Button, buttonVariants } from '@/components/ui/button.tsx'
@@ -10,11 +11,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog.tsx'
+
 import {
-  useUpgradeDialog,
   closeUpgradeDialog,
+  useUpgradeDialog,
   type UpgradeReason,
-} from '@/hooks/use-upgrade-dialog.ts'
+} from '../stores/upgrade-dialog.ts'
 
 function upgradeText(reason: UpgradeReason) {
   switch (reason) {
@@ -35,13 +37,12 @@ function upgradeText(reason: UpgradeReason) {
   }
 }
 
-/**
- * The app's one upgrade dialog, mounted once beside the toaster so it outlives the page that opens it.
- * openUpgradeDialog(reason) shows it, with "Maybe later" and "Upgrade plan".
- */
+/** openUpgradeDialog(reason) shows it, with "Maybe later" and "Upgrade plan". */
 // Phone below md, the app's breakpoint: shadcn's 16px from each side, with "Upgrade plan" above "Maybe later".
-export function AppUpgradeDialog() {
+export function UpgradeDialog() {
   const { reason, open } = useUpgradeDialog()
+  // The store outlives the page, so without this the dialog would be open again on the next visit.
+  useEffect(() => closeUpgradeDialog, [])
   const text = reason && upgradeText(reason)
 
   return (
