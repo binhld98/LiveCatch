@@ -1,5 +1,5 @@
 import { ContentLayout } from '@/components/layouts/content-layout.tsx'
 
-export function RecordingsPage() {
+export function RecordingsRoute() {
   return <ContentLayout title="Recordings" />
 }

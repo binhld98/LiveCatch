@@ -1,5 +1,5 @@
 import { ContentLayout } from '@/components/layouts/content-layout.tsx'
 
-export function AccountPage() {
+export function AccountRoute() {
   return <ContentLayout title="Account" />
 }

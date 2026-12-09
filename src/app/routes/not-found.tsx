@@ -4,8 +4,7 @@ import { Head } from '@/components/seo/head.tsx'
 import { buttonVariants } from '@/components/ui/button.tsx'
 import { paths } from '@/config/paths.ts'
 
-// Rendered by the `*` route, a full page outside the app layout.
-export function NotFoundPage() {
+export function NotFoundRoute() {
   return (
     <main className="flex min-h-svh items-center justify-center bg-background p-4 text-center">
       <Head title="404 not found" />

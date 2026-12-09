@@ -1,5 +1,5 @@
 import { ContentLayout } from '@/components/layouts/content-layout.tsx'
 
-export function NotificationsPage() {
+export function NotificationsRoute() {
   return <ContentLayout title="Notifications" />
 }
