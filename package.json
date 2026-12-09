@@ -9,10 +9,10 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "format": "oxfmt",
-    "check-format": "oxfmt --check",
-    "check-types": "tsc -b",
+    "formatcheck": "oxfmt --check",
+    "typecheck": "tsc -b",
     "test": "vitest run --passWithNoTests",
-    "check": "npm run check-format && npm run lint && npm run check-types && npm run test && npm run build"
+    "check": "npm run formatcheck && npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
