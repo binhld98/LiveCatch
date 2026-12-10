@@ -16,7 +16,7 @@ import {
   closeUpgradeDialog,
   useUpgradeDialog,
   type UpgradeReason,
-} from '@/features/channels/hooks/use-upgrade-dialog.ts'
+} from '@/features/channels/stores/upgrade-dialog.ts'
 
 function upgradeText(reason: UpgradeReason) {
   switch (reason) {

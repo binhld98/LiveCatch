@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 
-import { openUpgradeDialog } from '@/features/channels/hooks/use-upgrade-dialog.ts'
+import { openUpgradeDialog } from '@/features/channels/stores/upgrade-dialog.ts'
 import { api } from '@/lib/api-client.ts'
 import { getPlanUsageQueryOptions } from '@/lib/plan-usage.ts'
 import type { MutationConfig } from '@/lib/react-query.ts'
