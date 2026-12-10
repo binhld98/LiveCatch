@@ -1,4 +1,5 @@
-import { useChannelList } from '../api/get-channel-list.ts'
+import { useChannelList } from '@/features/channels/api/get-channel-list.ts'
+
 import { ChannelGridPlaceholder } from './channel-grid-placeholder.tsx'
 import { ChannelGrid } from './channel-grid.tsx'
 import { LoadFailed } from './load-failed.tsx'

@@ -1,5 +1,5 @@
-import { useMinuteClock } from '../../hooks/use-minute-clock.ts'
-import { checkedAgo } from '../../lib/last-checked.ts'
+import { useMinuteClock } from '@/features/channels/hooks/use-minute-clock.ts'
+import { checkedAgo } from '@/features/channels/lib/last-checked.ts'
 
 type LastCheckedProps = {
   lastCheckedAt: string

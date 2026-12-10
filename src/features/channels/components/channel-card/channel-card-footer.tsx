@@ -4,10 +4,10 @@ import { Link } from 'react-router'
 
 import { Button, buttonVariants } from '@/components/ui/button.tsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip.tsx'
+import { platformNames } from '@/features/channels/lib/channel-identity.ts'
 import type { Channel } from '@/types/api.ts'
 import { cn } from '@/utils/cn.ts'
 
-import { platformNames } from '../../lib/channel-identity.ts'
 import { ListeningButton } from './listening-button.tsx'
 
 const iconButtonClassName = 'h-10 w-full'

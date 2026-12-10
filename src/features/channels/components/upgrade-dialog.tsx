@@ -12,12 +12,11 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog.tsx'
 import { paths } from '@/config/paths.ts'
-
 import {
   closeUpgradeDialog,
   useUpgradeDialog,
   type UpgradeReason,
-} from '../stores/upgrade-dialog.ts'
+} from '@/features/channels/stores/upgrade-dialog.ts'
 
 function upgradeText(reason: UpgradeReason) {
   switch (reason) {
