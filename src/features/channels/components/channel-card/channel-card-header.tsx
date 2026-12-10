@@ -4,7 +4,7 @@ import {
   accountName,
   channelInitials,
   platformNames,
-} from '@/features/channels/lib/channel-identity.ts'
+} from '@/features/channels/utils/channel-identity.ts'
 import type { Channel, ChannelStatus } from '@/types/api.ts'
 
 type ChannelCardHeaderProps = {

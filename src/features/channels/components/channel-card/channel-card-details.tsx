@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 
 import { Badge } from '@/components/ui/badge.tsx'
 import { useMinuteClock } from '@/features/channels/hooks/use-minute-clock.ts'
-import { checkedAgo } from '@/features/channels/lib/last-checked.ts'
+import { checkedAgo } from '@/features/channels/utils/last-checked.ts'
 import type { Channel, LiveStatus, StopReason } from '@/types/api.ts'
 
 const dash = <span className="text-muted-foreground">—</span>
