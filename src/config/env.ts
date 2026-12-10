@@ -2,7 +2,6 @@ import { z } from 'zod'
 
 const envSchema = z.object({
   API_URL: z.string(),
-  ENABLE_API_MOCKING: z.stringbool().default(false),
 })
 
 const PREFIX = 'VITE_APP_'
