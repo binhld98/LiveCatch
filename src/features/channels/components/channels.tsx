@@ -1,9 +1,18 @@
-import { useChannelList } from '@/features/channels/api/get-channel-list.ts'
+import { useState } from 'react'
 
-import { ChannelGridPlaceholder } from './channel-grid-placeholder.tsx'
-import { ChannelGrid } from './channel-grid.tsx'
-import { LoadFailed } from './load-failed.tsx'
-import { NoChannels } from './no-channels.tsx'
+import { Button } from '@/components/ui/button.tsx'
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from '@/components/ui/empty.tsx'
+import { useChannelList } from '@/features/channels/api/get-channel-list.ts'
+import type { Channel } from '@/types/api.ts'
+
+import { ChannelCardPlaceholder } from './channel-card/channel-card-placeholder.tsx'
+import { ChannelCard, type CardOverlayKind } from './channel-card/channel-card.tsx'
 
 // Picks the state from whether there's data, not from the query's status, so a refetch, failed or not,
 // leaves the grid as it was.
@@ -18,4 +27,76 @@ export function Channels() {
     return <LoadFailed onRetry={() => void refetch()} />
   }
   return <ChannelGridPlaceholder />
+}
+
+// Columns at least 290px wide, up to 4, with equal row heights. Shared by the grid and its placeholders.
+const gridClassName =
+  'grid auto-rows-fr grid-cols-[repeat(auto-fill,minmax(max(min(290px,100%),calc((100%-3rem)/4)),1fr))] gap-4'
+
+type ChannelGridProps = {
+  channels: Channel[]
+}
+
+function ChannelGrid({ channels }: ChannelGridProps) {
+  // One overlay at a time across the grid: opening another closes the first.
+  const [openOverlay, setOpenOverlay] = useState<{
+    channelId: string
+    kind: CardOverlayKind
+  } | null>(null)
+
+  return (
+    <div className={gridClassName}>
+      {channels.map((channel) => (
+        <ChannelCard
+          key={channel.id}
+          channel={channel}
+          overlay={openOverlay?.channelId === channel.id ? openOverlay.kind : null}
+          onOverlayChange={(kind) => setOpenOverlay(kind && { channelId: channel.id, kind })}
+        />
+      ))}
+    </div>
+  )
+}
+
+function ChannelGridPlaceholder() {
+  return (
+    <div className={gridClassName}>
+      {Array.from({ length: 12 }, (_, index) => (
+        <ChannelCardPlaceholder key={index} />
+      ))}
+    </div>
+  )
+}
+
+function NoChannels() {
+  return (
+    <Empty className="border">
+      <EmptyHeader>
+        <EmptyTitle>No channels yet</EmptyTitle>
+        <EmptyDescription>
+          Add a channel and LiveCatch records its broadcasts when listening is on.
+        </EmptyDescription>
+      </EmptyHeader>
+    </Empty>
+  )
+}
+
+type LoadFailedProps = {
+  onRetry: () => void
+}
+
+function LoadFailed({ onRetry }: LoadFailedProps) {
+  return (
+    <Empty role="alert" className="border">
+      <EmptyHeader>
+        <EmptyTitle>Channels couldn't be loaded</EmptyTitle>
+        <EmptyDescription>Check your connection and try again.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button variant="outline" onClick={onRetry}>
+          Try again
+        </Button>
+      </EmptyContent>
+    </Empty>
+  )
 }

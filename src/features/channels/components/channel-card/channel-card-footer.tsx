@@ -80,7 +80,7 @@ export function ChannelCardFooter({ channel, onStopRecording }: ChannelCardFoote
             <Button
               variant="outline"
               size="icon"
-              className={`${iconButtonClassName} text-destructive hover:text-destructive`}
+              className={cn(iconButtonClassName, 'text-destructive hover:text-destructive')}
             />
           }
         >
