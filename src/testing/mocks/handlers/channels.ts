@@ -1,15 +1,14 @@
 import { http, HttpResponse } from 'msw'
 
 import { env } from '@/config/env.ts'
+import { countListeners, db } from '@/testing/mocks/db.ts'
+import { networkDelay } from '@/testing/mocks/utils.ts'
 import type {
   Channel,
   ChannelList,
   ListeningRefusalCode,
   StartListeningResult,
 } from '@/types/api.ts'
-
-import { countListeners, db } from '../db.ts'
-import { networkDelay } from '../utils.ts'
 
 type ChannelParams = { channelId: string }
 

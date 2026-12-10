@@ -1,4 +1,5 @@
-import { useStopRecording } from '../../api/stop-recording.ts'
+import { useStopRecording } from '@/features/channels/api/stop-recording.ts'
+
 import { CardOverlay } from './card-overlay.tsx'
 
 type StopRecordingOverlayProps = {

@@ -1,6 +1,5 @@
+import { accountName, channelInitials } from '@/features/channels/lib/channel-identity.ts'
 import type { Channel } from '@/types/api.ts'
-
-import { accountName, channelInitials } from '../channel-identity.ts'
 
 function channel(overrides: Partial<Channel>): Channel {
   return {
