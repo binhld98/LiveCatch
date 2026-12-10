@@ -2,10 +2,10 @@ import type { LucideIcon } from 'lucide-react'
 import { ClockIcon, InfoIcon, RadioIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-import type { Channel, StopReason } from '@/types/api.ts'
-
-import { LastChecked } from './last-checked.tsx'
-import { LiveStatusBadge } from './live-status-badge.tsx'
+import { Badge } from '@/components/ui/badge.tsx'
+import { useMinuteClock } from '@/features/channels/hooks/use-minute-clock.ts'
+import { checkedAgo } from '@/features/channels/utils/last-checked.ts'
+import type { Channel, LiveStatus, StopReason } from '@/types/api.ts'
 
 const dash = <span className="text-muted-foreground">—</span>
 
@@ -66,4 +66,38 @@ export function ChannelCardDetails({ channel }: ChannelCardDetailsProps) {
       </DetailLine>
     </dl>
   )
+}
+
+type LastCheckedProps = {
+  lastCheckedAt: string
+}
+
+// Its own component, so the minute clock re-renders only this text, not the card.
+function LastChecked({ lastCheckedAt }: LastCheckedProps) {
+  const now = useMinuteClock()
+
+  return (
+    <time dateTime={lastCheckedAt} className="min-w-0 truncate">
+      {checkedAgo(lastCheckedAt, now)}
+    </time>
+  )
+}
+
+type LiveStatusBadgeProps = {
+  liveStatus: LiveStatus
+}
+
+function LiveStatusBadge({ liveStatus }: LiveStatusBadgeProps) {
+  switch (liveStatus) {
+    case 'live':
+      return <Badge>Live</Badge>
+    case 'notLive':
+      return <Badge variant="outline">Not live</Badge>
+    case 'unknown':
+      return (
+        <Badge variant="outline" className="border-dashed border-muted-foreground/50">
+          Unknown
+        </Badge>
+      )
+  }
 }

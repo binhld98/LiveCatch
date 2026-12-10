@@ -1,3 +1,5 @@
+import { cn } from 'cn'
+
 import type { Channel } from '@/types/api.ts'
 
 import { ChannelCardDetails } from './channel-card-details.tsx'
@@ -20,7 +22,7 @@ export function ChannelCard({ channel, overlay, onOverlayChange }: ChannelCardPr
       {/* Inert under an overlay, so Tab skips the blurred controls. */}
       <div
         inert={overlay !== null}
-        className={`flex h-full flex-col gap-3 p-4 ${overlay ? 'blur-[3px]' : ''}`}
+        className={cn('flex h-full flex-col gap-3 p-4', overlay !== null && 'blur-[3px]')}
       >
         <ChannelCardHeader channel={channel} />
         <ChannelCardDetails channel={channel} />

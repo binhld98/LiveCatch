@@ -1,4 +1,4 @@
-import { checkedAgo } from '@/features/channels/lib/last-checked.ts'
+import { checkedAgo } from '@/features/channels/utils/last-checked.ts'
 
 const now = Date.parse('2026-12-09T12:00:00.000Z')
 

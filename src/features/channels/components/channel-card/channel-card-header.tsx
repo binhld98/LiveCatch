@@ -1,12 +1,11 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar.tsx'
+import { Badge } from '@/components/ui/badge.tsx'
 import {
   accountName,
   channelInitials,
   platformNames,
-} from '@/features/channels/lib/channel-identity.ts'
-import type { Channel } from '@/types/api.ts'
-
-import { ChannelStatusBadge } from './channel-status-badge.tsx'
+} from '@/features/channels/utils/channel-identity.ts'
+import type { Channel, ChannelStatus } from '@/types/api.ts'
 
 type ChannelCardHeaderProps = {
   channel: Channel
@@ -40,4 +39,24 @@ export function ChannelCardHeader({ channel }: ChannelCardHeaderProps) {
       <ChannelStatusBadge status={channel.status} />
     </div>
   )
+}
+
+type ChannelStatusBadgeProps = {
+  status: ChannelStatus
+}
+
+function ChannelStatusBadge({ status }: ChannelStatusBadgeProps) {
+  switch (status) {
+    case 'stopped':
+      return <Badge variant="outline">Stopped</Badge>
+    case 'listening':
+      return <Badge variant="secondary">Listening</Badge>
+    case 'recording':
+      return (
+        <Badge variant="destructive">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-destructive" />
+          Recording
+        </Badge>
+      )
+  }
 }

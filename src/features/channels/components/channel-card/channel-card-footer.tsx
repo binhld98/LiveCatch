@@ -5,7 +5,7 @@ import { Link } from 'react-router'
 
 import { Button, buttonVariants } from '@/components/ui/button.tsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip.tsx'
-import { platformNames } from '@/features/channels/lib/channel-identity.ts'
+import { platformNames } from '@/features/channels/utils/channel-identity.ts'
 import type { Channel } from '@/types/api.ts'
 
 import { ListeningButton } from './listening-button.tsx'
@@ -80,7 +80,7 @@ export function ChannelCardFooter({ channel, onStopRecording }: ChannelCardFoote
             <Button
               variant="outline"
               size="icon"
-              className={`${iconButtonClassName} text-destructive hover:text-destructive`}
+              className={cn(iconButtonClassName, 'text-destructive hover:text-destructive')}
             />
           }
         >
