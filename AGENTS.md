@@ -19,22 +19,60 @@ Work is tracked on Trello, with one board and one design canvas per sprint.
 
 ## Code Structure
 
-Code in `src/` is grouped by feature. Create a folder when you have a file to put in it.
+`src/` has three layers: shared code, then features, then the app. Imports flow only in that direction. Create a folder when you have a file to put in it.
 
-| Folder                           | Holds                                               |
-| -------------------------------- | --------------------------------------------------- |
-| `app/`                           | Routes, layouts, and the app shell                  |
-| `features/<feature>/`            | Pages for an area of the app, such as Channels      |
-| `features/<feature>/api/`        | API types and hooks that fetch or change data       |
-| `features/<feature>/components/` | Components used only by this feature                |
-| `features/<feature>/hooks/`      | Other hooks used only by this feature               |
-| `features/<feature>/lib/`        | Logic without React, and its unit tests             |
-| `fake-api/`                      | The fake back end, deleted once the real API exists |
-| `components/`, `hooks/`, `lib/`  | Code that isn't specific to one feature             |
+### App
 
-A feature can import from another feature's `api/` but from nothing else in it.
+| Folder        | Holds                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------- |
+| `app/`        | The app's entry, providers and router                                                 |
+| `app/routes/` | One route module per URL, named after it, such as `channels.tsx`. Features meet here. |
+| `app/menus/`  | Top-bar menus that no feature owns yet, passed to the layout as slot props            |
 
-Use named exports only, never `export default`, except where a tool requires one, such as `vite.config.ts`.
+### Features
+
+Each feature is a small app: everything about one area, such as Channels, sits in `features/<feature>/`. Deleting a feature breaks only the routes that use it. A feature gets only the folders below that it needs.
+
+| Folder        | Holds                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------- |
+| `api/`        | One file per request, holding its fetcher, query options and hook                     |
+| `assets/`     | Images and other static files only this feature uses                                  |
+| `components/` | Components only this feature uses                                                     |
+| `hooks/`      | Hooks only this feature uses                                                          |
+| `stores/`     | Client state only this feature uses, such as Channels' `upgrade-dialog.ts`            |
+| `types/`      | Types only this feature uses. The API's response types stay in shared `types/api.ts`. |
+| `utils/`      | Logic without React                                                                   |
+
+### Shared
+
+Code that isn't about any one feature.
+
+| Folder           | Holds                                                                                                                                                       |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `assets/`        | Static files the whole app uses                                                                                                                             |
+| `components/`    | Shared components: `ui/` from shadcn, plus `layouts/`, `errors/` and `seo/`                                                                                 |
+| `config/`        | `env.ts`, parsed from `.env`, and the route paths in `paths.ts`                                                                                             |
+| `hooks/`         | Shared hooks                                                                                                                                                |
+| `lib/`           | Preconfigured libraries, such as the API client and query defaults, and server data the shell shows on every screen, such as plan usage                     |
+| `stores/`        | Client state the whole app uses                                                                                                                             |
+| `testing/`       | Test helpers and Vitest's setup file                                                                                                                        |
+| `testing/mocks/` | The fake API: MSW handlers over an in-memory `db`. It answers `/api` in dev, on Pages and in tests, and stays for tests and demos once the real API exists. |
+| `types/`         | Shared types, such as the API's response types in `types/api.ts`                                                                                            |
+| `utils/`         | Shared logic without React                                                                                                                                  |
+
+### Rules
+
+- **Imports:** flow shared → features → app, never back, and features never import each other. Use `@/` across folders and `./` for siblings. Give each new feature its own zone in `.oxlintrc.json`.
+- **Requests:** name a request for one item `getX` and for many `getXList`, as in `get-channel-list.ts`. Read a query key only through the request's `…QueryOptions()`. Each mutation's `onError` shows its own toast, naming its action.
+- **Loaders:** a page route that reads API data exports `clientLoader(queryClient)`, which prefetches its queries without awaiting them.
+- **Tests:** unit tests go in a `__tests__/` folder beside the code. Integration tests go in `app/routes/__tests__/`, one file per route, rendered with `renderApp(url)` from `testing/test-utils.tsx`.
+- **`cn`:** Import it from `'cn'`, the `lib/utils.ts` re-exports it only for the shadcn CLI.
+
+## Code Conventions
+
+- **Exports:** use named exports only, never `export default`, except where a tool requires one, such as `vite.config.ts`.
+- **Components:** extract a component instead of writing a render function. When props pile up, split the component or pass children and slots. A helper component used by one file stays in that file.
+- **Third-party UI:** prefer wrapping a library's component in `components/ui/` and using the wrapper, so swapping the library touches one file. The router's `Link`, `lucide-react` icons and `sonner`'s `toast` are imported directly.
 
 ## Code Comments
 
@@ -45,6 +83,12 @@ Comment only what the code can't say, such as a reason, a constraint, or surpris
 - **Plans:** describe what the code does now. For unfinished work, name the card that adds it, such as `Does nothing yet: S2-3 adds start and stop listening.` Write no `TODO`, `FIXME` or `XXX`.
 - **Suppressions:** cover one line, name the rule and give a reason. Never suppress `react/rules-of-hooks` or `react/exhaustive-deps`.
 - **Generated code:** leave the comments in `src/components/ui` as shadcn generated them.
+
+## Checks
+
+- **Before reporting work ready,** run `npm run checks`. It runs the same steps as CI on every PR: format, lint, types, tests and the build.
+- **Unit and integration tests:** keep them small, and spend them on non-trivial logic and edge cases, such as a failed load or a refused start. Behaviour a reader can confirm at a glance needs no test.
+- **Pre-commit hook:** each commit runs lefthook, which fixes lint and formatting in the staged files and stages the fixes.
 
 ## Git Workflow
 
@@ -64,7 +108,7 @@ Commit messages:
 
 - Keep the subject to one lowercase line, ideally 50 characters or fewer.
 - Branch and commit types come from the same list: `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style` and `test`.
-- Scope is the feature or `src/` folder changed, such as `channels` or `fake-api`. Omit it if several.
+- Scope is the feature or `src/` folder changed, such as `channels` or `testing`. Omit it if several.
 - Add no body or footer except a `Co-Authored-By:` trailer, separated from the subject by a blank line.
 
 Releases happen only when the user asks:
