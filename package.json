@@ -12,8 +12,8 @@
     "formatcheck": "oxfmt --check",
     "typecheck": "tsc -b",
     "test": "vitest run",
-    "check": "npm run formatcheck && npm run lint && npm run typecheck && npm run test && npm run build",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install",
+    "checks": "npm run formatcheck && npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

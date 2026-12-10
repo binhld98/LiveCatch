@@ -20,6 +20,6 @@ The development server runs at <http://localhost:8484>. The committed `.env` tur
 
 ## Contributing
 
-Run `npm run check` before opening a pull request. CI runs the same checks on every pull request into `main`.
+Run `npm run checks` before opening a pull request. CI runs the same checks on every pull request into `main`.
 
 [AGENTS.md](AGENTS.md) describes the code structure, comment style, and Git workflow.

@@ -1,4 +1,4 @@
-# Fixes what it can in the staged files. Type checks, tests and the build run in `npm run check` and CI.
+# Fixes what it can in the staged files. Type checks, tests and the build run in `npm run checks` and CI.
 pre-commit:
   jobs:
     - name: lint
