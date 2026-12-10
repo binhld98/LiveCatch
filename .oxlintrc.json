@@ -25,6 +25,46 @@
       "rules": {
         "jsx-a11y/prefer-tag-over-role": "off"
       }
+    },
+    {
+      "files": ["src/features/channels/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/app/**", "@/features/**", "!@/features/channels/**"],
+                "message": "A feature imports shared code and its own files only. Features meet in app/routes/."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/components/**",
+        "src/config/**",
+        "src/hooks/**",
+        "src/lib/**",
+        "src/testing/mocks/**",
+        "src/types/**",
+        "src/utils/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/app/**", "@/features/**"],
+                "message": "Shared code imports no app or feature code."
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
