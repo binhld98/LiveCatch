@@ -1,7 +1,6 @@
-import { MutationCache, QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { type ReactNode, useState } from 'react'
-import { toast } from 'sonner'
 
 import { AppError } from '@/components/errors/app-error.tsx'
 import { ErrorBoundary } from '@/components/errors/error-boundary.tsx'
@@ -19,14 +18,6 @@ export function AppProvider({ children }: AppProviderProps) {
     () =>
       new QueryClient({
         defaultOptions: queryClientDefaults,
-        mutationCache: new MutationCache({
-          // A mutation's own onError names what failed; this only catches one that forgot to.
-          onError: (_error, _variables, _onMutateResult, mutation) => {
-            if (!mutation.options.onError) {
-              toast('Something went wrong. Try again.')
-            }
-          },
-        }),
       }),
   )
 
