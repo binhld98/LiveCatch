@@ -5,8 +5,8 @@ import { Link } from 'react-router'
 import { Button, buttonVariants } from '@/components/ui/button.tsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip.tsx'
 import { cn } from '@/lib/utils.ts'
+import type { Channel } from '@/types/api.ts'
 
-import type { Channel } from '../../api/channel.ts'
 import { platformNames } from '../../lib/channel-identity.ts'
 import { ListeningButton } from './listening-button.tsx'
 

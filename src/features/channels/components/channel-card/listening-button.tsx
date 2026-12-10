@@ -1,8 +1,9 @@
 import { Button } from '@/components/ui/button.tsx'
 import { Spinner } from '@/components/ui/spinner.tsx'
+import type { Channel } from '@/types/api.ts'
 
-import type { Channel } from '../../api/channel.ts'
-import { useStartListening, useStopListening } from '../../api/use-listening.ts'
+import { useStartListening } from '../../api/start-listening.ts'
+import { useStopListening } from '../../api/stop-listening.ts'
 
 const looks = {
   stopped: { text: 'Start listening', variant: 'default' },

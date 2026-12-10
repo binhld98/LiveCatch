@@ -1,4 +1,5 @@
-import type { Channel } from '../../api/channel.ts'
+import type { Channel } from '@/types/api.ts'
+
 import { ChannelCardDetails } from './channel-card-details.tsx'
 import { ChannelCardFooter } from './channel-card-footer.tsx'
 import { ChannelCardHeader } from './channel-card-header.tsx'

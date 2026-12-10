@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
-import type { Channel } from '../api/channel.ts'
+import type { Channel } from '@/types/api.ts'
+
 import { ChannelCard, type CardOverlayKind } from './channel-card/channel-card.tsx'
 
 type ChannelGridProps = {

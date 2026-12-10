@@ -2,7 +2,8 @@ import type { LucideIcon } from 'lucide-react'
 import { ClockIcon, InfoIcon, RadioIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-import type { Channel, StopReason } from '../../api/channel.ts'
+import type { Channel, StopReason } from '@/types/api.ts'
+
 import { LastChecked } from './last-checked.tsx'
 import { LiveStatusBadge } from './live-status-badge.tsx'
 

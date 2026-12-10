@@ -1,4 +1,4 @@
-import { useChannels } from '../api/use-channels.ts'
+import { useChannelList } from '../api/get-channel-list.ts'
 import { ChannelGridPlaceholder } from './channel-grid-placeholder.tsx'
 import { ChannelGrid } from './channel-grid.tsx'
 import { LoadFailed } from './load-failed.tsx'
@@ -7,7 +7,7 @@ import { NoChannels } from './no-channels.tsx'
 // Picks the state from whether there's data, not from the query's status, so a refetch, failed or not,
 // leaves the grid as it was.
 export function Channels() {
-  const { data, isError, isFetching, refetch } = useChannels()
+  const { data, isError, isFetching, refetch } = useChannelList()
 
   if (data) {
     return data.items.length === 0 ? <NoChannels /> : <ChannelGrid channels={data.items} />

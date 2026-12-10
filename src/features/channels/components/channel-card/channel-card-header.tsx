@@ -1,6 +1,6 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar.tsx'
+import type { Channel } from '@/types/api.ts'
 
-import type { Channel } from '../../api/channel.ts'
 import { accountName, channelInitials, platformNames } from '../../lib/channel-identity.ts'
 import { ChannelStatusBadge } from './channel-status-badge.tsx'
 
