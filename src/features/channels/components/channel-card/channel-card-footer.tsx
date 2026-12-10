@@ -1,3 +1,4 @@
+import { cn } from 'cn'
 import { ExternalLinkIcon, TrashIcon, VideoIcon } from 'lucide-react'
 import type { ReactElement, ReactNode } from 'react'
 import { Link } from 'react-router'
@@ -6,7 +7,6 @@ import { Button, buttonVariants } from '@/components/ui/button.tsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip.tsx'
 import { platformNames } from '@/features/channels/lib/channel-identity.ts'
 import type { Channel } from '@/types/api.ts'
-import { cn } from '@/utils/cn.ts'
 
 import { ListeningButton } from './listening-button.tsx'
 
