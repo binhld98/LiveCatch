@@ -1,4 +1,3 @@
-import { Popover as PopoverPrimitive } from '@base-ui/react/popover'
 import type { LucideIcon } from 'lucide-react'
 import {
   ChevronDownIcon,
@@ -88,7 +87,8 @@ export function UserMenu() {
   // The state lives here rather than in the panel, so it survives closing the panel.
   const [theme, setTheme] = useState('system')
   const [language, setLanguage] = useState('en')
-  // Controlled, so the links can close the panel. Base UI's Close would give them a button role.
+  // Controlled, so the links and Log out can close the panel.
+  // Base UI's Close would give the links a button role.
   const [open, setOpen] = useState(false)
 
   return (
@@ -164,10 +164,10 @@ export function UserMenu() {
         </ToggleRow>
         <Separator />
         {/* Auth is out of scope, so Log out only closes the panel for now. */}
-        <PopoverPrimitive.Close render={<Button variant="ghost" className={rowClassName} />}>
+        <Button variant="ghost" className={rowClassName} onClick={() => setOpen(false)}>
           <LogOutIcon aria-hidden="true" />
           Log out
-        </PopoverPrimitive.Close>
+        </Button>
       </PopoverContent>
     </Popover>
   )
