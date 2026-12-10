@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react'
+import type { ComponentProps } from 'react'
 
 import { paths } from '@/config/paths.ts'
 import { renderApp } from '@/testing/test-utils.tsx'
@@ -19,9 +20,9 @@ vi.mock('@/components/layouts/top-bar/top-bar.tsx', async (importOriginal) => {
   const { TopBar } =
     await importOriginal<typeof import('@/components/layouts/top-bar/top-bar.tsx')>()
   return {
-    TopBar: () => {
+    TopBar: (props: ComponentProps<typeof TopBar>) => {
       if (crash.layout) throw new Error('The layout crashed')
-      return <TopBar />
+      return <TopBar {...props} />
     },
   }
 })

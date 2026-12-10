@@ -1,11 +1,13 @@
 import { Outlet, useLocation, useNavigate } from 'react-router'
 
+import { NotificationsMenu } from '@/app/menus/notifications-menu.tsx'
+import { UserMenu } from '@/app/menus/user-menu.tsx'
 import { AppError } from '@/components/errors/app-error.tsx'
 import { AppLayout } from '@/components/layouts/app-layout.tsx'
 
 export function AppRoot() {
   return (
-    <AppLayout>
+    <AppLayout notifications={<NotificationsMenu />} userMenu={<UserMenu />}>
       <Outlet />
     </AppLayout>
   )
