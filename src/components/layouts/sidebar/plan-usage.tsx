@@ -1,9 +1,9 @@
-import { Meter } from '@base-ui/react/meter'
 import { GaugeIcon } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { Badge } from '@/components/ui/badge.tsx'
 import { buttonVariants } from '@/components/ui/button.tsx'
+import { Meter } from '@/components/ui/meter.tsx'
 import { SidebarMenu } from '@/components/ui/sidebar.tsx'
 import { paths } from '@/config/paths.ts'
 import { usePlanUsage } from '@/lib/plan-usage.ts'
@@ -18,7 +18,6 @@ type UsageMeterProps = {
   total: number
 }
 
-// A Base UI Meter, not shadcn's progress: this is an amount out of a limit, not a task in progress.
 // Screen readers get the name and "7.5 of 10" from the meter, so the visible row is hidden from them.
 function UsageMeter({ label, used, total }: UsageMeterProps) {
   return (
@@ -29,16 +28,12 @@ function UsageMeter({ label, used, total }: UsageMeterProps) {
           {used} <span className="font-normal text-muted-foreground">/ {total}</span>
         </span>
       </div>
-      <Meter.Root
+      <Meter
         value={used}
         max={total}
         aria-label={label}
         getAriaValueText={() => `${used} of ${total}`}
-      >
-        <Meter.Track className="h-1.5 overflow-hidden rounded-full bg-muted">
-          <Meter.Indicator className="h-full rounded-full bg-primary" />
-        </Meter.Track>
-      </Meter.Root>
+      />
     </div>
   )
 }
