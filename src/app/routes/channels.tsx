@@ -1,4 +1,4 @@
-import type { QueryClient } from '@tanstack/react-query'
+import { noop, type QueryClient } from '@tanstack/react-query'
 
 import { ContentLayout } from '@/components/layouts/content-layout.tsx'
 import { getChannelListQueryOptions } from '@/features/channels/api/get-channel-list.ts'
@@ -8,7 +8,7 @@ import { UpgradeDialog } from '@/features/channels/components/upgrade-dialog.tsx
 /** Starts loading the channels without waiting, so the page shows its placeholders until they arrive. */
 export function clientLoader(queryClient: QueryClient) {
   return () => {
-    void queryClient.prefetchQuery(getChannelListQueryOptions())
+    void queryClient.query(getChannelListQueryOptions()).catch(noop)
     return null
   }
 }
