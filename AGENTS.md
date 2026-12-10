@@ -19,20 +19,54 @@ Work is tracked on Trello, with one board and one design canvas per sprint.
 
 ## Code Structure
 
-Code in `src/` is grouped by feature. Create a folder when you have a file to put in it.
+`src/` has three layers: shared code, then features, then the app. Imports flow only in that direction. Create a folder when you have a file to put in it.
 
-| Folder                           | Holds                                               |
-| -------------------------------- | --------------------------------------------------- |
-| `app/`                           | Routes, layouts, and the app shell                  |
-| `features/<feature>/`            | Pages for an area of the app, such as Channels      |
-| `features/<feature>/api/`        | API types and hooks that fetch or change data       |
-| `features/<feature>/components/` | Components used only by this feature                |
-| `features/<feature>/hooks/`      | Other hooks used only by this feature               |
-| `features/<feature>/lib/`        | Logic without React, and its unit tests             |
-| `fake-api/`                      | The fake back end, deleted once the real API exists |
-| `components/`, `hooks/`, `lib/`  | Code that isn't specific to one feature             |
+### App
 
-A feature can import from another feature's `api/` but from nothing else in it.
+| Folder        | Holds                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------- |
+| `app/`        | The app's entry, providers and router                                                 |
+| `app/routes/` | One route module per URL, named after it, such as `channels.tsx`. Features meet here. |
+| `app/menus/`  | Top-bar menus that no feature owns yet, passed to the layout as slot props            |
+
+### Features
+
+Each feature is a small app: everything about one area, such as Channels, sits in `features/<feature>/`. Deleting a feature breaks only the routes that use it. A feature gets only the folders below that it needs.
+
+| Folder        | Holds                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------- |
+| `api/`        | One file per request, holding its fetcher, query options and hook                     |
+| `assets/`     | Images and other static files only this feature uses                                  |
+| `components/` | Components only this feature uses                                                     |
+| `hooks/`      | Hooks only this feature uses                                                          |
+| `stores/`     | Client state only this feature uses, such as Channels' `upgrade-dialog.ts`            |
+| `types/`      | Types only this feature uses. The API's response types stay in shared `types/api.ts`. |
+| `utils/`      | Logic without React                                                                   |
+
+### Shared
+
+Code that isn't about any one feature.
+
+| Folder           | Holds                                                                                                                                                       |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `assets/`        | Static files the whole app uses                                                                                                                             |
+| `components/`    | Shared components: `ui/` from shadcn, plus `layouts/`, `errors/` and `seo/`                                                                                 |
+| `config/`        | `env.ts`, parsed from `.env`, and the route paths in `paths.ts`                                                                                             |
+| `hooks/`         | Shared hooks                                                                                                                                                |
+| `lib/`           | Preconfigured libraries, such as the API client and query defaults, and server data the shell shows on every screen, such as plan usage                     |
+| `stores/`        | Client state the whole app uses                                                                                                                             |
+| `testing/`       | Test helpers and Vitest's setup file                                                                                                                        |
+| `testing/mocks/` | The fake API: MSW handlers over an in-memory `db`. It answers `/api` in dev, on Pages and in tests, and stays for tests and demos once the real API exists. |
+| `types/`         | Shared types, such as the API's response types in `types/api.ts`                                                                                            |
+| `utils/`         | Shared logic without React                                                                                                                                  |
+
+### Rules
+
+- **Imports:** a feature imports shared code and its own files, never `app/` or another feature. Shared code imports neither. Import across folders with `@/`, and siblings with `./`. `npm run lint` enforces these zones, and each new feature needs its own zone in `.oxlintrc.json`, like `src/features/channels/**`.
+- **Requests:** name a request for one item `getX` and for many `getXList`, as in `get-channel-list.ts`. Read a query key only through the request's `…QueryOptions()`. Each mutation's `onError` shows its own toast, naming its action.
+- **Loaders:** every page route that reads API data exports a `clientLoader(queryClient)`. It starts the page's queries with `queryClient.query(…).catch(noop)` and doesn't await them, so the page shows its placeholders at once.
+- **Tests:** go in a `__tests__/` folder beside the code they test. A route's tests go in one file in `app/routes/__tests__/` and render it with `renderApp(url)` from `testing/test-utils.tsx`.
+- **`cn`:** import it from `'cn'`. `lib/utils.ts` re-exports it only for the shadcn CLI.
 
 Use named exports only, never `export default`, except where a tool requires one, such as `vite.config.ts`.
 
@@ -64,7 +98,7 @@ Commit messages:
 
 - Keep the subject to one lowercase line, ideally 50 characters or fewer.
 - Branch and commit types come from the same list: `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style` and `test`.
-- Scope is the feature or `src/` folder changed, such as `channels` or `fake-api`. Omit it if several.
+- Scope is the feature or `src/` folder changed, such as `channels` or `testing`. Omit it if several.
 - Add no body or footer except a `Co-Authored-By:` trailer, separated from the subject by a blank line.
 
 Releases happen only when the user asks:
