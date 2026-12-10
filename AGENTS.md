@@ -62,11 +62,11 @@ Code that isn't about any one feature.
 
 ### Rules
 
-- **Imports:** a feature imports shared code and its own files, never `app/` or another feature. Shared code imports neither. Import across folders with `@/`, and siblings with `./`. `npm run lint` enforces these zones, and each new feature needs its own zone in `.oxlintrc.json`, like `src/features/channels/**`.
+- **Imports:** flow shared → features → app, never back, and features never import each other. Use `@/` across folders and `./` for siblings. Give each new feature its own zone in `.oxlintrc.json`.
 - **Requests:** name a request for one item `getX` and for many `getXList`, as in `get-channel-list.ts`. Read a query key only through the request's `…QueryOptions()`. Each mutation's `onError` shows its own toast, naming its action.
-- **Loaders:** every page route that reads API data exports a `clientLoader(queryClient)`. It starts the page's queries with `queryClient.query(…).catch(noop)` and doesn't await them, so the page shows its placeholders at once.
-- **Tests:** go in a `__tests__/` folder beside the code they test. A route's tests go in one file in `app/routes/__tests__/` and render it with `renderApp(url)` from `testing/test-utils.tsx`.
-- **`cn`:** import it from `'cn'`. `lib/utils.ts` re-exports it only for the shadcn CLI.
+- **Loaders:** a page route that reads API data exports `clientLoader(queryClient)`, which prefetches its queries without awaiting them.
+- **Tests:** unit tests go in a `__tests__/` folder beside the code. Integration tests go in `app/routes/__tests__/`, one file per route, rendered with `renderApp(url)` from `testing/test-utils.tsx`.
+- **`cn`:** Import it from `'cn'`, the `lib/utils.ts` re-exports it only for the shadcn CLI.
 
 ## Code Conventions
 
@@ -86,8 +86,8 @@ Comment only what the code can't say, such as a reason, a constraint, or surpris
 
 ## Checks
 
-- **Before reporting work ready or pushing,** run `npm run checks`. It runs the same steps as CI on every PR: format, lint, types, tests and the build.
-- **Tests:** keep them small, and spend them on non-trivial logic and edge cases, such as a failed load or a refused start. Behaviour a reader can confirm at a glance needs no test.
+- **Before reporting work ready,** run `npm run checks`. It runs the same steps as CI on every PR: format, lint, types, tests and the build.
+- **Unit and integration tests:** keep them small, and spend them on non-trivial logic and edge cases, such as a failed load or a refused start. Behaviour a reader can confirm at a glance needs no test.
 - **Pre-commit hook:** each commit runs lefthook, which fixes lint and formatting in the staged files and stages the fixes.
 
 ## Git Workflow
