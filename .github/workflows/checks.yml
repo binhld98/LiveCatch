@@ -23,7 +23,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      # The same checks as `npm run check`, one step each so a failure names its check.
+      # The same checks as `npm run checks`, one step each so a failure names its check.
       - run: npm run formatcheck
       - run: npm run lint
       - run: npm run typecheck

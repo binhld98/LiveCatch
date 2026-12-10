@@ -1,0 +1,11 @@
+# Fixes what it can in the staged files. Type checks, tests and the build run in `npm run checks` and CI.
+pre-commit:
+  jobs:
+    - name: lint
+      glob: '*.{ts,tsx,js}'
+      run: npx oxlint --fix {staged_files}
+      stage_fixed: true
+    - name: format
+      glob: '*.{ts,tsx,js,json,md,css,yml}'
+      run: npx oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
