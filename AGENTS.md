@@ -84,6 +84,12 @@ Comment only what the code can't say, such as a reason, a constraint, or surpris
 - **Suppressions:** cover one line, name the rule and give a reason. Never suppress `react/rules-of-hooks` or `react/exhaustive-deps`.
 - **Generated code:** leave the comments in `src/components/ui` as shadcn generated them.
 
+## Checks
+
+- **Before reporting work ready or pushing,** run `npm run checks`. It runs the same steps as CI on every PR: format, lint, types, tests and the build.
+- **Tests:** keep them small, and spend them on non-trivial logic and edge cases, such as a failed load or a refused start. Behaviour a reader can confirm at a glance needs no test.
+- **Pre-commit hook:** each commit runs lefthook, which fixes lint and formatting in the staged files and stages the fixes.
+
 ## Git Workflow
 
 `main` is the only long-lived branch and must stay releasable.
