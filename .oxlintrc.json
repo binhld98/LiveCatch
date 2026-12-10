@@ -1,12 +1,16 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc", "import", "jsx-a11y", "vitest"],
+  "plugins": ["react", "typescript", "oxc", "import", "jsx-a11y", "vitest", "unicorn"],
+  "ignorePatterns": ["public/**"],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "error",
     "import/no-default-export": "error",
     "import/no-duplicates": "warn",
-    "import/no-cycle": "warn",
+    "import/no-cycle": "error",
+    "import/no-relative-parent-imports": "error",
+    "unicorn/filename-case": ["error", { "case": "kebabCase" }],
+    "oxc/no-barrel-file": "error",
     "no-console": "warn"
   },
   "overrides": [
@@ -17,9 +21,55 @@
       }
     },
     {
+      "files": ["scripts/**"],
+      "rules": {
+        "no-console": "off"
+      }
+    },
+    {
       "files": ["src/components/ui/**"],
       "rules": {
         "jsx-a11y/prefer-tag-over-role": "off"
+      }
+    },
+    {
+      "files": ["src/features/channels/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/app/**", "@/features/**", "!@/features/channels/**"],
+                "message": "A feature imports shared code and its own files only. Features meet in app/routes/."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/components/**",
+        "src/config/**",
+        "src/hooks/**",
+        "src/lib/**",
+        "src/testing/mocks/**",
+        "src/types/**",
+        "src/utils/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/app/**", "@/features/**"],
+                "message": "Shared code imports no app or feature code."
+              }
+            ]
+          }
+        ]
       }
     }
   ]
