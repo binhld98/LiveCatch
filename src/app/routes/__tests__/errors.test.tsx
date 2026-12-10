@@ -15,8 +15,9 @@ vi.mock('@/app/routes/recordings.tsx', async (importOriginal) => {
   }
 })
 
-vi.mock('@/app/layouts/top-bar/top-bar.tsx', async (importOriginal) => {
-  const { TopBar } = await importOriginal<typeof import('@/app/layouts/top-bar/top-bar.tsx')>()
+vi.mock('@/components/layouts/top-bar/top-bar.tsx', async (importOriginal) => {
+  const { TopBar } =
+    await importOriginal<typeof import('@/components/layouts/top-bar/top-bar.tsx')>()
   return {
     TopBar: () => {
       if (crash.layout) throw new Error('The layout crashed')

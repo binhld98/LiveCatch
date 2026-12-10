@@ -1,8 +1,7 @@
 import { Outlet, useLocation, useNavigate } from 'react-router'
 
 import { AppError } from '@/components/errors/app-error.tsx'
-
-import { AppLayout } from '../layouts/app-layout.tsx'
+import { AppLayout } from '@/components/layouts/app-layout.tsx'
 
 export function AppRoot() {
   return (
