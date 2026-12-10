@@ -68,7 +68,11 @@ Code that isn't about any one feature.
 - **Tests:** go in a `__tests__/` folder beside the code they test. A route's tests go in one file in `app/routes/__tests__/` and render it with `renderApp(url)` from `testing/test-utils.tsx`.
 - **`cn`:** import it from `'cn'`. `lib/utils.ts` re-exports it only for the shadcn CLI.
 
-Use named exports only, never `export default`, except where a tool requires one, such as `vite.config.ts`.
+## Code Conventions
+
+- **Exports:** use named exports only, never `export default`, except where a tool requires one, such as `vite.config.ts`.
+- **Components:** extract a component instead of writing a render function. When props pile up, split the component or pass children and slots. A helper component used by one file stays in that file.
+- **Third-party UI:** prefer wrapping a library's component in `components/ui/` and using the wrapper, so swapping the library touches one file. The router's `Link`, `lucide-react` icons and `sonner`'s `toast` are imported directly.
 
 ## Code Comments
 
