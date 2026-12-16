@@ -22,4 +22,4 @@ The development server runs at <http://localhost:8484>. The committed `.env` tur
 
 Run `npm run checks` before opening a pull request. CI runs the same checks on every pull request into `main`.
 
-[CONVENTION.md](CONVENTION.md) describes the code structure and conventions, and [AGENTS.md](AGENTS.md) the task tracking and Git workflow.
+[AGENTS.md](AGENTS.md) describes the code structure and conventions, task tracking, and Git workflow.
