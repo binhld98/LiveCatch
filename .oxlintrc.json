@@ -50,10 +50,12 @@
     },
     {
       "files": [
+        "src/assets/**",
         "src/components/**",
         "src/config/**",
         "src/hooks/**",
         "src/lib/**",
+        "src/stores/**",
         "src/testing/mocks/**",
         "src/types/**",
         "src/utils/**"
