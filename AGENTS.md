@@ -4,6 +4,8 @@ LiveCatch records live broadcasts: users add a channel by URL and turn listening
 
 This repository holds only the user app, a React + TypeScript SPA built with Vite. The back end, admin console, and landing pages are out of scope.
 
+**Strictly follow** [CONVENTION.md](CONVENTION.md) when writing or reviewing code.
+
 ## Task Tracking
 
 Work is tracked on Trello, with one board and one design canvas per sprint.
@@ -16,16 +18,6 @@ Work is tracked on Trello, with one board and one design canvas per sprint.
 
 - **Lists:** Backlog → Queued → In Progress → In Review → Closed.
 - **Access:** agents can read, edit and move cards, including comments and labels. Never create or delete a card.
-
-## Code Comments
-
-Comment only what the code can't say, such as a reason, a constraint, or surprising library or browser behavior. When code needs a comment to say what it does, rename or rewrite it instead.
-
-- **Concise:** keep comments brief and focused on intent, usually one short sentence. Say each reason once, where the code decides it.
-- **Doc comments:** use `/** */` for what a caller needs beyond the name and type, and `//` for implementation notes. Skip JSDoc types and `@param` or `@returns` lines that restate the signature.
-- **Plans:** describe what the code does now. For unfinished work, name the card that adds it, such as `Does nothing yet: S2-3 adds start and stop listening.` Write no `TODO`, `FIXME` or `XXX`.
-- **Suppressions:** cover one line, name the rule and give a reason. Never suppress `react/rules-of-hooks` or `react/exhaustive-deps`.
-- **Generated code:** leave the comments in `src/components/ui` as shadcn generated them.
 
 ## Git Workflow
 
