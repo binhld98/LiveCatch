@@ -4,7 +4,7 @@ Each rule names what it protects. When a rule doesn't fit your case, stop and as
 
 ## Code Structure
 
-`src` is organized into **3 clear layers**: App, Feature and Shared as following:
+`src` is organized into 3 clear layers (App, Feature and Shared) as following:
 
 ```text
 src/
@@ -15,7 +15,7 @@ src/
     router.tsx      the route tree: lazy pages, loaders, error boundaries
     routes/         thin page components mirroring URL structure
 
-  # the Features: each represents a business domain
+  # the Features: each folder represents a business domain
   features/<name>/
     api/            feature-specific API requests & React Query hooks
     components/     feature-specific UI components
@@ -32,7 +32,7 @@ src/
     seo/            Head
   config/           env.ts and paths.ts
   hooks/            generic hooks
-  lib/              preconfigured 3rd-party libs and global server data
+  lib/              pre-configured 3rd-party libs and global server data
   types/            shared TypeScript types
   utils/            pure helper functions
   stores/           application state store
@@ -98,11 +98,11 @@ A pre-configured Axios instance in `src/lib/api-client.ts`. Behavior every reque
 
 Each request has one file in `features/<name>/api/`, named after the request. It holds:
 
-- The fetcher: a typed function that calls the client. A request for one item is `getX`, and for many `getXList`. A change is `doX`.
+- The fetcher: a typed function that calls the client. A request for one item is `getX`, and for many `getXList`. A change is `verbX`.
 - For a query: `getXQueryOptions()`, which packs the key with the fetcher, and a `useX({ queryConfig })` hook built from it.
-- For a mutation: a `doX({ mutationConfig })` hook. Its `onError` shows a toast. Its `onSuccess` invalidates what changed.
+- For a mutation: a `verbX({ mutationConfig })` hook. Its `onError` shows a toast. Its `onSuccess` invalidates what changed.
 
-Copy the shape of `get-channel-list.ts` for a query and `do-start-listening.ts` for a mutation.
+Copy the shape of `get-channel-list.ts` for a query and `start-listening.ts` for a mutation.
 
 - Components call hooks. URLs, the client and query keys stay inside `api/` files.
 - Every key comes from the query options. Hooks, loaders, and invalidations read key from that.

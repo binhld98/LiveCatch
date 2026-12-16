@@ -17,25 +17,6 @@ Work is tracked on Trello, with one board and one design canvas per sprint.
 - **Lists:** Backlog → Queued → In Progress → In Review → Closed.
 - **Access:** agents can read, edit and move cards, including comments and labels. Never create or delete a card.
 
-## Code Structure
-
-Code in `src/` is grouped by feature. Create a folder when you have a file to put in it.
-
-| Folder                           | Holds                                               |
-| -------------------------------- | --------------------------------------------------- |
-| `app/`                           | Routes, layouts, and the app shell                  |
-| `features/<feature>/`            | Pages for an area of the app, such as Channels      |
-| `features/<feature>/api/`        | API types and hooks that fetch or change data       |
-| `features/<feature>/components/` | Components used only by this feature                |
-| `features/<feature>/hooks/`      | Other hooks used only by this feature               |
-| `features/<feature>/lib/`        | Logic without React, and its unit tests             |
-| `fake-api/`                      | The fake back end, deleted once the real API exists |
-| `components/`, `hooks/`, `lib/`  | Code that isn't specific to one feature             |
-
-A feature can import from another feature's `api/` but from nothing else in it.
-
-Use named exports only, never `export default`, except where a tool requires one, such as `vite.config.ts`.
-
 ## Code Comments
 
 Comment only what the code can't say, such as a reason, a constraint, or surprising library or browser behavior. When code needs a comment to say what it does, rename or rewrite it instead.
