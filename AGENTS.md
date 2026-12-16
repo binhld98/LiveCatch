@@ -134,6 +134,7 @@ Copy the shape of `get-channel-list.ts` for a query and `start-listening.ts` for
 - A change in behavior ships tests. Most are integration tests, one file per route, in `app/routes/__tests__/`.
 - Test what the user sees, starting from `renderApp(paths.<page>.getHref())`. Never assert on props, state or hooks.
 - Unit tests cover pure logic, in a `__tests__` folder next to the code they test.
+- Keep tests small, and focus on non-trivial logic and edge cases. Behavior a user can confirm at a glance needs no test.
 - Fake the server, not the code. Set up data in `db`, or override a handler with `server.use(…)` to make a request fail.
 - jsdom has no layout, so after a layout change look at the page in the browser pane at 390px and 1280px.
 
@@ -191,7 +192,7 @@ Commit messages:
 
 - Keep the subject to one lowercase line, ideally 50 characters or fewer.
 - Branch and commit types come from the same list: `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style` and `test`.
-- Scope is the feature or `src/` folder changed, such as `channels` or `fake-api`. Omit it if several.
+- Scope is the feature or `src/` folder changed, such as `channels` or `testing`. Omit it if several.
 - Add no body or footer except a `Co-Authored-By:` trailer, separated from the subject by a blank line.
 
 Releases happen only when the user asks:
