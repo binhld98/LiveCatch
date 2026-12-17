@@ -33,8 +33,8 @@ beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {})
 })
 
-describe('a page that throws', () => {
-  it('shows RouteError inside the layout', async () => {
+describe('a render error', () => {
+  it('shows AppError as a full page when a page throws', async () => {
     crash.page = true
     renderApp(paths.recordings.getHref())
 
@@ -42,22 +42,10 @@ describe('a page that throws', () => {
       await screen.findByRole('heading', { level: 1, name: 'Something went wrong 😟' }),
     ).toBeInTheDocument()
     expect(document.title).toBe('LiveCatch')
-    expect(screen.getByRole('navigation')).toBeInTheDocument()
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
   })
 
-  it('clears the error when the user goes to another page', async () => {
-    crash.page = true
-    const { user } = renderApp(paths.recordings.getHref())
-
-    await screen.findByRole('heading', { level: 1, name: 'Something went wrong 😟' })
-    await user.click(screen.getByRole('link', { name: 'Overview' }))
-
-    expect(await screen.findByRole('heading', { level: 1, name: 'Overview' })).toBeInTheDocument()
-  })
-})
-
-describe('a layout that throws', () => {
-  it('shows AppError as a full page', async () => {
+  it('shows AppError as a full page when the layout throws', async () => {
     crash.layout = true
     renderApp(paths.channels.getHref())
 

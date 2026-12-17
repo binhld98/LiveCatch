@@ -2,18 +2,9 @@ import { type QueryClient, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { createBrowserRouter, type RouteObject, RouterProvider } from 'react-router'
 
-import { AppError } from '@/components/errors/app-error.tsx'
-import { RouteError } from '@/components/errors/route-error.tsx'
-import { Head } from '@/components/seo/head.tsx'
 import { paths } from '@/config/paths.ts'
 
-import { NotFoundRoute } from './routes/not-found.tsx'
-import { AppRoot } from './routes/root.tsx'
-
-// Shown in the content area while a deep-linked page's code loads on the first visit.
-function PageFallback() {
-  return <Head />
-}
+import { AppRoot, AppError } from './routes/root.tsx'
 
 export function createAppRoutes(queryClient: QueryClient): RouteObject[] {
   return [
@@ -22,9 +13,6 @@ export function createAppRoutes(queryClient: QueryClient): RouteObject[] {
       ErrorBoundary: AppError,
       children: [
         {
-          // A page that throws shows RouteError in the content area, so the sidebar and top bar keep working.
-          ErrorBoundary: RouteError,
-          HydrateFallback: PageFallback,
           children: [
             {
               path: paths.overview.path,
@@ -73,7 +61,12 @@ export function createAppRoutes(queryClient: QueryClient): RouteObject[] {
         },
       ],
     },
-    { path: '*', Component: NotFoundRoute },
+    {
+      path: '*',
+      lazy: async () => ({
+        Component: (await import('./routes/not-found.tsx')).NotFoundRoute,
+      }),
+    },
   ]
 }
 

@@ -2,8 +2,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { type ReactNode, useState } from 'react'
 
-import { AppError } from '@/components/errors/app-error.tsx'
-import { ErrorBoundary } from '@/components/errors/error-boundary.tsx'
 import { Toaster } from '@/components/ui/sonner.tsx'
 import { TooltipProvider } from '@/components/ui/tooltip.tsx'
 import { queryClientDefaults } from '@/lib/react-query.ts'
@@ -22,14 +20,12 @@ export function AppProvider({ children }: AppProviderProps) {
   )
 
   return (
-    <ErrorBoundary fallback={<AppError />}>
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider>{children}</TooltipProvider>
-        {/* Light until the app has a theme switch: with no ThemeProvider, the Toaster would follow the OS. */}
-        <Toaster theme="light" position="top-center" />
-        {/* Renders nothing outside development. */}
-        <ReactQueryDevtools />
-      </QueryClientProvider>
-    </ErrorBoundary>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>{children}</TooltipProvider>
+      {/* Light until the app has a theme switch: with no ThemeProvider, the Toaster would follow the OS. */}
+      <Toaster theme="light" position="top-center" />
+      {/* Renders nothing outside development. */}
+      <ReactQueryDevtools />
+    </QueryClientProvider>
   )
 }
