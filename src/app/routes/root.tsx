@@ -1,7 +1,7 @@
-import { Outlet } from 'react-router'
+import { Outlet, useLocation, useNavigate } from 'react-router'
 
+import { AppError } from '@/components/errors/app-error.tsx'
 import { AppLayout } from '@/components/layouts/app-layout.tsx'
-import { Head } from '@/components/seo/head.tsx'
 
 export function AppRoot() {
   return (
@@ -11,16 +11,12 @@ export function AppRoot() {
   )
 }
 
-export function AppError() {
+export function AppRootErrorBoundary() {
+  const navigate = useNavigate()
+  const { pathname, search, hash, state } = useLocation()
+
+  // The router clears a route's error on any new location, including the same URL again.
   return (
-    <main className="flex min-h-svh items-center justify-center bg-background p-4 text-center">
-      <Head />
-      <div className="flex max-w-md flex-col gap-1">
-        <h1 className="font-heading text-2xl font-semibold tracking-tight">
-          Something went wrong 😟
-        </h1>
-        <p className="text-sm text-muted-foreground">The app hit an error.</p>
-      </div>
-    </main>
+    <AppError onRetry={() => void navigate({ pathname, search, hash }, { replace: true, state })} />
   )
 }
