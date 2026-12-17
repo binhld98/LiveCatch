@@ -13,6 +13,7 @@ import { ListeningButton } from './listening-button.tsx'
 const iconButtonClassName = 'h-10 w-full'
 
 type IconActionProps = {
+  // Both the tooltip and the accessible label.
   label: string
   // The link or button itself.
   render: ReactElement
@@ -22,7 +23,9 @@ type IconActionProps = {
 function IconAction({ label, render, children }: IconActionProps) {
   return (
     <Tooltip>
-      <TooltipTrigger render={render}>{children}</TooltipTrigger>
+      <TooltipTrigger aria-label={label} render={render}>
+        {children}
+      </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>
   )

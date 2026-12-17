@@ -11,17 +11,12 @@ async function findCard(name: string) {
   return heading.closest('article')!
 }
 
-// The icon buttons have no accessible name, so the trash icon is what tells the Remove button apart.
-function getRemoveButton(card: HTMLElement) {
-  return card.querySelector<HTMLButtonElement>('button:has(.lucide-trash)')!
-}
-
 describe('removing a channel', () => {
   it('takes the card off the grid and says so', async () => {
     const { user } = renderApp(paths.channels.getHref())
     const card = await findCard('山里人家')
 
-    await user.click(getRemoveButton(card))
+    await user.click(within(card).getByRole('button', { name: 'Remove' }))
     expect(within(card).getByText('Remove this channel?')).toBeInTheDocument()
     expect(within(card).getByText('Its recordings stay until they expire.')).toBeInTheDocument()
     await user.click(within(card).getByRole('button', { name: 'Remove channel' }))
@@ -34,7 +29,7 @@ describe('removing a channel', () => {
     const { user } = renderApp(paths.channels.getHref())
     const card = await findCard('Mai Bakes')
 
-    await user.click(getRemoveButton(card))
+    await user.click(within(card).getByRole('button', { name: 'Remove' }))
 
     expect(
       within(card).getByText(
@@ -47,7 +42,7 @@ describe('removing a channel', () => {
     const { user } = renderApp(paths.channels.getHref())
     const card = await findCard('山里人家')
 
-    await user.click(getRemoveButton(card))
+    await user.click(within(card).getByRole('button', { name: 'Remove' }))
     await user.click(within(card).getByRole('button', { name: 'Cancel' }))
 
     expect(within(card).queryByText('Remove this channel?')).not.toBeInTheDocument()
@@ -63,7 +58,7 @@ describe('removing a channel', () => {
     const { user } = renderApp(paths.channels.getHref())
     const card = await findCard('山里人家')
 
-    await user.click(getRemoveButton(card))
+    await user.click(within(card).getByRole('button', { name: 'Remove' }))
     await user.click(within(card).getByRole('button', { name: 'Remove channel' }))
 
     expect(await screen.findByText("Couldn't remove the channel. Try again.")).toBeInTheDocument()
