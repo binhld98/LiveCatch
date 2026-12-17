@@ -5,10 +5,10 @@ import type { Channel } from '@/types/api.ts'
 import { ChannelCardDetails } from './channel-card-details.tsx'
 import { ChannelCardFooter } from './channel-card-footer.tsx'
 import { ChannelCardHeader } from './channel-card-header.tsx'
+import { RemoveChannelOverlay } from './remove-channel-overlay.tsx'
 import { StopRecordingOverlay } from './stop-recording-overlay.tsx'
 
-/** S2-7 adds 'remove'. */
-export type CardOverlayKind = 'stopRecording'
+export type CardOverlayKind = 'stopRecording' | 'remove'
 
 type ChannelCardProps = {
   channel: Channel
@@ -29,10 +29,14 @@ export function ChannelCard({ channel, overlay, onOverlayChange }: ChannelCardPr
         <ChannelCardFooter
           channel={channel}
           onStopRecording={() => onOverlayChange('stopRecording')}
+          onRemove={() => onOverlayChange('remove')}
         />
       </div>
       {overlay === 'stopRecording' && (
         <StopRecordingOverlay channelId={channel.id} onClose={() => onOverlayChange(null)} />
+      )}
+      {overlay === 'remove' && (
+        <RemoveChannelOverlay channel={channel} onClose={() => onOverlayChange(null)} />
       )}
     </article>
   )

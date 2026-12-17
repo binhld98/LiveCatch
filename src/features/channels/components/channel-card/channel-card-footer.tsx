@@ -34,9 +34,10 @@ function IconAction({ label, render, children }: IconActionProps) {
 type ChannelCardFooterProps = {
   channel: Channel
   onStopRecording: () => void
+  onRemove: () => void
 }
 
-export function ChannelCardFooter({ channel, onStopRecording }: ChannelCardFooterProps) {
+export function ChannelCardFooter({ channel, onStopRecording, onRemove }: ChannelCardFooterProps) {
   // cn, as in Button: buttonVariants alone keeps the base's transparent border and 32px size.
   const linkClassName = cn(
     buttonVariants({ variant: 'outline', size: 'icon' }),
@@ -73,7 +74,6 @@ export function ChannelCardFooter({ channel, onStopRecording }: ChannelCardFoote
         >
           <VideoIcon aria-hidden="true" />
         </IconAction>
-        {/* Does nothing yet: S2-7 adds the remove overlay. */}
         <IconAction
           label="Remove"
           render={
@@ -81,6 +81,7 @@ export function ChannelCardFooter({ channel, onStopRecording }: ChannelCardFoote
               variant="outline"
               size="icon"
               className={cn(iconButtonClassName, 'text-destructive hover:text-destructive')}
+              onClick={onRemove}
             />
           }
         >
