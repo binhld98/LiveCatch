@@ -16,13 +16,12 @@ vi.mock('@/app/routes/recordings.tsx', async (importOriginal) => {
   }
 })
 
-vi.mock('@/components/layouts/top-bar/top-bar.tsx', async (importOriginal) => {
-  const { TopBar } =
-    await importOriginal<typeof import('@/components/layouts/top-bar/top-bar.tsx')>()
+vi.mock('@/components/layouts/app-layout.tsx', async (importOriginal) => {
+  const { AppLayout } = await importOriginal<typeof import('@/components/layouts/app-layout.tsx')>()
   return {
-    TopBar: (props: ComponentProps<typeof TopBar>) => {
+    AppLayout: (props: ComponentProps<typeof AppLayout>) => {
       if (crash.layout) throw new Error('The layout crashed')
-      return <TopBar {...props} />
+      return <AppLayout {...props} />
     },
   }
 })
@@ -43,7 +42,7 @@ describe('a page that throws', () => {
       await screen.findByRole('heading', { level: 1, name: 'Something went wrong 😟' }),
     ).toBeInTheDocument()
     expect(document.title).toBe('LiveCatch')
-    expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
+    expect(screen.getByRole('navigation')).toBeInTheDocument()
 
     crash.page = false
     await user.click(screen.getByRole('button', { name: 'Try again' }))
@@ -71,12 +70,12 @@ describe('a layout that throws', () => {
       await screen.findByRole('heading', { level: 1, name: 'Something went wrong 😟' }),
     ).toBeInTheDocument()
     expect(document.title).toBe('LiveCatch')
-    expect(screen.queryByRole('navigation', { name: 'Main' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
 
     crash.layout = false
     await user.click(screen.getByRole('button', { name: 'Try again' }))
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Channels' })).toBeInTheDocument()
-    expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
+    expect(screen.getByRole('navigation')).toBeInTheDocument()
   })
 })

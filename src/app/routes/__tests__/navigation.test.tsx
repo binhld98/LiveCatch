@@ -15,7 +15,7 @@ it('shows the not-found page outside the app layout', async () => {
     await screen.findByRole('heading', { level: 1, name: '404 not found' }),
   ).toBeInTheDocument()
   expect(document.title).toBe('404 not found')
-  expect(screen.queryByRole('navigation', { name: 'Main' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
 
   await user.click(screen.getByRole('link', { name: 'Go to Overview' }))
   expect(await screen.findByRole('heading', { level: 1, name: 'Overview' })).toBeInTheDocument()

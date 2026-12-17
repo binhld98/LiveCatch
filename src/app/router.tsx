@@ -6,8 +6,8 @@ import { PageError } from '@/components/errors/page-error.tsx'
 import { Head } from '@/components/seo/head.tsx'
 import { paths } from '@/config/paths.ts'
 
-import { AppRoot, ErrorBoundary as AppRootErrorBoundary } from './routes/app-root.tsx'
 import { NotFoundRoute } from './routes/not-found.tsx'
+import { AppRoot, AppRootErrorBoundary } from './routes/root.tsx'
 
 // Shown in the content area while a deep-linked page's code loads on the first visit.
 function PageFallback() {
