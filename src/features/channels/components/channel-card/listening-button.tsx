@@ -37,17 +37,8 @@ export function ListeningButton({ channel, onStopRecording }: ListeningButtonPro
   }
 
   return (
-    // Focusable while busy, so keyboard focus stays here instead of falling back to the page. It is then
-    // aria-disabled, not :disabled, so the dimming comes from data-disabled.
-    <Button
-      variant={variant}
-      className="h-10 w-full data-disabled:opacity-50"
-      disabled={busy}
-      focusableWhenDisabled
-      onClick={handleClick}
-    >
-      {/* Hidden from screen readers: the button is already announced as disabled. */}
-      {busy && <Spinner aria-hidden="true" />}
+    <Button variant={variant} className="h-10 w-full" disabled={busy} onClick={handleClick}>
+      {busy && <Spinner />}
       {text}
     </Button>
   )

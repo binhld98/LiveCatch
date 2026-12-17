@@ -16,9 +16,8 @@ export function ChannelCardHeader({ channel }: ChannelCardHeaderProps) {
 
   return (
     <div className="flex items-center gap-3">
-      {/* Decorative: the name is right beside it. */}
-      <Avatar aria-hidden="true" className="size-12">
-        <AvatarImage src={channel.avatarUrl ?? undefined} alt="" />
+      <Avatar className="size-12">
+        <AvatarImage src={channel.avatarUrl ?? undefined} />
         <AvatarFallback className="text-base font-semibold">
           {channelInitials(channel.name)}
         </AvatarFallback>
@@ -54,7 +53,7 @@ function ChannelStatusBadge({ status }: ChannelStatusBadgeProps) {
     case 'recording':
       return (
         <Badge variant="destructive">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-destructive" />
+          <span className="size-1.5 rounded-full bg-destructive" />
           Recording
         </Badge>
       )

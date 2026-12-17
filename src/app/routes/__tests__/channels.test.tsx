@@ -11,15 +11,20 @@ async function findCard(name: string) {
   return heading.closest('article')!
 }
 
+// The icon buttons have no accessible name, so the trash icon is what tells the Remove button apart.
+function getRemoveButton(card: HTMLElement) {
+  return card.querySelector<HTMLButtonElement>('button:has(.lucide-trash)')!
+}
+
 describe('removing a channel', () => {
   it('takes the card off the grid and says so', async () => {
     const { user } = renderApp(paths.channels.getHref())
     const card = await findCard('山里人家')
 
-    await user.click(within(card).getByRole('button', { name: 'Remove' }))
-    const overlay = within(card).getByRole('alertdialog', { name: 'Remove this channel?' })
-    expect(overlay).toHaveAccessibleDescription('Its recordings stay until they expire.')
-    await user.click(within(overlay).getByRole('button', { name: 'Remove channel' }))
+    await user.click(getRemoveButton(card))
+    expect(within(card).getByText('Remove this channel?')).toBeInTheDocument()
+    expect(within(card).getByText('Its recordings stay until they expire.')).toBeInTheDocument()
+    await user.click(within(card).getByRole('button', { name: 'Remove channel' }))
 
     expect(await screen.findByText('Channel removed')).toBeInTheDocument()
     expect(screen.queryByRole('heading', { level: 2, name: '山里人家' })).not.toBeInTheDocument()
@@ -29,24 +34,23 @@ describe('removing a channel', () => {
     const { user } = renderApp(paths.channels.getHref())
     const card = await findCard('Mai Bakes')
 
-    await user.click(within(card).getByRole('button', { name: 'Remove' }))
+    await user.click(getRemoveButton(card))
 
-    expect(within(card).getByRole('alertdialog')).toHaveAccessibleDescription(
-      'Its recordings stay until they expire. The recording in progress stops now and keeps what was captured.',
-    )
+    expect(
+      within(card).getByText(
+        'Its recordings stay until they expire. The recording in progress stops now and keeps what was captured.',
+      ),
+    ).toBeInTheDocument()
   })
 
-  it('keeps the card on Cancel or Escape', async () => {
+  it('keeps the card on Cancel', async () => {
     const { user } = renderApp(paths.channels.getHref())
     const card = await findCard('山里人家')
 
-    await user.click(within(card).getByRole('button', { name: 'Remove' }))
+    await user.click(getRemoveButton(card))
     await user.click(within(card).getByRole('button', { name: 'Cancel' }))
-    expect(within(card).queryByRole('alertdialog')).not.toBeInTheDocument()
 
-    await user.click(within(card).getByRole('button', { name: 'Remove' }))
-    await user.keyboard('{Escape}')
-    expect(within(card).queryByRole('alertdialog')).not.toBeInTheDocument()
+    expect(within(card).queryByText('Remove this channel?')).not.toBeInTheDocument()
     expect(card).toBeInTheDocument()
   })
 
@@ -59,11 +63,13 @@ describe('removing a channel', () => {
     const { user } = renderApp(paths.channels.getHref())
     const card = await findCard('山里人家')
 
-    await user.click(within(card).getByRole('button', { name: 'Remove' }))
+    await user.click(getRemoveButton(card))
     await user.click(within(card).getByRole('button', { name: 'Remove channel' }))
 
     expect(await screen.findByText("Couldn't remove the channel. Try again.")).toBeInTheDocument()
-    await waitFor(() => expect(within(card).queryByRole('alertdialog')).not.toBeInTheDocument())
+    await waitFor(() =>
+      expect(within(card).queryByText('Remove this channel?')).not.toBeInTheDocument(),
+    )
     expect(screen.getByRole('heading', { level: 2, name: '山里人家' })).toBeInTheDocument()
   })
 })

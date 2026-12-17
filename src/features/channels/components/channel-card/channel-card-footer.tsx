@@ -13,7 +13,6 @@ import { ListeningButton } from './listening-button.tsx'
 const iconButtonClassName = 'h-10 w-full'
 
 type IconActionProps = {
-  // Both the tooltip and the accessible label.
   label: string
   // The link or button itself.
   render: ReactElement
@@ -23,9 +22,7 @@ type IconActionProps = {
 function IconAction({ label, render, children }: IconActionProps) {
   return (
     <Tooltip>
-      <TooltipTrigger aria-label={label} render={render}>
-        {children}
-      </TooltipTrigger>
+      <TooltipTrigger render={render}>{children}</TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>
   )
@@ -51,7 +48,6 @@ export function ChannelCardFooter({ channel, onStopRecording, onRemove }: Channe
         <IconAction
           label={`Open on ${platformNames[channel.platform]}`}
           render={
-            // oxlint-disable-next-line jsx-a11y/control-has-associated-label -- TooltipTrigger adds the label and icon
             <a
               href={channel.profileUrl}
               target="_blank"
@@ -60,7 +56,7 @@ export function ChannelCardFooter({ channel, onStopRecording, onRemove }: Channe
             />
           }
         >
-          <ExternalLinkIcon aria-hidden="true" />
+          <ExternalLinkIcon />
         </IconAction>
         {/* Recordings ignores the channel for now. */}
         <IconAction
@@ -72,7 +68,7 @@ export function ChannelCardFooter({ channel, onStopRecording, onRemove }: Channe
             />
           }
         >
-          <VideoIcon aria-hidden="true" />
+          <VideoIcon />
         </IconAction>
         <IconAction
           label="Remove"
@@ -85,7 +81,7 @@ export function ChannelCardFooter({ channel, onStopRecording, onRemove }: Channe
             />
           }
         >
-          <TrashIcon aria-hidden="true" />
+          <TrashIcon />
         </IconAction>
       </div>
     </div>

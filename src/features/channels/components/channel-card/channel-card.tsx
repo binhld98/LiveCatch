@@ -19,11 +19,7 @@ type ChannelCardProps = {
 export function ChannelCard({ channel, overlay, onOverlayChange }: ChannelCardProps) {
   return (
     <article className="relative min-w-0 overflow-hidden rounded-xl border bg-card text-card-foreground">
-      {/* Inert under an overlay, so Tab skips the blurred controls. */}
-      <div
-        inert={overlay !== null}
-        className={cn('flex h-full flex-col gap-3 p-4', overlay !== null && 'blur-[3px]')}
-      >
+      <div className={cn('flex h-full flex-col gap-3 p-4', overlay !== null && 'blur-[3px]')}>
         <ChannelCardHeader channel={channel} />
         <ChannelCardDetails channel={channel} />
         <ChannelCardFooter
