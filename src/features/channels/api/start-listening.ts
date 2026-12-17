@@ -1,10 +1,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 
-import { openUpgradeDialog } from '@/features/channels/stores/upgrade-dialog.ts'
 import { api } from '@/lib/api-client.ts'
 import { getPlanUsageQueryOptions } from '@/lib/plan-usage.ts'
 import type { MutationConfig } from '@/lib/react-query.ts'
+import { openUpgradeDialog } from '@/stores/upgrade-dialog.ts'
 import type { StartListeningResult } from '@/types/api.ts'
 
 import { getChannelListQueryOptions } from './get-channel-list.ts'

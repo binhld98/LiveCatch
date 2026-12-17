@@ -18,7 +18,6 @@ src/
     provider.tsx    global providers and the last-resort error boundary
     router.tsx      the route tree: lazy pages, loaders, error boundaries
     routes/         thin page components mirroring the URL structure
-      root.tsx      the app shell
 
   # the Features: each folder represents a business domain
   features/<name>/
@@ -32,8 +31,8 @@ src/
   # the Shared: holds core building blocks
   components/
     ui/             shadcn primitives as generated, plus our own wrappers
-    layouts/        AppLayout, ContentLayout
-    errors/         AppError, PageError, ErrorBoundary
+    layouts/        AppLayout (app shell), ContentLayout
+    errors/         AppError, RouteError, ErrorBoundary
     seo/            Head
   config/           env.ts and paths.ts
   hooks/            generic hooks
@@ -128,7 +127,7 @@ Copy the shape of `get-channel-list.ts` for a query and `start-listening.ts` for
 
 ## Errors
 
-- Render errors: a page that throws shows `PageError` inside the layout, and a crash in the shell shows `AppError`.
+- Render errors: a page that throws shows `RouteError` inside the layout, and a crash in the shell shows `AppError`.
 - API errors: a failed mutation reports itself through its toast, and a failed load through the page's own error state.
 - Production error tracking isn't decided yet. Ask the user before adding a tool such as Sentry.
 

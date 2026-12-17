@@ -3,6 +3,7 @@ import { http, HttpResponse } from 'msw'
 
 import { env } from '@/config/env.ts'
 import { paths } from '@/config/paths.ts'
+import { db } from '@/testing/mocks/db.ts'
 import { server } from '@/testing/mocks/server.ts'
 import { renderApp } from '@/testing/test-utils.tsx'
 
@@ -66,5 +67,35 @@ describe('removing a channel', () => {
       expect(within(card).queryByText('Remove this channel?')).not.toBeInTheDocument(),
     )
     expect(screen.getByRole('heading', { level: 2, name: '山里人家' })).toBeInTheDocument()
+  })
+})
+
+describe('starting listening when the plan refuses', () => {
+  beforeEach(() => {
+    db.plan.listenerLimit = 5
+  })
+
+  it('opens the upgrade dialog', async () => {
+    const { user } = renderApp(paths.channels.getHref())
+    const card = await findCard('山里人家')
+
+    await user.click(within(card).getByRole('button', { name: 'Start listening' }))
+
+    expect(
+      await screen.findByRole('dialog', { name: 'All your listeners are in use' }),
+    ).toBeInTheDocument()
+  })
+
+  it('opens the upgrade dialog on the page the user moved to', async () => {
+    const { user } = renderApp(paths.channels.getHref())
+    const card = await findCard('山里人家')
+
+    await user.click(within(card).getByRole('button', { name: 'Start listening' }))
+    await user.click(screen.getByRole('link', { name: 'Overview' }))
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Overview' })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('dialog', { name: 'All your listeners are in use' }),
+    ).toBeInTheDocument()
   })
 })

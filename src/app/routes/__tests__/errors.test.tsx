@@ -34,48 +34,37 @@ beforeEach(() => {
 })
 
 describe('a page that throws', () => {
-  it('shows PageError inside the layout, and "Try again" renders the page again', async () => {
+  it('shows RouteError inside the layout', async () => {
     crash.page = true
-    const { user } = renderApp(paths.recordings.getHref())
+    renderApp(paths.recordings.getHref())
 
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Something went wrong 😟' }),
     ).toBeInTheDocument()
     expect(document.title).toBe('LiveCatch')
     expect(screen.getByRole('navigation')).toBeInTheDocument()
-
-    crash.page = false
-    await user.click(screen.getByRole('button', { name: 'Try again' }))
-
-    expect(await screen.findByRole('heading', { level: 1, name: 'Recordings' })).toBeInTheDocument()
-    expect(document.title).toBe('Recordings')
   })
 
   it('clears the error when the user goes to another page', async () => {
     crash.page = true
     const { user } = renderApp(paths.recordings.getHref())
 
-    await user.click(await screen.findByRole('link', { name: 'Go to Overview' }))
+    await screen.findByRole('heading', { level: 1, name: 'Something went wrong 😟' })
+    await user.click(screen.getByRole('link', { name: 'Overview' }))
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Overview' })).toBeInTheDocument()
   })
 })
 
 describe('a layout that throws', () => {
-  it('shows AppError as a full page, and "Try again" renders the app again', async () => {
+  it('shows AppError as a full page', async () => {
     crash.layout = true
-    const { user } = renderApp(paths.channels.getHref())
+    renderApp(paths.channels.getHref())
 
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Something went wrong 😟' }),
     ).toBeInTheDocument()
     expect(document.title).toBe('LiveCatch')
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
-
-    crash.layout = false
-    await user.click(screen.getByRole('button', { name: 'Try again' }))
-
-    expect(await screen.findByRole('heading', { level: 1, name: 'Channels' })).toBeInTheDocument()
-    expect(screen.getByRole('navigation')).toBeInTheDocument()
   })
 })
