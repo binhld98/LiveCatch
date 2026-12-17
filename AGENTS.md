@@ -18,6 +18,7 @@ src/
     provider.tsx    global providers and the last-resort error boundary
     router.tsx      the route tree: lazy pages, loaders, error boundaries
     routes/         thin page components mirroring the URL structure
+      root.tsx      the app shell
 
   # the Features: each folder represents a business domain
   features/<name>/
@@ -28,7 +29,7 @@ src/
     utils/          feature-specific helper functions
     stores/         feature-specific state stores
 
-  # the Shared: holds generic building blocks
+  # the Shared: holds core building blocks
   components/
     ui/             shadcn primitives as generated, plus our own wrappers
     layouts/        AppLayout, ContentLayout
@@ -52,6 +53,7 @@ Rules:
 - A feature gets only the folders it needs.
 - Give each new feature its own zone in `.oxlintrc.json`, copied from the existing one.
 - `lib/utils.ts` re-exports `cn` for the shadcn CLI only. Import `cn` from `'cn'`.
+- Use `es-toolkit` for generic helpers. Add one to `utils/` only if it has none.
 - Every API request and response type lives in `types/api.ts`.
 - Code splits at routes. `router.tsx` loads each page with `lazy`.
 
