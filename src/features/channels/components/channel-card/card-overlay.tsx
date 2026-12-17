@@ -1,5 +1,3 @@
-import type { KeyboardEvent } from 'react'
-
 import { Button } from '@/components/ui/button.tsx'
 import { Spinner } from '@/components/ui/spinner.tsx'
 
@@ -13,10 +11,7 @@ type CardOverlayProps = {
   onCancel: () => void
 }
 
-/**
- * A confirmation that covers its card, which ChannelCard blurs beneath it. Not modal: the rest of the grid
- * stays usable, so Escape works only while focus is inside.
- */
+/** A confirmation that covers its card, which ChannelCard blurs beneath it. The rest of the grid stays usable. */
 export function CardOverlay({
   title,
   description,
@@ -25,17 +20,8 @@ export function CardOverlay({
   onConfirm,
   onCancel,
 }: CardOverlayProps) {
-  function handleKeyDown(event: KeyboardEvent) {
-    if (event.key === 'Escape' && !busy) {
-      onCancel()
-    }
-  }
-
   return (
-    <div
-      className="absolute inset-0 flex flex-col justify-center gap-2 bg-card/80 p-4"
-      onKeyDown={handleKeyDown}
-    >
+    <div className="absolute inset-0 flex flex-col justify-center gap-2 bg-card/80 p-4">
       <p className="text-[15px] font-semibold">{title}</p>
       <p className="text-[13px]">{description}</p>
       <div className="flex gap-2 pt-1">
