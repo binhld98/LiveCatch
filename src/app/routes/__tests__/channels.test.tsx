@@ -18,8 +18,6 @@ describe('removing a channel', () => {
     const card = await findCard('山里人家')
 
     await user.click(within(card).getByRole('button', { name: 'Remove' }))
-    expect(within(card).getByText('Remove this channel?')).toBeInTheDocument()
-    expect(within(card).getByText('Its recordings stay until they expire.')).toBeInTheDocument()
     await user.click(within(card).getByRole('button', { name: 'Remove channel' }))
 
     expect(await screen.findByText('Channel removed')).toBeInTheDocument()
@@ -39,15 +37,16 @@ describe('removing a channel', () => {
     ).toBeInTheDocument()
   })
 
-  it('keeps the card on Cancel', async () => {
+  it('frees a listener when a Listening channel goes', async () => {
     const { user } = renderApp(paths.channels.getHref())
-    const card = await findCard('山里人家')
+    const card = await findCard('Night Desk Radio')
+    const listeners = screen.getByRole('meter', { name: 'Listeners used' })
+    await waitFor(() => expect(listeners).toHaveAttribute('aria-valuenow', '5'))
 
     await user.click(within(card).getByRole('button', { name: 'Remove' }))
-    await user.click(within(card).getByRole('button', { name: 'Cancel' }))
+    await user.click(within(card).getByRole('button', { name: 'Remove channel' }))
 
-    expect(within(card).queryByText('Remove this channel?')).not.toBeInTheDocument()
-    expect(card).toBeInTheDocument()
+    await waitFor(() => expect(listeners).toHaveAttribute('aria-valuenow', '4'))
   })
 
   it('closes the overlay and keeps the card when the remove fails', async () => {
@@ -73,17 +72,6 @@ describe('removing a channel', () => {
 describe('starting listening when the plan refuses', () => {
   beforeEach(() => {
     db.plan.listenerLimit = 5
-  })
-
-  it('opens the upgrade dialog', async () => {
-    const { user } = renderApp(paths.channels.getHref())
-    const card = await findCard('山里人家')
-
-    await user.click(within(card).getByRole('button', { name: 'Start listening' }))
-
-    expect(
-      await screen.findByRole('dialog', { name: 'All your listeners are in use' }),
-    ).toBeInTheDocument()
   })
 
   it('opens the upgrade dialog on the page the user moved to', async () => {

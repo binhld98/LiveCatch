@@ -80,7 +80,7 @@ function UsageMeter({ label, used, total }: UsageMeterProps) {
           {used} <span className="font-normal text-muted-foreground">/ {total}</span>
         </span>
       </div>
-      <Meter value={used} max={total} />
+      <Meter aria-label={label} value={used} max={total} />
     </div>
   )
 }
