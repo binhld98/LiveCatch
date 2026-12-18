@@ -1,6 +1,8 @@
 import '@testing-library/jest-dom/vitest'
 import { toast } from 'sonner'
 
+import { useUpgradeDialog } from '@/stores/upgrade-dialog.ts'
+
 import { resetDb } from './mocks/db.ts'
 import { server } from './mocks/server.ts'
 
@@ -10,6 +12,8 @@ afterEach(() => {
   resetDb()
   // Sonner keeps its toasts at module level, so they'd show again in the next test's Toaster.
   toast.dismiss()
+  // Zustand stores live at module level too.
+  useUpgradeDialog.setState(useUpgradeDialog.getInitialState())
 })
 afterAll(() => server.close())
 

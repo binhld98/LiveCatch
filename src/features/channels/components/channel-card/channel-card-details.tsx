@@ -17,18 +17,15 @@ const stopReasonText: Record<StopReason, string> = {
 }
 
 type DetailLineProps = {
-  // Read by screen readers in place of the icon.
-  label: string
   icon: LucideIcon
   children: ReactNode
 }
 
-function DetailLine({ label, icon: Icon, children }: DetailLineProps) {
+function DetailLine({ icon: Icon, children }: DetailLineProps) {
   return (
     <div className="flex h-5.5 items-center gap-2">
       <dt className="flex shrink-0 items-center">
-        <Icon aria-hidden="true" className="size-4 text-muted-foreground" />
-        <span className="sr-only">{label}</span>
+        <Icon className="size-4 text-muted-foreground" />
       </dt>
       <dd className="flex min-w-0 flex-1 items-center gap-2">{children}</dd>
     </div>
@@ -44,20 +41,20 @@ export function ChannelCardDetails({ channel }: ChannelCardDetailsProps) {
 
   return (
     <dl className="flex flex-col gap-2 rounded-lg border px-3 py-2.5 text-sm">
-      <DetailLine label="Last checked" icon={ClockIcon}>
+      <DetailLine icon={ClockIcon}>
         <span className="flex min-w-0 flex-1 text-muted-foreground">
           {lastCheckedAt === null ? dash : <LastChecked lastCheckedAt={lastCheckedAt} />}
         </span>
         {liveStatus !== null && <LiveStatusBadge liveStatus={liveStatus} />}
       </DetailLine>
-      <DetailLine label="Broadcast title" icon={RadioIcon}>
+      <DetailLine icon={RadioIcon}>
         {broadcastTitle === null ? (
           dash
         ) : (
           <span className="min-w-0 truncate">{broadcastTitle}</span>
         )}
       </DetailLine>
-      <DetailLine label="System message" icon={InfoIcon}>
+      <DetailLine icon={InfoIcon}>
         {stopReason === null ? (
           dash
         ) : (

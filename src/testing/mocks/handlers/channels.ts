@@ -103,4 +103,15 @@ export const channelsHandlers = [
       return HttpResponse.json<Channel>(channel)
     },
   ),
+
+  http.delete<ChannelParams>(
+    `${env.API_URL}/channels/:channelId`,
+    async ({ params: { channelId } }) => {
+      await networkDelay()
+      const index = db.channels.findIndex(({ id }) => id === channelId)
+      if (index === -1) return noChannel(channelId)
+      db.channels.splice(index, 1)
+      return new HttpResponse(null, { status: 204 })
+    },
+  ),
 ]

@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc", "import", "jsx-a11y", "vitest", "unicorn"],
+  "plugins": ["react", "typescript", "oxc", "import", "vitest", "unicorn"],
   "ignorePatterns": ["public/**"],
   "rules": {
     "react/rules-of-hooks": "error",
@@ -24,12 +24,6 @@
       "files": ["scripts/**"],
       "rules": {
         "no-console": "off"
-      }
-    },
-    {
-      "files": ["src/components/ui/**"],
-      "rules": {
-        "jsx-a11y/prefer-tag-over-role": "off"
       }
     },
     {

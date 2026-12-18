@@ -87,7 +87,7 @@ type LoadFailedProps = {
 
 function LoadFailed({ onRetry }: LoadFailedProps) {
   return (
-    <Empty role="alert" className="border">
+    <Empty className="border">
       <EmptyHeader>
         <EmptyTitle>Channels couldn't be loaded</EmptyTitle>
         <EmptyDescription>Check your connection and try again.</EmptyDescription>

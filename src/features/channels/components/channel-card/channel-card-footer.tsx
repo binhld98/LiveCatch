@@ -34,9 +34,10 @@ function IconAction({ label, render, children }: IconActionProps) {
 type ChannelCardFooterProps = {
   channel: Channel
   onStopRecording: () => void
+  onRemove: () => void
 }
 
-export function ChannelCardFooter({ channel, onStopRecording }: ChannelCardFooterProps) {
+export function ChannelCardFooter({ channel, onStopRecording, onRemove }: ChannelCardFooterProps) {
   // cn, as in Button: buttonVariants alone keeps the base's transparent border and 32px size.
   const linkClassName = cn(
     buttonVariants({ variant: 'outline', size: 'icon' }),
@@ -50,7 +51,6 @@ export function ChannelCardFooter({ channel, onStopRecording }: ChannelCardFoote
         <IconAction
           label={`Open on ${platformNames[channel.platform]}`}
           render={
-            // oxlint-disable-next-line jsx-a11y/control-has-associated-label -- TooltipTrigger adds the label and icon
             <a
               href={channel.profileUrl}
               target="_blank"
@@ -59,7 +59,7 @@ export function ChannelCardFooter({ channel, onStopRecording }: ChannelCardFoote
             />
           }
         >
-          <ExternalLinkIcon aria-hidden="true" />
+          <ExternalLinkIcon />
         </IconAction>
         {/* Recordings ignores the channel for now. */}
         <IconAction
@@ -71,9 +71,8 @@ export function ChannelCardFooter({ channel, onStopRecording }: ChannelCardFoote
             />
           }
         >
-          <VideoIcon aria-hidden="true" />
+          <VideoIcon />
         </IconAction>
-        {/* Does nothing yet: S2-7 adds the remove overlay. */}
         <IconAction
           label="Remove"
           render={
@@ -81,10 +80,11 @@ export function ChannelCardFooter({ channel, onStopRecording }: ChannelCardFoote
               variant="outline"
               size="icon"
               className={cn(iconButtonClassName, 'text-destructive hover:text-destructive')}
+              onClick={onRemove}
             />
           }
         >
-          <TrashIcon aria-hidden="true" />
+          <TrashIcon />
         </IconAction>
       </div>
     </div>

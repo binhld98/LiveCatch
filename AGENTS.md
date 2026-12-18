@@ -124,6 +124,7 @@ Copy the shape of `get-channel-list.ts` for a query and `start-listening.ts` for
 - Keep code, styles and state close to where they're used. A family of components gets its own folder.
 - Add generic components to `components/ui/` with the shadcn CLI, or wrap a third-party one there when shadcn has none.
 - `children` is the most basic optimization: it doesn't re-render when the wrapper's state changes.
+- For accessibility, add only an `aria-label` on elements with no visible text, so tests can find them with `getByRole`.
 
 ## Errors
 
