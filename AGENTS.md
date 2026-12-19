@@ -55,18 +55,14 @@ Rules:
 - `lib/utils.ts` re-exports `cn` for the shadcn CLI only. Import `cn` from `'cn'`.
 - Use `es-toolkit` for generic helpers. Add one to `utils/` only if it has none.
 - Every API request and response type lives in `types/api.ts`.
-- The app ships as one bundle. `router.tsx` imports each page directly: no `lazy` pages and no route loaders.
+- The app ships as one bundle. `router.tsx` imports each page directly (no `lazy` and no loaders).
 
 Lint enforces the zones, `@/` imports across folders (except `./` for the same folder and below), no import cycles, no barrel files, kebab-case file and folder names, and named exports. Write imports with their `.ts` or `.tsx` extension.
 
 ## Routes
 
-Each route file in `app/routes/` does only two things:
-
-- Exports `<Name>Route`.
-- Renders the page's features inside `ContentLayout`.
-
-Data loads through the features' query hooks, not route loaders.
+- Each route file in `app/routes/` exports a `<Name>Route` with the page's features inside `ContentLayout`.
+- Data loads through the features' query hooks, not route loaders.
 
 ## State Management
 

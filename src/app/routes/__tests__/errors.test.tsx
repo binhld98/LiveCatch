@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import type { ComponentProps } from 'react'
 
 import { paths } from '@/config/paths.ts'
@@ -34,48 +34,41 @@ beforeEach(() => {
 })
 
 describe('a page that throws', () => {
-  it('shows PageError inside the layout, and "Try again" renders the page again', async () => {
+  it('shows PageError inside the layout, with no buttons of its own', async () => {
     crash.page = true
-    const { user } = renderApp(paths.recordings.getHref())
+    renderApp(paths.recordings.getHref())
 
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Something went wrong 😟' }),
     ).toBeInTheDocument()
-    expect(document.title).toBe('LiveCatch')
+    expect(document.title).toBe('Something went wrong')
     expect(screen.getByRole('navigation')).toBeInTheDocument()
-
-    crash.page = false
-    await user.click(screen.getByRole('button', { name: 'Try again' }))
-
-    expect(await screen.findByRole('heading', { level: 1, name: 'Recordings' })).toBeInTheDocument()
-    expect(document.title).toBe('Recordings')
+    expect(within(screen.getByRole('main')).queryByRole('button')).not.toBeInTheDocument()
   })
 
-  it('clears the error when the user goes to another page', async () => {
+  it('clears the error when the user picks another page from the menu', async () => {
     crash.page = true
     const { user } = renderApp(paths.recordings.getHref())
+    await screen.findByRole('heading', { level: 1, name: 'Something went wrong 😟' })
 
-    await user.click(await screen.findByRole('link', { name: 'Go to Overview' }))
+    await user.click(within(screen.getByRole('navigation')).getByRole('link', { name: 'Overview' }))
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Overview' })).toBeInTheDocument()
   })
 })
 
 describe('a layout that throws', () => {
-  it('shows AppError as a full page, and "Try again" renders the app again', async () => {
+  it('shows AppError as a full page with one reload button', async () => {
     crash.layout = true
-    const { user } = renderApp(paths.channels.getHref())
+    renderApp(paths.channels.getHref())
 
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Something went wrong 😟' }),
     ).toBeInTheDocument()
-    expect(document.title).toBe('LiveCatch')
+    expect(document.title).toBe('Something went wrong')
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
-
-    crash.layout = false
-    await user.click(screen.getByRole('button', { name: 'Try again' }))
-
-    expect(await screen.findByRole('heading', { level: 1, name: 'Channels' })).toBeInTheDocument()
-    expect(screen.getByRole('navigation')).toBeInTheDocument()
+    expect(screen.getAllByRole('button').map((button) => button.textContent)).toEqual([
+      'Reload page',
+    ])
   })
 })

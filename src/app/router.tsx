@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { createBrowserRouter, type RouteObject, RouterProvider } from 'react-router'
 
+import { AppError } from '@/components/errors/app-error.tsx'
 import { PageError } from '@/components/errors/page-error.tsx'
 import { paths } from '@/config/paths.ts'
 
@@ -12,15 +13,14 @@ import { NotFoundRoute } from './routes/not-found.tsx'
 import { NotificationsRoute } from './routes/notifications.tsx'
 import { OverviewRoute } from './routes/overview.tsx'
 import { RecordingsRoute } from './routes/recordings.tsx'
-import { AppRoot, AppRootErrorBoundary } from './routes/root.tsx'
+import { AppRoot } from './routes/root.tsx'
 
 export const appRoutes: RouteObject[] = [
   {
     Component: AppRoot,
-    ErrorBoundary: AppRootErrorBoundary,
+    ErrorBoundary: AppError,
     children: [
       {
-        // A page that throws shows PageError in the content area, so the sidebar and top bar keep working.
         ErrorBoundary: PageError,
         children: [
           { path: paths.overview.path, Component: OverviewRoute },
@@ -34,7 +34,7 @@ export const appRoutes: RouteObject[] = [
       },
     ],
   },
-  { path: '*', Component: NotFoundRoute },
+  { path: '*', Component: NotFoundRoute, ErrorBoundary: AppError },
 ]
 
 export function AppRouter() {
