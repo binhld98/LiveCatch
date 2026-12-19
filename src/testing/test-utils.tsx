@@ -1,21 +1,17 @@
-import { useQueryClient } from '@tanstack/react-query'
 import { act, render } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { useState } from 'react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 
 import { AppProvider } from '@/app/provider.tsx'
-import { createAppRoutes } from '@/app/router.tsx'
+import { appRoutes } from '@/app/router.tsx'
 
 type TestRouterProps = {
   url: string
 }
 
 function TestRouter({ url }: TestRouterProps) {
-  const queryClient = useQueryClient()
-  const [router] = useState(() =>
-    createMemoryRouter(createAppRoutes(queryClient), { initialEntries: [url] }),
-  )
+  const [router] = useState(() => createMemoryRouter(appRoutes, { initialEntries: [url] }))
   return <RouterProvider router={router} />
 }
 

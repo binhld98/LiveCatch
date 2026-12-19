@@ -16,7 +16,7 @@ src/
   app/
     app.tsx         <AppProvider><AppRouter /></AppProvider>
     provider.tsx    global providers and the last-resort error boundary
-    router.tsx      the route tree: lazy pages, loaders, error boundaries
+    router.tsx      the route tree: pages and error boundaries
     routes/         thin page components mirroring the URL structure
       root.tsx      the app shell
 
@@ -55,7 +55,7 @@ Rules:
 - `lib/utils.ts` re-exports `cn` for the shadcn CLI only. Import `cn` from `'cn'`.
 - Use `es-toolkit` for generic helpers. Add one to `utils/` only if it has none.
 - Every API request and response type lives in `types/api.ts`.
-- Code splits at routes. `router.tsx` loads each page with `lazy`.
+- The app ships as one bundle. `router.tsx` imports each page directly: no `lazy` pages and no route loaders.
 
 Lint enforces the zones, `@/` imports across folders (except `./` for the same folder and below), no import cycles, no barrel files, kebab-case file and folder names, and named exports. Write imports with their `.ts` or `.tsx` extension.
 
@@ -63,19 +63,10 @@ Lint enforces the zones, `@/` imports across folders (except `./` for the same f
 
 Each route file in `app/routes/` does only two things:
 
-- Exports `<Name>Route`, and a `clientLoader(queryClient)` if the page reads data.
+- Exports `<Name>Route`.
 - Renders the page's features inside `ContentLayout`.
 
-A loader starts the page's queries and returns without waiting:
-
-```tsx
-export function clientLoader(queryClient: QueryClient) {
-  return () => {
-    void queryClient.query(getChannelListQueryOptions()).catch(noop)
-    return null
-  }
-}
-```
+Data loads through the features' query hooks, not route loaders.
 
 ## State Management
 
@@ -111,7 +102,7 @@ Each request has one file in `features/<name>/api/`, named after the request. It
 Copy the shape of `get-channel-list.ts` for a query and `start-listening.ts` for a mutation.
 
 - Components call hooks. URLs, the client and query keys stay inside `api/` files.
-- Hooks, loaders, prefetches and invalidations read every key from the query options.
+- Hooks, prefetches and invalidations read every key from the query options.
 - Freshness comes from the defaults in `lib/react-query.ts`. Never poll.
 - Each endpoint gets an MSW handler in `testing/mocks/handlers/`, in the same change.
 - A page picks what to show from `data` before `isError`, so a failed background refetch keeps loaded content on screen.
