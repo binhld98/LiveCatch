@@ -22,7 +22,7 @@ export function AppProvider({ children }: AppProviderProps) {
   )
 
   return (
-    <ErrorBoundary fallback={(reset) => <AppError onRetry={reset} />}>
+    <ErrorBoundary fallback={<AppError />}>
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>{children}</TooltipProvider>
         {/* Light until the app has a theme switch: with no ThemeProvider, the Toaster would follow the OS. */}

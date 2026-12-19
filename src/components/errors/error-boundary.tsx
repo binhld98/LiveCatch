@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Component } from 'react'
 
 type ErrorBoundaryProps = {
-  fallback: (reset: () => void) => ReactNode
+  fallback: ReactNode
   children: ReactNode
 }
 
@@ -18,11 +18,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     return { hasError: true }
   }
 
-  reset = () => {
-    this.setState({ hasError: false })
-  }
-
   render() {
-    return this.state.hasError ? this.props.fallback(this.reset) : this.props.children
+    return this.state.hasError ? this.props.fallback : this.props.children
   }
 }
