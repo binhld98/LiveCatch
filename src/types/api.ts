@@ -32,6 +32,18 @@ export type ChannelList = {
   total: number
 }
 
+/** A channel the server found from a pasted link, before it's added. */
+export type ChannelPreview = {
+  // The platform's stable ID (secUid / sec_uid). Usernames can change, so this decides "already in your list".
+  platformId: string
+  platform: Platform
+  name: string
+  // As in Channel.
+  username: string | null
+  avatarUrl: string | null
+  isLive: boolean
+}
+
 export type ListeningRefusalCode = 'trialEnded' | 'planEnded' | 'noHoursLeft' | 'listenerLimit'
 
 /** A refusal is an expected answer, not a failure: the plan doesn't allow another listener. */

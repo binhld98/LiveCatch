@@ -1,5 +1,7 @@
 import type { Channel, PlanUsage } from '@/types/api.ts'
 
+import { avatar } from './utils.ts'
+
 // The data the fake back end starts from. Never changed: db.ts copies it.
 
 const MINUTE = 60_000
@@ -8,12 +10,6 @@ const DAY = 24 * 60 * MINUTE
 // Relative to when the app loads, so "Checked … ago" looks right on any day.
 function ago(ms: number) {
   return new Date(Date.now() - ms).toISOString()
-}
-
-// Drawn inline, so the seed data loads nothing from another site.
-function avatar(background: string) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" fill="${background}"/><circle cx="24" cy="19" r="8" fill="#fff"/><path d="M8 48a16 16 0 0 1 32 0z" fill="#fff"/></svg>`
-  return `data:image/svg+xml,${encodeURIComponent(svg)}`
 }
 
 function tiktokProfile(username: string) {
