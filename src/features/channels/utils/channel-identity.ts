@@ -1,12 +1,17 @@
-import type { Channel, Platform } from '@/types/api.ts'
+import type { Platform } from '@/types/api.ts'
 
 export const platformNames: Record<Platform, string> = {
   tiktok: 'TikTok',
   douyin: 'Douyin',
 }
 
+type ChannelAccount = {
+  platform: Platform
+  username: string | null
+}
+
 // "@username" on TikTok, the 抖音号 on Douyin, or null when the platform returned none.
-export function accountName({ platform, username }: Channel) {
+export function accountName({ platform, username }: ChannelAccount) {
   return platform === 'tiktok' && username !== null ? `@${username}` : username
 }
 

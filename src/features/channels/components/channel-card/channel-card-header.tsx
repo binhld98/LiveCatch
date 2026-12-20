@@ -1,10 +1,6 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar.tsx'
 import { Badge } from '@/components/ui/badge.tsx'
-import {
-  accountName,
-  channelInitials,
-  platformNames,
-} from '@/features/channels/utils/channel-identity.ts'
+import { ChannelAvatar } from '@/features/channels/components/channel-avatar.tsx'
+import { ChannelIdentityLine } from '@/features/channels/components/channel-identity-line.tsx'
 import type { Channel, ChannelStatus } from '@/types/api.ts'
 
 type ChannelCardHeaderProps = {
@@ -12,28 +8,12 @@ type ChannelCardHeaderProps = {
 }
 
 export function ChannelCardHeader({ channel }: ChannelCardHeaderProps) {
-  const account = accountName(channel)
-
   return (
     <div className="flex items-center gap-3">
-      <Avatar className="size-12">
-        <AvatarImage src={channel.avatarUrl ?? undefined} />
-        <AvatarFallback className="text-base font-semibold">
-          {channelInitials(channel.name)}
-        </AvatarFallback>
-      </Avatar>
+      <ChannelAvatar name={channel.name} avatarUrl={channel.avatarUrl} />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <h2 className="truncate font-semibold">{channel.name}</h2>
-        {/* Only the account name is cut off, so the platform always shows. */}
-        <p className="flex text-sm text-muted-foreground">
-          {account !== null && (
-            <>
-              <span className="truncate">{account}</span>
-              <span className="shrink-0 whitespace-pre"> · </span>
-            </>
-          )}
-          <span className="shrink-0">{platformNames[channel.platform]}</span>
-        </p>
+        <ChannelIdentityLine platform={channel.platform} username={channel.username} />
       </div>
       <ChannelStatusBadge status={channel.status} />
     </div>

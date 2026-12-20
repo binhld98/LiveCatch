@@ -1,5 +1,4 @@
 import { PlusIcon, XIcon } from 'lucide-react'
-import { useId } from 'react'
 
 import { Button } from '@/components/ui/button.tsx'
 import {
@@ -20,16 +19,16 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer.tsx'
-import { Field, FieldLabel } from '@/components/ui/field.tsx'
-import { Input } from '@/components/ui/input.tsx'
 import { useIsMobile } from '@/hooks/use-mobile.ts'
+
+import { AddChannelForm } from './add-channel-form.tsx'
 
 export function AddChannel() {
   const isMobile = useIsMobile()
   return isMobile ? <AddChannelDrawer /> : <AddChannelDialog />
 }
 
-// The popups unmount their content when they close, so every way of closing drops the input.
+// The popups unmount their content when they close, so every way of closing drops the input and the lookup.
 
 function AddChannelDialog() {
   return (
@@ -54,7 +53,7 @@ function AddChannelDialog() {
             <XIcon />
           </DialogClose>
         </DialogHeader>
-        <ChannelLinkField />
+        <AddChannelForm />
         <DialogFooter>
           <DialogClose render={<Button variant="outline" className="h-10" />}>Cancel</DialogClose>
           <AddButton />
@@ -88,7 +87,7 @@ function AddChannelDrawer() {
           </DrawerClose>
         </DrawerHeader>
         <div className="min-h-0 flex-1 overflow-y-auto p-4">
-          <ChannelLinkField />
+          <AddChannelForm />
         </div>
         <DrawerFooter>
           <AddButton />
@@ -96,21 +95,6 @@ function AddChannelDrawer() {
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
-  )
-}
-
-function ChannelLinkField() {
-  const id = useId()
-  return (
-    <Field>
-      <FieldLabel htmlFor={id}>Channel link</FieldLabel>
-      <Input
-        id={id}
-        autoComplete="off"
-        placeholder="Paste a TikTok or Douyin link"
-        className="h-10"
-      />
-    </Field>
   )
 }
 
