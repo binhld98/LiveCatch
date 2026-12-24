@@ -87,3 +87,19 @@ describe('starting listening when the plan refuses', () => {
     ).toBeInTheDocument()
   })
 })
+
+describe('finding a channel to add', () => {
+  it('replaces share text with its link', async () => {
+    const { user } = renderApp(paths.channels.getHref())
+    await user.click(await screen.findByRole('button', { name: 'Add channel' }))
+    const dialog = screen.getByRole('dialog', { name: 'Add channel' })
+    const input = within(dialog).getByLabelText('Channel link')
+
+    await user.click(input)
+    await user.paste(
+      "Check out Mika Cooks's LIVE on TikTok! https://www.tiktok.com/@mika.cooks/live",
+    )
+
+    expect(input).toHaveValue('https://www.tiktok.com/@mika.cooks/live')
+  })
+})
