@@ -62,6 +62,7 @@ Lint enforces the zones, `@/` imports across folders (except `./` for the same f
 ## Routes
 
 - Each route file in `app/routes/` exports a `<Name>Route` with the page's features inside `ContentLayout`.
+- Page buttons, such as `Add channel`, go in `ContentLayout`'s `actions`.
 - Data loads through the features' query hooks, not route loaders.
 
 ## State Management
@@ -137,7 +138,7 @@ Copy the shape of `get-channel-list.ts` for a query and `start-listening.ts` for
 
 ## Code Comments
 
-Comment only what the code can't say, such as a reason, a constraint, or surprising library or browser behavior. When code needs a comment to say what it does, rename or rewrite it instead.
+Comment only what the code can't say, such as a reason, a constraint, or surprising library or browser behavior. Even these cases, use comment sparingly - when code needs a comment to say what it does, rename or rewrite it instead.
 
 - **Concise:** keep comments brief and focused on intent, usually one short sentence. Say each reason once, where the code decides it.
 - **Doc comments:** use `/** */` for what a caller needs beyond the name and type, and `//` for implementation notes. Skip JSDoc types and `@param` or `@returns` lines that restate the signature.

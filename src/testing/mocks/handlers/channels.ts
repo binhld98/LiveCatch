@@ -2,11 +2,13 @@ import { http, HttpResponse } from 'msw'
 
 import { env } from '@/config/env.ts'
 import { countListeners, db } from '@/testing/mocks/db.ts'
-import { networkDelay } from '@/testing/mocks/utils.ts'
+import { avatar, networkDelay } from '@/testing/mocks/utils.ts'
 import type {
   Channel,
   ChannelList,
+  ChannelPreview,
   ListeningRefusalCode,
+  Platform,
   StartListeningResult,
 } from '@/types/api.ts'
 
@@ -45,11 +47,57 @@ function getListeningRefusalCode(): ListeningRefusalCode | null {
   return null
 }
 
+function preview(platform: Platform, username: string, isLive: boolean): ChannelPreview {
+  return {
+    platformId: `MS4wLjABAAAA-${platform}-${username}`,
+    platform,
+    name: username
+      .split(/[._-]/)
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' '),
+    username,
+    avatarUrl: avatar('#0f766e'),
+    isLive,
+  }
+}
+
+// The fake reads the channel from the link instead of asking the platform. A short link's code stands in for the username.
+function previewFromLink(link: string): ChannelPreview | null {
+  if (!URL.canParse(link)) return null
+  const { hostname, pathname } = new URL(link)
+  const host = hostname.replace(/^(?:www|m)\./, '')
+  const [first = '', second = ''] = pathname.split('/').filter(Boolean)
+
+  if (host === 'tiktok.com' && first.startsWith('@')) {
+    return preview('tiktok', first.slice(1), second === 'live')
+  }
+  if (host === 'tiktok.com' && first === 't' && second) return preview('tiktok', second, false)
+  if ((host === 'vm.tiktok.com' || host === 'vt.tiktok.com') && first) {
+    return preview('tiktok', first, false)
+  }
+  if (host === 'live.douyin.com' && first) return preview('douyin', first, true)
+  if (host === 'douyin.com' && first === 'user' && second) {
+    return { ...preview('douyin', second.slice(-8), false), platformId: second }
+  }
+  if (host === 'v.douyin.com' && first) return preview('douyin', first, false)
+  return null
+}
+
 export const channelsHandlers = [
   http.get(`${env.API_URL}/channels`, async () => {
     await networkDelay()
     const items = db.channels.toSorted((a, b) => Date.parse(b.addedAt) - Date.parse(a.addedAt))
     return HttpResponse.json<ChannelList>({ items, total: items.length })
+  }),
+
+  http.get(`${env.API_URL}/channel-preview`, async ({ request }) => {
+    await networkDelay()
+    const link = new URL(request.url).searchParams.get('link') ?? ''
+    const channelPreview = previewFromLink(link)
+    if (!channelPreview) {
+      return HttpResponse.json({ message: `No channel found for ${link}` }, { status: 404 })
+    }
+    return HttpResponse.json<ChannelPreview>(channelPreview)
   }),
 
   http.post<ChannelParams>(
