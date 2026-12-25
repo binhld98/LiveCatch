@@ -88,6 +88,14 @@ describe('starting listening when the plan refuses', () => {
   })
 })
 
+async function pasteLink(user: ReturnType<typeof renderApp>['user'], text: string) {
+  await user.click(await screen.findByRole('button', { name: 'Add channel' }))
+  const dialog = screen.getByRole('dialog', { name: 'Add channel' })
+  await user.click(within(dialog).getByLabelText('Channel link'))
+  await user.paste(text)
+  return dialog
+}
+
 describe('finding a channel to add', () => {
   it('replaces share text with its link', async () => {
     const { user } = renderApp(paths.channels.getHref())
@@ -101,5 +109,81 @@ describe('finding a channel to add', () => {
     )
 
     expect(input).toHaveValue('https://www.tiktok.com/@mika.cooks/live')
+  })
+})
+
+describe('adding a channel', () => {
+  const link = 'https://www.tiktok.com/@mika.cooks'
+
+  it('closes the dialog and puts the new card first, listening', async () => {
+    const { user } = renderApp(paths.channels.getHref())
+    const dialog = await pasteLink(user, link)
+    await within(dialog).findByText('Mika Cooks')
+
+    await user.click(within(dialog).getByRole('button', { name: 'Add channel' }))
+
+    expect(await screen.findByText('Channel added')).toBeInTheDocument()
+    await waitFor(() => expect(dialog).not.toBeInTheDocument())
+    const [first] = screen.getAllByRole('article')
+    expect(within(first!).getByRole('heading', { name: 'Mika Cooks' })).toBeInTheDocument()
+    expect(within(first!).getByRole('button', { name: 'Stop listening' })).toBeInTheDocument()
+  })
+
+  it('keeps the dialog open when the save fails, until the link changes', async () => {
+    server.use(
+      http.post(`${env.API_URL}/channels`, () =>
+        HttpResponse.json({ message: 'Server error' }, { status: 500 }),
+      ),
+    )
+    const { user } = renderApp(paths.channels.getHref())
+    const dialog = await pasteLink(user, link)
+    await within(dialog).findByText('Mika Cooks')
+
+    await user.click(within(dialog).getByRole('button', { name: 'Add channel' }))
+
+    const message = "The channel couldn't be added. Try again."
+    expect(await within(dialog).findByText(message)).toBeInTheDocument()
+    await user.type(within(dialog).getByLabelText('Channel link'), 'x')
+    expect(within(dialog).queryByText(message)).not.toBeInTheDocument()
+  })
+
+  it('adds the channel as stopped when listening is refused after all', async () => {
+    const { user } = renderApp(paths.channels.getHref())
+    const dialog = await pasteLink(user, link)
+    await within(dialog).findByRole('checkbox', { name: 'Start listening', checked: true })
+    // The last listener goes after the dialog has read the plan.
+    db.plan.listenerLimit = 5
+
+    await user.click(within(dialog).getByRole('button', { name: 'Add channel' }))
+
+    expect(await screen.findByText("Channel added. Listening couldn't start.")).toBeInTheDocument()
+    const card = await findCard('Mika Cooks')
+    expect(within(card).getByRole('button', { name: 'Start listening' })).toBeInTheDocument()
+  })
+
+  it('offers to add as stopped only when the plan is full', async () => {
+    db.plan.listenerLimit = 5
+    const { user } = renderApp(paths.channels.getHref())
+    const dialog = await pasteLink(user, link)
+
+    const checkbox = await within(dialog).findByRole('checkbox', { name: 'Start listening' })
+    await waitFor(() => expect(checkbox).not.toBeChecked())
+    expect(within(dialog).getByText(/All your listeners are in use/)).toBeInTheDocument()
+    await user.click(within(dialog).getByRole('button', { name: 'Add channel' }))
+
+    expect(await screen.findByText('Channel added')).toBeInTheDocument()
+  })
+
+  it('links to a channel already in the list by name when it has no username, and saves nothing', async () => {
+    const { profileUrl } = db.channels.find(({ name }) => name === '山里人家')!
+    const { user } = renderApp(paths.channels.getHref())
+    const dialog = await pasteLink(user, profileUrl)
+
+    const showInList = await within(dialog).findByRole('link', { name: 'Show in list' })
+    expect(showInList).toHaveAttribute('href', `/channels?q=${encodeURIComponent('山里人家')}`)
+    await user.click(within(dialog).getByRole('button', { name: 'Add channel' }))
+
+    expect(dialog).toBeInTheDocument()
+    expect(within(dialog).queryByText(/couldn't be added/)).not.toBeInTheDocument()
   })
 })
