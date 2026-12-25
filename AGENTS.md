@@ -94,7 +94,7 @@ Each request has one file in `features/<name>/api/`, named after the request. It
 
 - The fetcher: a typed function that calls the client, named `getX` for one item, `getXList` for many, or `verbX` for a change, such as `getChannelList` or `startListening`.
 - For a query: `getXQueryOptions()`, which packs the key with the fetcher, and a `useX({ queryConfig })` hook built from it, such as `getChannelListQueryOptions` and `useChannelList`.
-- For a mutation: a `useVerbX({ mutationConfig })` hook, such as `useStartListening`. Its `onError` shows a toast. Its `onSuccess` invalidates what changed, then calls the caller's `onSuccess`.
+- For a mutation: a `useVerbX({ mutationConfig })` hook, such as `useStartListening`. Its `onError` commonly shows a toast. Its `onSuccess` invalidates what changed, then calls the caller's `onSuccess`.
 
 Copy the shape of `get-channel-list.ts` for a query and `start-listening.ts` for a mutation.
 
@@ -117,7 +117,7 @@ Copy the shape of `get-channel-list.ts` for a query and `start-listening.ts` for
 ## Errors
 
 - Render errors: a page that throws shows `PageError` inside the layout, and a crash in the shell shows `AppError`.
-- API errors: a failed mutation reports itself through its toast, and a failed load through the page's own error state.
+- API errors: a failed mutation commonly reports itself through its toast, and a failed load through the page's own error state.
 - Production error tracking isn't decided yet. Ask the user before adding a tool such as Sentry.
 
 ## Tests
