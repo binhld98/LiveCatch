@@ -78,6 +78,21 @@ describe('paging', () => {
     await findCard('Harbor Mornings')
   })
 
+  it('returns to the first page when the search or status changes', async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?page=3`)
+    await findCard('First Light Yoga')
+
+    await user.click(screen.getByRole('combobox'))
+    await user.click(await screen.findByRole('option', { name: 'Stopped' }))
+    await findCard('Garden Hour')
+    expect(screen.getByText('Page 1 of 3')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+    await screen.findByText('Page 2 of 3')
+    await user.type(screen.getByRole('searchbox', { name: 'Search channels' }), 'lc')
+    expect(await screen.findByText('Page 1 of 2')).toBeInTheDocument()
+  })
+
   it.each(['0', '-1', '1.5', 'abc'])('shows the first page for ?page=%s', async (page) => {
     renderApp(`${paths.channels.getHref()}?page=${page}`)
 
@@ -261,8 +276,8 @@ describe('adding a channel', () => {
     expect(within(first!).getByRole('button', { name: 'Stop listening' })).toBeInTheDocument()
   })
 
-  it('clears a search and status that would hide the new card', async () => {
-    const { user } = renderApp(`${paths.channels.getHref()}?q=mai&status=recording`)
+  it('clears a search, status and page that would hide the new card', async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?q=lc&status=stopped&page=2`)
     const dialog = await pasteLink(user, link)
     await within(dialog).findByText('Mika Cooks')
 

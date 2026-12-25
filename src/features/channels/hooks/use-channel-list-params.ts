@@ -25,6 +25,7 @@ export function useChannelListParams() {
         (params) => {
           if (nextQ) params.set('q', nextQ)
           else params.delete('q')
+          params.delete('page')
           return params
         },
         // Refining a search replaces it, so Back doesn't step through the typing.
@@ -38,6 +39,7 @@ export function useChannelListParams() {
     setSearchParams((params) => {
       if (nextStatus) params.set('status', nextStatus)
       else params.delete('status')
+      params.delete('page')
       return params
     })
   }
@@ -50,15 +52,17 @@ export function useChannelListParams() {
     })
   }
 
-  function clearFilters() {
-    // Nothing to clear, so no extra step for Back.
-    if (!q && !status) return
+  /** Back to the first page of every channel. */
+  function reset() {
+    // Already there, so no extra step for Back.
+    if (!q && !status && page === 1) return
     setSearchParams((params) => {
       params.delete('q')
       params.delete('status')
+      params.delete('page')
       return params
     })
   }
 
-  return { q, status, page, setSearch, setStatus, setPage, clearFilters }
+  return { q, status, page, setSearch, setStatus, setPage, reset }
 }

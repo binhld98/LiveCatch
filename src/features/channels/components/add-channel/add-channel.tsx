@@ -30,13 +30,13 @@ import { AddChannelForm } from './add-channel-form.tsx'
 export function AddChannel() {
   const isMobile = useIsMobile()
   const [open, setOpen] = useState(false)
-  const { clearFilters } = useChannelListParams()
+  const { reset } = useChannelListParams()
   const Popup = isMobile ? AddChannelDrawer : AddChannelDialog
 
   function handleAdded() {
     setOpen(false)
-    // A search or status could hide the new card.
-    clearFilters()
+    // The new card comes first, but a search, a status or a later page would hide it.
+    reset()
   }
 
   return <Popup open={open} onOpenChange={setOpen} onAdded={handleAdded} />

@@ -32,7 +32,7 @@ const channelsPerPage = 12
 // Picks the state from whether there's data, not from the query's status, so a refetch, failed or not,
 // leaves the grid as it was.
 function ChannelResults() {
-  const { q, status, page, setPage, clearFilters } = useChannelListParams()
+  const { q, status, page, setPage, reset } = useChannelListParams()
   const { data, isError, isFetching, refetch } = useChannelList({
     request: { q: q || undefined, status: status ?? undefined, page: page > 1 ? page : undefined },
   })
@@ -50,7 +50,7 @@ function ChannelResults() {
         </>
       )
     }
-    return q || status ? <NoMatch onClear={clearFilters} /> : <NoChannels />
+    return q || status ? <NoMatch onClear={reset} /> : <NoChannels />
   }
   // isError stays true while "Try again" refetches, and the placeholders should show meanwhile.
   if (isError && !isFetching) {
