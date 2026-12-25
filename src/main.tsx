@@ -14,6 +14,8 @@ if (import.meta.env.VITE_APP_ENABLE_API_MOCKING === 'true') {
     // Vite's module and asset requests go through the worker too, and aren't the API's.
     onUnhandledFrame: 'bypass',
   })
+  const { startFakeEvents } = await import('./testing/mocks/fake-events.ts')
+  startFakeEvents()
 }
 
 createRoot(document.getElementById('root')!).render(
