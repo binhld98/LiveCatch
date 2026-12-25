@@ -3,8 +3,11 @@ import { http, HttpResponse } from 'msw'
 
 import { env } from '@/config/env.ts'
 import { countListeners, db } from '@/testing/mocks/db.ts'
+import type { StoredChannel } from '@/testing/mocks/seed.ts'
 import { avatar, networkDelay } from '@/testing/mocks/utils.ts'
 import type {
+  AddChannelRequest,
+  AddChannelResult,
   Channel,
   ChannelList,
   ChannelPreview,
@@ -28,6 +31,17 @@ function markStoppedByUser(channel: Channel) {
     status: 'stopped',
     liveStatus: null,
     lastCheckedAt: null,
+    broadcastTitle: null,
+    stopReason: null,
+  } satisfies Partial<Channel>)
+}
+
+// The fake checks the channel at once, so it never sits Listening with no live status.
+function markListening(channel: Channel) {
+  Object.assign(channel, {
+    status: 'listening',
+    liveStatus: 'notLive',
+    lastCheckedAt: new Date().toISOString(),
     broadcastTitle: null,
     stopReason: null,
   } satisfies Partial<Channel>)
@@ -109,6 +123,41 @@ export const channelsHandlers = [
     return HttpResponse.json<ChannelList>({ items, total: items.length })
   }),
 
+  http.post<never, AddChannelRequest>(`${env.API_URL}/channels`, async ({ request }) => {
+    await networkDelay()
+    const { link, startListening } = await request.json()
+    const channelPreview = previewFromLink(link)
+    if (!channelPreview) {
+      return HttpResponse.json({ message: `No channel found for ${link}` }, { status: 404 })
+    }
+    if (channelPreview.isInList) {
+      return HttpResponse.json({ message: 'Already in the list' }, { status: 409 })
+    }
+    const { platformId, platform, name, username, avatarUrl } = channelPreview
+    const channel: StoredChannel = {
+      id: `ch_${crypto.randomUUID()}`,
+      platformId,
+      platform,
+      name,
+      username,
+      avatarUrl,
+      profileUrl:
+        platform === 'tiktok'
+          ? `https://www.tiktok.com/@${username}`
+          : `https://www.douyin.com/user/${platformId}`,
+      status: 'stopped',
+      liveStatus: null,
+      lastCheckedAt: null,
+      broadcastTitle: null,
+      stopReason: null,
+      addedAt: new Date().toISOString(),
+    }
+    const refusalCode = startListening ? getListeningRefusalCode() : null
+    if (startListening && !refusalCode) markListening(channel)
+    db.channels.push(channel)
+    return HttpResponse.json<AddChannelResult>({ channel, refusalCode }, { status: 201 })
+  }),
+
   http.get(`${env.API_URL}/channel-preview`, async ({ request }) => {
     await networkDelay()
     const link = new URL(request.url).searchParams.get('link') ?? ''
@@ -130,14 +179,7 @@ export const channelsHandlers = [
         if (refusalCode) {
           return HttpResponse.json<StartListeningResult>({ status: 'refused', refusalCode })
         }
-        // The fake checks the channel at once, so it never sits Listening with no live status.
-        Object.assign(channel, {
-          status: 'listening',
-          liveStatus: 'notLive',
-          lastCheckedAt: new Date().toISOString(),
-          broadcastTitle: null,
-          stopReason: null,
-        } satisfies Partial<Channel>)
+        markListening(channel)
       }
       return HttpResponse.json<StartListeningResult>({ status: 'started', channel })
     },

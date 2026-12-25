@@ -53,6 +53,17 @@ export type StartListeningResult =
   | { status: 'started'; channel: Channel }
   | { status: 'refused'; refusalCode: ListeningRefusalCode }
 
+export type AddChannelRequest = {
+  link: string
+  startListening: boolean
+}
+
+export type AddChannelResult = {
+  channel: Channel
+  // Why listening couldn't start, so the channel was added as stopped. Null when it started, or wasn't asked for.
+  refusalCode: ListeningRefusalCode | null
+}
+
 export type Plan = 'trial' | 'plus' | 'pro' | 'max'
 
 export type PlanUsage = {
