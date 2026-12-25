@@ -1,19 +1,24 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { debounce } from 'es-toolkit'
 import { type ChangeEvent, useEffect, useId, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { z } from 'zod'
 
 import { Field, FieldLabel } from '@/components/ui/field.tsx'
 import { Input } from '@/components/ui/input.tsx'
+import { useChannelPreview } from '@/features/channels/api/get-channel-preview.ts'
 import { findChannelLink } from '@/features/channels/utils/find-channel-link.ts'
+import { getListeningRefusal } from '@/features/channels/utils/listening-refusal.ts'
+import { usePlanUsage } from '@/lib/plan-usage.ts'
 
 import { ChannelLookup } from './channel-lookup.tsx'
+import { ListeningField } from './listening-field.tsx'
 
 const addChannelSchema = z.object({
   link: z
     .string()
     .refine((text) => findChannelLink(text) !== null, 'Paste a TikTok or Douyin link.'),
+  startListening: z.boolean(),
 })
 
 type AddChannelValues = z.infer<typeof addChannelSchema>
@@ -23,6 +28,7 @@ const typingPauseMs = 500
 export function AddChannelForm() {
   const id = useId()
   const {
+    control,
     register,
     getValues,
     setValue,
@@ -31,10 +37,17 @@ export function AddChannelForm() {
     formState: { errors },
   } = useForm<AddChannelValues>({
     resolver: zodResolver(addChannelSchema),
-    defaultValues: { link: '' },
+    defaultValues: { link: '', startListening: true },
   })
   // The link being looked up. Null shows nothing below the box.
   const [link, setLink] = useState<string | null>(null)
+  const { data: preview, isError: lookupFailed } = useChannelPreview({
+    link: link ?? '',
+    queryConfig: { enabled: link !== null },
+  })
+  const { data: usage } = usePlanUsage()
+  // Until the plan loads, the choice stays open and the server decides.
+  const refusal = usage ? getListeningRefusal(usage) : null
 
   async function lookUp() {
     const text = getValues('link')
@@ -74,7 +87,20 @@ export function AddChannelForm() {
         />
         {errors.link && <p className="text-sm text-destructive">{errors.link.message}</p>}
       </Field>
-      {link !== null && <ChannelLookup link={link} />}
+      {link !== null && <ChannelLookup preview={preview} failed={lookupFailed} />}
+      {preview && !preview.isInList && (
+        <Controller
+          control={control}
+          name="startListening"
+          render={({ field }) => (
+            <ListeningField
+              checked={field.value}
+              onCheckedChange={field.onChange}
+              refusal={refusal}
+            />
+          )}
+        />
+      )}
     </div>
   )
 }

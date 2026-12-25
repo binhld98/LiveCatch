@@ -1,7 +1,6 @@
 import { Badge } from '@/components/ui/badge.tsx'
 import { Skeleton } from '@/components/ui/skeleton.tsx'
 import { paths } from '@/config/paths.ts'
-import { useChannelPreview } from '@/features/channels/api/get-channel-preview.ts'
 import { ChannelAvatar } from '@/features/channels/components/channel-avatar.tsx'
 import { ChannelIdentityLine } from '@/features/channels/components/channel-identity-line.tsx'
 import { accountName } from '@/features/channels/utils/channel-identity.ts'
@@ -10,22 +9,21 @@ import type { ChannelPreview } from '@/types/api.ts'
 import { NewTabLink } from './new-tab-link.tsx'
 
 type ChannelLookupProps = {
-  link: string
+  preview: ChannelPreview | undefined
+  failed: boolean
 }
 
 /** What shows below the box while a link is looked up: a placeholder, then the preview or the failure. */
-export function ChannelLookup({ link }: ChannelLookupProps) {
-  const { data, isError } = useChannelPreview({ link })
-
-  if (data) {
+export function ChannelLookup({ preview, failed }: ChannelLookupProps) {
+  if (preview) {
     return (
       <>
-        <ChannelPreviewCard preview={data} />
-        {data.isInList && <AlreadyInList preview={data} />}
+        <ChannelPreviewCard preview={preview} />
+        {preview.isInList && <AlreadyInList preview={preview} />}
       </>
     )
   }
-  if (isError) {
+  if (failed) {
     return (
       <p className="text-sm text-destructive">
         We couldn&apos;t recognize this channel. Check the link.
