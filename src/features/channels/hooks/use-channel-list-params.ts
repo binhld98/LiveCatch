@@ -9,12 +9,15 @@ function isChannelStatus(value: string | null): value is ChannelStatus {
   return value !== null && statuses.includes(value)
 }
 
-/** The grid's search and channel status, kept in the URL. An unknown status counts as none. */
-export function useChannelFilters() {
+/** The grid's search, channel status and page, kept in the URL. An unknown status counts as none, and an invalid page as 1. */
+export function useChannelListParams() {
   const [searchParams, setSearchParams] = useSearchParams()
   const q = searchParams.get('q')?.trim() ?? ''
   const statusParam = searchParams.get('status')
   const status = isChannelStatus(statusParam) ? statusParam : null
+
+  const pageParam = Number(searchParams.get('page'))
+  const page = Number.isInteger(pageParam) && pageParam >= 1 ? pageParam : 1
 
   const setSearch = useCallback(
     (nextQ: string) => {
@@ -39,6 +42,14 @@ export function useChannelFilters() {
     })
   }
 
+  function setPage(nextPage: number) {
+    setSearchParams((params) => {
+      if (nextPage > 1) params.set('page', String(nextPage))
+      else params.delete('page')
+      return params
+    })
+  }
+
   function clearFilters() {
     // Nothing to clear, so no extra step for Back.
     if (!q && !status) return
@@ -49,5 +60,5 @@ export function useChannelFilters() {
     })
   }
 
-  return { q, status, setSearch, setStatus, clearFilters }
+  return { q, status, page, setSearch, setStatus, setPage, clearFilters }
 }

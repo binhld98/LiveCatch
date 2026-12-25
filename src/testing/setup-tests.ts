@@ -17,6 +17,9 @@ afterEach(() => {
 })
 afterAll(() => server.close())
 
+// jsdom has no layout to scroll, and logs an error when asked to.
+window.scrollTo = () => {}
+
 function matchesWidthQuery(query: string) {
   const width = window.innerWidth
   const min = /\(min-width:\s*(\d+)px\)/.exec(query)

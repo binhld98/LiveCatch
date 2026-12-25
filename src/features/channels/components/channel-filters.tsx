@@ -10,12 +10,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select.tsx'
-import { useChannelFilters } from '@/features/channels/hooks/use-channel-filters.ts'
+import { useChannelListParams } from '@/features/channels/hooks/use-channel-list-params.ts'
 import { useIsMobile } from '@/hooks/use-mobile.ts'
 import type { ChannelStatus } from '@/types/api.ts'
 
 export function ChannelFilters() {
-  const { q, status, setSearch, setStatus } = useChannelFilters()
+  const { q, status, setSearch, setStatus } = useChannelListParams()
 
   return (
     <div className="flex items-center gap-2 md:gap-3">

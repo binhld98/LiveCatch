@@ -22,7 +22,7 @@ import {
   DrawerTrigger,
 } from '@/components/ui/drawer.tsx'
 import { Spinner } from '@/components/ui/spinner.tsx'
-import { useChannelFilters } from '@/features/channels/hooks/use-channel-filters.ts'
+import { useChannelListParams } from '@/features/channels/hooks/use-channel-list-params.ts'
 import { useIsMobile } from '@/hooks/use-mobile.ts'
 
 import { AddChannelForm } from './add-channel-form.tsx'
@@ -30,7 +30,7 @@ import { AddChannelForm } from './add-channel-form.tsx'
 export function AddChannel() {
   const isMobile = useIsMobile()
   const [open, setOpen] = useState(false)
-  const { clearFilters } = useChannelFilters()
+  const { clearFilters } = useChannelListParams()
   const Popup = isMobile ? AddChannelDrawer : AddChannelDialog
 
   function handleAdded() {

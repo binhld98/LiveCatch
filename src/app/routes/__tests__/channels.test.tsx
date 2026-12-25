@@ -63,6 +63,37 @@ describe('searching and filtering', () => {
   })
 })
 
+describe('paging', () => {
+  it('goes to the next page and back', async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?page=2`)
+    await findCard('Harbor Mornings')
+    expect(screen.getByText('Page 2 of 3')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+    await findCard('First Light Yoga')
+    expect(screen.getByText('Page 3 of 3')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled()
+
+    await user.click(screen.getByRole('button', { name: 'Previous' }))
+    await findCard('Harbor Mornings')
+  })
+
+  it.each(['0', '-1', '1.5', 'abc'])('shows the first page for ?page=%s', async (page) => {
+    renderApp(`${paths.channels.getHref()}?page=${page}`)
+
+    await findCard('Garden Hour')
+    expect(screen.getByText('Page 1 of 3')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled()
+  })
+
+  it('hides the page buttons when everything fits on one page', async () => {
+    renderApp(`${paths.channels.getHref()}?status=recording`)
+
+    await findCard('Mai Bakes')
+    expect(screen.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument()
+  })
+})
+
 describe('changing a channel under a status filter', () => {
   it('takes the card off the grid once listening stops', async () => {
     const { user } = renderApp(`${paths.channels.getHref()}?status=listening`)

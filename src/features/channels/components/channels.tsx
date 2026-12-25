@@ -9,12 +9,13 @@ import {
   EmptyTitle,
 } from '@/components/ui/empty.tsx'
 import { useChannelList } from '@/features/channels/api/get-channel-list.ts'
-import { useChannelFilters } from '@/features/channels/hooks/use-channel-filters.ts'
+import { useChannelListParams } from '@/features/channels/hooks/use-channel-list-params.ts'
 import type { Channel } from '@/types/api.ts'
 
 import { ChannelCardPlaceholder } from './channel-card/channel-card-placeholder.tsx'
 import { ChannelCard, type CardOverlayKind } from './channel-card/channel-card.tsx'
 import { ChannelFilters } from './channel-filters.tsx'
+import { ChannelPagination } from './channel-pagination.tsx'
 
 export function Channels() {
   return (
@@ -25,18 +26,29 @@ export function Channels() {
   )
 }
 
+// The server's page size, which its answers don't carry.
+const channelsPerPage = 12
+
 // Picks the state from whether there's data, not from the query's status, so a refetch, failed or not,
 // leaves the grid as it was.
 function ChannelResults() {
-  const { q, status, clearFilters } = useChannelFilters()
+  const { q, status, page, setPage, clearFilters } = useChannelListParams()
   const { data, isError, isFetching, refetch } = useChannelList({
-    request: { q: q || undefined, status: status ?? undefined },
+    request: { q: q || undefined, status: status ?? undefined, page: page > 1 ? page : undefined },
   })
 
   if (data) {
     if (data.items.length > 0) {
-      // A new grid per filter: a card can leave one with its overlay open, and it must not come back with it.
-      return <ChannelGrid key={`${status}:${q}`} channels={data.items} />
+      const pageCount = Math.ceil(data.total / channelsPerPage)
+      return (
+        <>
+          {/* A new grid per list: a card can leave one with its overlay open, and it must not come back with it. */}
+          <ChannelGrid key={`${status}:${page}:${q}`} channels={data.items} />
+          {pageCount > 1 && (
+            <ChannelPagination page={page} pageCount={pageCount} onPageChange={setPage} />
+          )}
+        </>
+      )
     }
     return q || status ? <NoMatch onClear={clearFilters} /> : <NoChannels />
   }
@@ -79,7 +91,7 @@ function ChannelGrid({ channels }: ChannelGridProps) {
 function ChannelGridPlaceholder() {
   return (
     <div className={gridClassName}>
-      {Array.from({ length: 12 }, (_, index) => (
+      {Array.from({ length: channelsPerPage }, (_, index) => (
         <ChannelCardPlaceholder key={index} />
       ))}
     </div>
