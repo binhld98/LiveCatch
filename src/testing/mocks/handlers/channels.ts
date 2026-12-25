@@ -116,10 +116,20 @@ function previewFromLink(link: string): ChannelPreview | null {
   return null
 }
 
+function matchesSearch({ platform, name, username }: Channel, q: string) {
+  const account = platform === 'tiktok' ? `@${username}` : (username ?? '')
+  return [name, account].some((text) => text.toLowerCase().includes(q.toLowerCase()))
+}
+
 export const channelsHandlers = [
-  http.get(`${env.API_URL}/channels`, async () => {
+  http.get(`${env.API_URL}/channels`, async ({ request }) => {
     await networkDelay()
-    const items = db.channels.toSorted((a, b) => Date.parse(b.addedAt) - Date.parse(a.addedAt))
+    const { searchParams } = new URL(request.url)
+    const q = searchParams.get('q') ?? ''
+    const status = searchParams.get('status')
+    const items = db.channels
+      .filter((channel) => matchesSearch(channel, q) && (!status || channel.status === status))
+      .toSorted((a, b) => Date.parse(b.addedAt) - Date.parse(a.addedAt))
     return HttpResponse.json<ChannelList>({ items, total: items.length })
   }),
 

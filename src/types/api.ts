@@ -27,6 +27,12 @@ export type Channel = {
   addedAt: string
 }
 
+export type ChannelFilters = {
+  // Matches the name, the "@username" or the 抖音号, ignoring case.
+  q?: string
+  status?: ChannelStatus
+}
+
 export type ChannelList = {
   items: Channel[]
   total: number

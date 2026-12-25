@@ -22,6 +22,7 @@ import {
   DrawerTrigger,
 } from '@/components/ui/drawer.tsx'
 import { Spinner } from '@/components/ui/spinner.tsx'
+import { useChannelFilters } from '@/features/channels/hooks/use-channel-filters.ts'
 import { useIsMobile } from '@/hooks/use-mobile.ts'
 
 import { AddChannelForm } from './add-channel-form.tsx'
@@ -29,18 +30,27 @@ import { AddChannelForm } from './add-channel-form.tsx'
 export function AddChannel() {
   const isMobile = useIsMobile()
   const [open, setOpen] = useState(false)
+  const { clearFilters } = useChannelFilters()
   const Popup = isMobile ? AddChannelDrawer : AddChannelDialog
-  return <Popup open={open} onOpenChange={setOpen} />
+
+  function handleAdded() {
+    setOpen(false)
+    // A search or status could hide the new card.
+    clearFilters()
+  }
+
+  return <Popup open={open} onOpenChange={setOpen} onAdded={handleAdded} />
 }
 
 type AddChannelPopupProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
+  onAdded: () => void
 }
 
 // The popups unmount their content when they close, so every way of closing drops the input and the lookup.
 
-function AddChannelDialog({ open, onOpenChange }: AddChannelPopupProps) {
+function AddChannelDialog({ open, onOpenChange, onAdded }: AddChannelPopupProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger render={<Button className="h-10" />}>
@@ -63,7 +73,7 @@ function AddChannelDialog({ open, onOpenChange }: AddChannelPopupProps) {
             <XIcon />
           </DialogClose>
         </DialogHeader>
-        <AddChannelForm onAdded={() => onOpenChange(false)}>
+        <AddChannelForm onAdded={onAdded}>
           <DialogFooter>
             <DialogClose render={<Button variant="outline" className="h-10" />}>Cancel</DialogClose>
             <AddButton />
@@ -74,7 +84,7 @@ function AddChannelDialog({ open, onOpenChange }: AddChannelPopupProps) {
   )
 }
 
-function AddChannelDrawer({ open, onOpenChange }: AddChannelPopupProps) {
+function AddChannelDrawer({ open, onOpenChange, onAdded }: AddChannelPopupProps) {
   return (
     <Drawer showSwipeHandle open={open} onOpenChange={onOpenChange}>
       <DrawerTrigger render={<Button className="h-10" />}>
@@ -97,10 +107,7 @@ function AddChannelDrawer({ open, onOpenChange }: AddChannelPopupProps) {
             <XIcon />
           </DrawerClose>
         </DrawerHeader>
-        <AddChannelForm
-          className="min-h-0 flex-1 overflow-y-auto p-4"
-          onAdded={() => onOpenChange(false)}
-        >
+        <AddChannelForm className="min-h-0 flex-1 overflow-y-auto p-4" onAdded={onAdded}>
           <DrawerFooter>
             <AddButton />
             <DrawerClose render={<Button variant="outline" className="h-10" />}>Cancel</DrawerClose>

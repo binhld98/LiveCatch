@@ -43,7 +43,6 @@ function AlreadyInList({ preview }: ChannelPreviewProps) {
   return (
     <p className="text-sm text-destructive">
       This channel is already in your list.{' '}
-      {/* The page ignores the search for now: S2-10 reads it. */}
       <NewTabLink to={`${paths.channels.getHref()}?q=${search}`}>Show in list</NewTabLink>
     </p>
   )

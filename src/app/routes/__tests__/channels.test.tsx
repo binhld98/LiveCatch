@@ -1,5 +1,5 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { http, HttpResponse } from 'msw'
+import { delay, http, HttpResponse } from 'msw'
 
 import { env } from '@/config/env.ts'
 import { paths } from '@/config/paths.ts'
@@ -11,6 +11,104 @@ async function findCard(name: string) {
   const heading = await screen.findByRole('heading', { level: 2, name })
   return heading.closest('article')!
 }
+
+async function findCardNames() {
+  await screen.findAllByRole('article')
+  return screen.getAllByRole('heading', { level: 2 }).map(({ textContent }) => textContent)
+}
+
+describe('searching and filtering', () => {
+  it.each([
+    ['a name', '?q=mai+BAKES', ['Mai Bakes']],
+    ['an @username', `?q=${encodeURIComponent('@LC.demo.nightdesk')}`, ['Night Desk Radio']],
+    ['a 抖音号', '?q=LCDEMO_xiaoyu', ['小雨的厨房']],
+    ['a status', '?status=recording', ['Mai Bakes', '古琴小课']],
+    ['a search and a status', '?q=lcdemo&status=listening', ['小雨的厨房']],
+  ])('opens a link with %s', async (_, search, names) => {
+    renderApp(paths.channels.getHref() + search)
+
+    expect(await findCardNames()).toEqual(names)
+  })
+
+  it('shows every channel for a status it does not know', async () => {
+    renderApp(`${paths.channels.getHref()}?status=paused`)
+
+    expect(await findCardNames()).toHaveLength(db.channels.length)
+    expect(screen.getByRole('combobox')).toHaveTextContent('All statuses')
+  })
+
+  it('keeps a search still being typed when the status changes', async () => {
+    const { user } = renderApp(paths.channels.getHref())
+    await screen.findAllByRole('article')
+
+    await user.type(screen.getByRole('searchbox', { name: 'Search channels' }), 'lcdemo')
+    await user.click(screen.getByRole('combobox'))
+    await user.click(await screen.findByRole('option', { name: 'Listening' }))
+
+    await waitFor(async () => expect(await findCardNames()).toEqual(['小雨的厨房']))
+  })
+
+  it('empties the search box when a link drops the search', async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?q=mai`)
+    const searchBox = await screen.findByRole('searchbox', { name: 'Search channels' })
+    expect(searchBox).toHaveValue('mai')
+
+    await user.click(screen.getByRole('link', { name: 'Channels' }))
+
+    expect(searchBox).toHaveValue('')
+    await waitFor(async () => expect(await findCardNames()).toHaveLength(db.channels.length))
+  })
+})
+
+describe('changing a channel under a status filter', () => {
+  it('takes the card off the grid once listening stops', async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?status=listening`)
+    const card = await findCard('Night Desk Radio')
+
+    await user.click(within(card).getByRole('button', { name: 'Stop listening' }))
+
+    await waitFor(() => expect(card).not.toBeInTheDocument())
+  })
+
+  it("doesn't reopen the overlay of a stopped recording under another filter", async () => {
+    const { user } = renderApp(paths.channels.getHref())
+    await findCard('Mai Bakes')
+    await user.click(screen.getByRole('combobox'))
+    await user.click(await screen.findByRole('option', { name: 'Recording' }))
+    await waitFor(async () => expect(await findCardNames()).toHaveLength(2))
+    const card = await findCard('Mai Bakes')
+    // The plan answers after the list, so the card leaves before the change has settled.
+    server.use(
+      http.get(`${env.API_URL}/plan-usage`, async () => {
+        await delay(300)
+        return HttpResponse.json(db.plan)
+      }),
+    )
+
+    await user.click(within(card).getByRole('button', { name: 'Stop recording' }))
+    const [, confirm] = within(card).getAllByRole('button', { name: 'Stop recording' })
+    await user.click(confirm!)
+    await waitFor(() => expect(card).not.toBeInTheDocument())
+    // Loaded before, so the grid shows at once and never unmounts for the placeholders.
+    await user.click(screen.getByRole('combobox'))
+    await user.click(await screen.findByRole('option', { name: 'All statuses' }))
+
+    await findCard('Mai Bakes')
+    expect(screen.queryByText('Stop recording?')).not.toBeInTheDocument()
+  })
+})
+
+describe('when no channel matches', () => {
+  it('clears the search and the status', async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?q=pottery&status=recording`)
+
+    await user.click(await screen.findByRole('button', { name: 'Clear filters' }))
+
+    expect(await findCardNames()).toHaveLength(db.channels.length)
+    expect(screen.getByRole('searchbox', { name: 'Search channels' })).toHaveValue('')
+    expect(screen.getByRole('combobox')).toHaveTextContent('All statuses')
+  })
+})
 
 describe('removing a channel', () => {
   it('takes the card off the grid and says so', async () => {
@@ -127,6 +225,18 @@ describe('adding a channel', () => {
     const [first] = screen.getAllByRole('article')
     expect(within(first!).getByRole('heading', { name: 'Mika Cooks' })).toBeInTheDocument()
     expect(within(first!).getByRole('button', { name: 'Stop listening' })).toBeInTheDocument()
+  })
+
+  it('clears a search and status that would hide the new card', async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?q=mai&status=recording`)
+    const dialog = await pasteLink(user, link)
+    await within(dialog).findByText('Mika Cooks')
+
+    await user.click(within(dialog).getByRole('button', { name: 'Add channel' }))
+
+    await findCard('Mika Cooks')
+    expect(screen.getByRole('searchbox', { name: 'Search channels' })).toHaveValue('')
+    expect(screen.getByRole('combobox')).toHaveTextContent('All statuses')
   })
 
   it('keeps the dialog open when the save fails, until the link changes', async () => {
