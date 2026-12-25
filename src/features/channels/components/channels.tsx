@@ -34,7 +34,10 @@ function ChannelResults() {
   })
 
   if (data) {
-    if (data.items.length > 0) return <ChannelGrid channels={data.items} />
+    if (data.items.length > 0) {
+      // A new grid per filter: a card can leave one with its overlay open, and it must not come back with it.
+      return <ChannelGrid key={`${status}:${q}`} channels={data.items} />
+    }
     return q || status ? <NoMatch onClear={clearFilters} /> : <NoChannels />
   }
   // isError stays true while "Try again" refetches, and the placeholders should show meanwhile.

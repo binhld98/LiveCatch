@@ -1,5 +1,5 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { http, HttpResponse } from 'msw'
+import { delay, http, HttpResponse } from 'msw'
 
 import { env } from '@/config/env.ts'
 import { paths } from '@/config/paths.ts'
@@ -57,6 +57,44 @@ describe('searching and filtering', () => {
 
     expect(searchBox).toHaveValue('')
     await waitFor(async () => expect(await findCardNames()).toHaveLength(db.channels.length))
+  })
+})
+
+describe('changing a channel under a status filter', () => {
+  it('takes the card off the grid once listening stops', async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?status=listening`)
+    const card = await findCard('Night Desk Radio')
+
+    await user.click(within(card).getByRole('button', { name: 'Stop listening' }))
+
+    await waitFor(() => expect(card).not.toBeInTheDocument())
+  })
+
+  it("doesn't reopen the overlay of a stopped recording under another filter", async () => {
+    const { user } = renderApp(paths.channels.getHref())
+    await findCard('Mai Bakes')
+    await user.click(screen.getByRole('combobox'))
+    await user.click(await screen.findByRole('option', { name: 'Recording' }))
+    await waitFor(async () => expect(await findCardNames()).toHaveLength(2))
+    const card = await findCard('Mai Bakes')
+    // The plan answers after the list, so the card leaves before the change has settled.
+    server.use(
+      http.get(`${env.API_URL}/plan-usage`, async () => {
+        await delay(300)
+        return HttpResponse.json(db.plan)
+      }),
+    )
+
+    await user.click(within(card).getByRole('button', { name: 'Stop recording' }))
+    const [, confirm] = within(card).getAllByRole('button', { name: 'Stop recording' })
+    await user.click(confirm!)
+    await waitFor(() => expect(card).not.toBeInTheDocument())
+    // Loaded before, so the grid shows at once and never unmounts for the placeholders.
+    await user.click(screen.getByRole('combobox'))
+    await user.click(await screen.findByRole('option', { name: 'All statuses' }))
+
+    await findCard('Mai Bakes')
+    expect(screen.queryByText('Stop recording?')).not.toBeInTheDocument()
   })
 })
 
