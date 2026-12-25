@@ -34,7 +34,7 @@ export type ChannelList = {
 
 /** A channel the server found from a pasted link, before it's added. */
 export type ChannelPreview = {
-  // The platform's stable ID (secUid / sec_uid). Usernames can change, so this decides "already in your list".
+  // The platform's stable ID (secUid / sec_uid).
   platformId: string
   platform: Platform
   name: string
@@ -42,6 +42,8 @@ export type ChannelPreview = {
   username: string | null
   avatarUrl: string | null
   isLive: boolean
+  // Whether the user already added it. The server matches platformId, because usernames can change.
+  isInList: boolean
 }
 
 export type ListeningRefusalCode = 'trialEnded' | 'planEnded' | 'noHoursLeft' | 'listenerLimit'
@@ -50,6 +52,17 @@ export type ListeningRefusalCode = 'trialEnded' | 'planEnded' | 'noHoursLeft' | 
 export type StartListeningResult =
   | { status: 'started'; channel: Channel }
   | { status: 'refused'; refusalCode: ListeningRefusalCode }
+
+export type AddChannelRequest = {
+  link: string
+  startListening: boolean
+}
+
+export type AddChannelResult = {
+  channel: Channel
+  // Why listening couldn't start, so the channel was added as stopped. Null when it started, or wasn't asked for.
+  refusalCode: ListeningRefusalCode | null
+}
 
 export type Plan = 'trial' | 'plus' | 'pro' | 'max'
 

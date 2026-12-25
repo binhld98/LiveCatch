@@ -1,9 +1,13 @@
+import { pick } from 'es-toolkit'
 import { http, HttpResponse } from 'msw'
 
 import { env } from '@/config/env.ts'
 import { countListeners, db } from '@/testing/mocks/db.ts'
+import type { StoredChannel } from '@/testing/mocks/seed.ts'
 import { avatar, networkDelay } from '@/testing/mocks/utils.ts'
 import type {
+  AddChannelRequest,
+  AddChannelResult,
   Channel,
   ChannelList,
   ChannelPreview,
@@ -32,6 +36,17 @@ function markStoppedByUser(channel: Channel) {
   } satisfies Partial<Channel>)
 }
 
+// The fake checks the channel at once, so it never sits Listening with no live status.
+function markListening(channel: Channel) {
+  Object.assign(channel, {
+    status: 'listening',
+    liveStatus: 'notLive',
+    lastCheckedAt: new Date().toISOString(),
+    broadcastTitle: null,
+    stopReason: null,
+  } satisfies Partial<Channel>)
+}
+
 // Null when listening may start. An ended trial or plan wins over hours, and hours over the listener limit.
 function getListeningRefusalCode(): ListeningRefusalCode | null {
   const { plan, isEnded, hoursUsed, hoursTotal, listenerLimit } = db.plan
@@ -47,9 +62,26 @@ function getListeningRefusalCode(): ListeningRefusalCode | null {
   return null
 }
 
-function preview(platform: Platform, username: string, isLive: boolean): ChannelPreview {
+function preview(
+  platform: Platform,
+  username: string,
+  isLive: boolean,
+  platformId = `MS4wLjABAAAA-${platform}-${username}`,
+): ChannelPreview {
+  const listed = db.channels.find(
+    (channel) =>
+      channel.platform === platform &&
+      (channel.platformId === platformId || channel.username === username),
+  )
+  if (listed) {
+    return {
+      ...pick(listed, ['platformId', 'platform', 'name', 'username', 'avatarUrl']),
+      isLive,
+      isInList: true,
+    }
+  }
   return {
-    platformId: `MS4wLjABAAAA-${platform}-${username}`,
+    platformId,
     platform,
     name: username
       .split(/[._-]/)
@@ -58,6 +90,7 @@ function preview(platform: Platform, username: string, isLive: boolean): Channel
     username,
     avatarUrl: avatar('#0f766e'),
     isLive,
+    isInList: false,
   }
 }
 
@@ -77,7 +110,7 @@ function previewFromLink(link: string): ChannelPreview | null {
   }
   if (host === 'live.douyin.com' && first) return preview('douyin', first, true)
   if (host === 'douyin.com' && first === 'user' && second) {
-    return { ...preview('douyin', second.slice(-8), false), platformId: second }
+    return preview('douyin', second.slice(-8), false, second)
   }
   if (host === 'v.douyin.com' && first) return preview('douyin', first, false)
   return null
@@ -88,6 +121,41 @@ export const channelsHandlers = [
     await networkDelay()
     const items = db.channels.toSorted((a, b) => Date.parse(b.addedAt) - Date.parse(a.addedAt))
     return HttpResponse.json<ChannelList>({ items, total: items.length })
+  }),
+
+  http.post<never, AddChannelRequest>(`${env.API_URL}/channels`, async ({ request }) => {
+    await networkDelay()
+    const { link, startListening } = await request.json()
+    const channelPreview = previewFromLink(link)
+    if (!channelPreview) {
+      return HttpResponse.json({ message: `No channel found for ${link}` }, { status: 404 })
+    }
+    if (channelPreview.isInList) {
+      return HttpResponse.json({ message: 'Already in the list' }, { status: 409 })
+    }
+    const { platformId, platform, name, username, avatarUrl } = channelPreview
+    const channel: StoredChannel = {
+      id: `ch_${crypto.randomUUID()}`,
+      platformId,
+      platform,
+      name,
+      username,
+      avatarUrl,
+      profileUrl:
+        platform === 'tiktok'
+          ? `https://www.tiktok.com/@${username}`
+          : `https://www.douyin.com/user/${platformId}`,
+      status: 'stopped',
+      liveStatus: null,
+      lastCheckedAt: null,
+      broadcastTitle: null,
+      stopReason: null,
+      addedAt: new Date().toISOString(),
+    }
+    const refusalCode = startListening ? getListeningRefusalCode() : null
+    if (startListening && !refusalCode) markListening(channel)
+    db.channels.push(channel)
+    return HttpResponse.json<AddChannelResult>({ channel, refusalCode }, { status: 201 })
   }),
 
   http.get(`${env.API_URL}/channel-preview`, async ({ request }) => {
@@ -111,14 +179,7 @@ export const channelsHandlers = [
         if (refusalCode) {
           return HttpResponse.json<StartListeningResult>({ status: 'refused', refusalCode })
         }
-        // The fake checks the channel at once, so it never sits Listening with no live status.
-        Object.assign(channel, {
-          status: 'listening',
-          liveStatus: 'notLive',
-          lastCheckedAt: new Date().toISOString(),
-          broadcastTitle: null,
-          stopReason: null,
-        } satisfies Partial<Channel>)
+        markListening(channel)
       }
       return HttpResponse.json<StartListeningResult>({ status: 'started', channel })
     },

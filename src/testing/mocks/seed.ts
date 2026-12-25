@@ -16,14 +16,22 @@ function tiktokProfile(username: string) {
   return `https://www.tiktok.com/@${username}`
 }
 
-// Made-up sec_uids in the real form, so these links open no one's profile.
-function douyinProfile(n: number) {
-  return `https://www.douyin.com/user/MS4wLjABAAAA${String(n).padStart(64, '0')}`
+// Made-up sec_uids in the real form, so their links open no one's profile.
+function secUid(n: number) {
+  return `MS4wLjABAAAA${String(n).padStart(64, '0')}`
 }
 
-export const channelsSeed: Channel[] = [
+function douyinProfile(n: number) {
+  return `https://www.douyin.com/user/${secUid(n)}`
+}
+
+/** A channel as the fake back end keeps it, with the platform's stable ID the app never reads. */
+export type StoredChannel = Channel & { platformId: string }
+
+export const channelsSeed: StoredChannel[] = [
   {
     id: 'ch_01',
+    platformId: secUid(1),
     platform: 'tiktok',
     name: 'Mai Bakes',
     username: 'lc.demo.maibakes',
@@ -39,6 +47,7 @@ export const channelsSeed: Channel[] = [
   },
   {
     id: 'ch_02',
+    platformId: secUid(2),
     platform: 'douyin',
     name: '小雨的厨房',
     username: 'lcdemo_xiaoyu',
@@ -53,6 +62,7 @@ export const channelsSeed: Channel[] = [
   },
   {
     id: 'ch_03',
+    platformId: secUid(3),
     platform: 'tiktok',
     name: 'Night Desk Radio',
     username: 'lc.demo.nightdesk',
@@ -67,6 +77,7 @@ export const channelsSeed: Channel[] = [
   },
   {
     id: 'ch_04',
+    platformId: secUid(4),
     platform: 'douyin',
     name: '山里人家',
     username: null,
@@ -81,6 +92,7 @@ export const channelsSeed: Channel[] = [
   },
   {
     id: 'ch_05',
+    platformId: secUid(5),
     platform: 'tiktok',
     name: 'Retro Repair Bench',
     username: 'lc.demo.retrorepair',
@@ -95,6 +107,7 @@ export const channelsSeed: Channel[] = [
   },
   {
     id: 'ch_06',
+    platformId: secUid(6),
     platform: 'douyin',
     name: '阿杰修表',
     username: 'lcdemo88',
@@ -109,6 +122,7 @@ export const channelsSeed: Channel[] = [
   },
   {
     id: 'ch_07',
+    platformId: secUid(7),
     platform: 'tiktok',
     name: 'The Very Long Channel Name That Never Fits on One Line',
     username: 'lc.demo.verylongusername',
@@ -123,6 +137,7 @@ export const channelsSeed: Channel[] = [
   },
   {
     id: 'ch_08',
+    platformId: secUid(8),
     platform: 'douyin',
     name: '海边日记',
     username: null,
@@ -137,6 +152,7 @@ export const channelsSeed: Channel[] = [
   },
   {
     id: 'ch_09',
+    platformId: secUid(9),
     platform: 'tiktok',
     name: 'Studio Clay',
     username: 'lc.demo.studioclay',
@@ -151,6 +167,7 @@ export const channelsSeed: Channel[] = [
   },
   {
     id: 'ch_10',
+    platformId: secUid(10),
     platform: 'douyin',
     name: '老王说车',
     username: 'lcdemo_laowang',
@@ -165,6 +182,7 @@ export const channelsSeed: Channel[] = [
   },
   {
     id: 'ch_11',
+    platformId: secUid(11),
     platform: 'douyin',
     name: '古琴小课',
     username: 'lcdemo_guqin',
@@ -179,6 +197,7 @@ export const channelsSeed: Channel[] = [
   },
   {
     id: 'ch_12',
+    platformId: secUid(12),
     platform: 'tiktok',
     name: 'Garden Hour',
     username: 'lc.demo.gardenhour',

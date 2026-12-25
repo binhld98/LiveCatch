@@ -1,4 +1,6 @@
 import { PlusIcon, XIcon } from 'lucide-react'
+import { useState } from 'react'
+import { useFormState } from 'react-hook-form'
 
 import { Button } from '@/components/ui/button.tsx'
 import {
@@ -19,20 +21,28 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer.tsx'
+import { Spinner } from '@/components/ui/spinner.tsx'
 import { useIsMobile } from '@/hooks/use-mobile.ts'
 
 import { AddChannelForm } from './add-channel-form.tsx'
 
 export function AddChannel() {
   const isMobile = useIsMobile()
-  return isMobile ? <AddChannelDrawer /> : <AddChannelDialog />
+  const [open, setOpen] = useState(false)
+  const Popup = isMobile ? AddChannelDrawer : AddChannelDialog
+  return <Popup open={open} onOpenChange={setOpen} />
+}
+
+type AddChannelPopupProps = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
 }
 
 // The popups unmount their content when they close, so every way of closing drops the input and the lookup.
 
-function AddChannelDialog() {
+function AddChannelDialog({ open, onOpenChange }: AddChannelPopupProps) {
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger render={<Button className="h-10" />}>
         <PlusIcon />
         Add channel
@@ -53,19 +63,20 @@ function AddChannelDialog() {
             <XIcon />
           </DialogClose>
         </DialogHeader>
-        <AddChannelForm />
-        <DialogFooter>
-          <DialogClose render={<Button variant="outline" className="h-10" />}>Cancel</DialogClose>
-          <AddButton />
-        </DialogFooter>
+        <AddChannelForm onAdded={() => onOpenChange(false)}>
+          <DialogFooter>
+            <DialogClose render={<Button variant="outline" className="h-10" />}>Cancel</DialogClose>
+            <AddButton />
+          </DialogFooter>
+        </AddChannelForm>
       </DialogContent>
     </Dialog>
   )
 }
 
-function AddChannelDrawer() {
+function AddChannelDrawer({ open, onOpenChange }: AddChannelPopupProps) {
   return (
-    <Drawer showSwipeHandle>
+    <Drawer showSwipeHandle open={open} onOpenChange={onOpenChange}>
       <DrawerTrigger render={<Button className="h-10" />}>
         <PlusIcon />
         Add channel
@@ -86,22 +97,27 @@ function AddChannelDrawer() {
             <XIcon />
           </DrawerClose>
         </DrawerHeader>
-        <div className="min-h-0 flex-1 overflow-y-auto p-4">
-          <AddChannelForm />
-        </div>
-        <DrawerFooter>
-          <AddButton />
-          <DrawerClose render={<Button variant="outline" className="h-10" />}>Cancel</DrawerClose>
-        </DrawerFooter>
+        <AddChannelForm
+          className="min-h-0 flex-1 overflow-y-auto p-4"
+          onAdded={() => onOpenChange(false)}
+        >
+          <DrawerFooter>
+            <AddButton />
+            <DrawerClose render={<Button variant="outline" className="h-10" />}>Cancel</DrawerClose>
+          </DrawerFooter>
+        </AddChannelForm>
       </DrawerContent>
     </Drawer>
   )
 }
 
-// Does nothing yet: S2-9 adds saving.
+// Reads the form around it, so each popup places the button where its own footer needs it.
 function AddButton() {
+  const { isSubmitting } = useFormState()
+
   return (
-    <Button type="button" className="h-10">
+    <Button type="submit" className="h-10" disabled={isSubmitting}>
+      {isSubmitting && <Spinner />}
       Add channel
     </Button>
   )
