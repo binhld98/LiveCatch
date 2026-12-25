@@ -3,7 +3,12 @@ import { delay, http, HttpResponse } from 'msw'
 
 import { env } from '@/config/env.ts'
 import { paths } from '@/config/paths.ts'
-import { checkChannel, startRecording, stopChannel } from '@/testing/mocks/channel-changes.ts'
+import {
+  checkChannel,
+  endRecording,
+  startRecording,
+  stopChannel,
+} from '@/testing/mocks/channel-changes.ts'
 import { db } from '@/testing/mocks/db.ts'
 import { eventClients } from '@/testing/mocks/event-stream.ts'
 import { server } from '@/testing/mocks/server.ts'
@@ -206,6 +211,22 @@ describe('changes sent by the server', () => {
     stopChannel('Night Desk Radio', 'planChanged')
 
     expect(await within(card).findByText('Your plan changed')).toBeInTheDocument()
+  })
+
+  it('closes the "Stop recording?" overlay when the recording ends by itself', async () => {
+    const { user } = renderApp(paths.channels.getHref())
+    const card = await findCard('Mai Bakes')
+    await waitForEventStream()
+    await user.click(within(card).getByRole('button', { name: 'Stop recording' }))
+    expect(within(card).getByText('Stop recording?')).toBeInTheDocument()
+
+    endRecording('Mai Bakes')
+    await within(card).findByText('Listening')
+    expect(within(card).queryByText('Stop recording?')).not.toBeInTheDocument()
+
+    startRecording('Mai Bakes')
+    await within(card).findByText('Recording')
+    expect(within(card).queryByText('Stop recording?')).not.toBeInTheDocument()
   })
 
   it('shows why the app stopped a channel, and frees its listener', async () => {

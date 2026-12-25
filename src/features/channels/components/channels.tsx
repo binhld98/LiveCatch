@@ -88,6 +88,12 @@ function ChannelGrid({ channels }: ChannelGridProps) {
     kind: CardOverlayKind
   } | null>(null)
 
+  // The recording can end by itself while its overlay asks, and confirming would then turn listening off.
+  const overlayChannel = channels.find(({ id }) => id === openOverlay?.channelId)
+  if (openOverlay?.kind === 'stopRecording' && overlayChannel?.status !== 'recording') {
+    setOpenOverlay(null)
+  }
+
   return (
     <div className={gridClassName}>
       {channels.map((channel) => (
