@@ -85,3 +85,16 @@ export type PlanUsage = {
   hoursUsed: number
   hoursTotal: number
 }
+
+/** What the server sends on `GET /events`, by event name. */
+export type ChannelEvents = {
+  // A check that left the channel status as it was.
+  channelChecked: {
+    channelId: string
+    liveStatus: LiveStatus
+    lastCheckedAt: string
+    broadcastTitle: string | null
+  }
+  // Carries no new status: the lists a channel belongs to change with it, and only the server knows them.
+  channelStatusChanged: { channelId: string }
+}

@@ -1,3 +1,4 @@
+import './event-source.ts'
 import '@testing-library/jest-dom/vitest'
 import { toast } from 'sonner'
 
