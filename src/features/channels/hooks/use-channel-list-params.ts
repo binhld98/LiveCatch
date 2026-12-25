@@ -44,12 +44,16 @@ export function useChannelListParams() {
     })
   }
 
+  /** The query string of another page of the same list. */
+  function getPageSearch(nextPage: number) {
+    const params = new URLSearchParams(searchParams)
+    if (nextPage > 1) params.set('page', String(nextPage))
+    else params.delete('page')
+    return `?${params}`
+  }
+
   function setPage(nextPage: number) {
-    setSearchParams((params) => {
-      if (nextPage > 1) params.set('page', String(nextPage))
-      else params.delete('page')
-      return params
-    })
+    setSearchParams(getPageSearch(nextPage))
   }
 
   /** Back to the first page of every channel. */
@@ -64,5 +68,5 @@ export function useChannelListParams() {
     })
   }
 
-  return { q, status, page, setSearch, setStatus, setPage, reset }
+  return { q, status, page, setSearch, setStatus, setPage, getPageSearch, reset }
 }

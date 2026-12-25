@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Navigate } from 'react-router'
 
 import { Button } from '@/components/ui/button.tsx'
 import {
@@ -32,14 +33,14 @@ const channelsPerPage = 12
 // Picks the state from whether there's data, not from the query's status, so a refetch, failed or not,
 // leaves the grid as it was.
 function ChannelResults() {
-  const { q, status, page, setPage, reset } = useChannelListParams()
+  const { q, status, page, setPage, getPageSearch, reset } = useChannelListParams()
   const { data, isError, isFetching, refetch } = useChannelList({
     request: { q: q || undefined, status: status ?? undefined, page: page > 1 ? page : undefined },
   })
 
   if (data) {
+    const pageCount = Math.ceil(data.total / channelsPerPage)
     if (data.items.length > 0) {
-      const pageCount = Math.ceil(data.total / channelsPerPage)
       return (
         <>
           {/* A new grid per list: a card can leave one with its overlay open, and it must not come back with it. */}
@@ -47,6 +48,16 @@ function ChannelResults() {
           {pageCount > 1 && (
             <ChannelPagination page={page} pageCount={pageCount} onPageChange={setPage} />
           )}
+        </>
+      )
+    }
+    // Beyond the last page, as when its last card left. A copy can be older than an add that brought the page
+    // back, so only a fresh answer moves the user.
+    if (data.total > 0) {
+      return (
+        <>
+          {!isFetching && <Navigate replace to={{ search: getPageSearch(pageCount) }} />}
+          <ChannelGridPlaceholder />
         </>
       )
     }

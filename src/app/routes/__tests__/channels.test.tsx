@@ -101,6 +101,33 @@ describe('paging', () => {
     expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled()
   })
 
+  it('opens the last page for one beyond it', async () => {
+    renderApp(`${paths.channels.getHref()}?status=stopped&page=9`)
+
+    await findCard('First Light Yoga')
+    expect(screen.getByText('Page 3 of 3')).toBeInTheDocument()
+  })
+
+  it('leaves a page whose last card is removed, until an add brings it back', async () => {
+    db.channels.splice(pageSize + 1)
+    const lastName = 'Garden Hour'
+    db.channels.find(({ name }) => name === lastName)!.addedAt = new Date(0).toISOString()
+    const { user } = renderApp(`${paths.channels.getHref()}?page=2`)
+    const card = await findCard(lastName)
+
+    await user.click(within(card).getByRole('button', { name: 'Remove' }))
+    await user.click(within(card).getByRole('button', { name: 'Remove channel' }))
+    await findCard('Mai Bakes')
+    expect(screen.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument()
+
+    const dialog = await pasteLink(user, 'https://www.tiktok.com/@mika.cooks')
+    await within(dialog).findByText('Mika Cooks')
+    await user.click(within(dialog).getByRole('button', { name: 'Add channel' }))
+    await user.click(await screen.findByRole('button', { name: 'Next' }))
+
+    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument()
+  })
+
   it('hides the page buttons when everything fits on one page', async () => {
     renderApp(`${paths.channels.getHref()}?status=recording`)
 
