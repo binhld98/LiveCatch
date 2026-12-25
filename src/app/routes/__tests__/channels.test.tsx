@@ -227,6 +227,18 @@ describe('adding a channel', () => {
     expect(within(first!).getByRole('button', { name: 'Stop listening' })).toBeInTheDocument()
   })
 
+  it('clears a search and status that would hide the new card', async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?q=mai&status=recording`)
+    const dialog = await pasteLink(user, link)
+    await within(dialog).findByText('Mika Cooks')
+
+    await user.click(within(dialog).getByRole('button', { name: 'Add channel' }))
+
+    await findCard('Mika Cooks')
+    expect(screen.getByRole('searchbox', { name: 'Search channels' })).toHaveValue('')
+    expect(screen.getByRole('combobox')).toHaveTextContent('All statuses')
+  })
+
   it('keeps the dialog open when the save fails, until the link changes', async () => {
     server.use(
       http.post(`${env.API_URL}/channels`, () =>

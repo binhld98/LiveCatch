@@ -40,6 +40,8 @@ export function useChannelFilters() {
   }
 
   function clearFilters() {
+    // Nothing to clear, so no extra step for Back.
+    if (!q && !status) return
     setSearchParams((params) => {
       params.delete('q')
       params.delete('status')
