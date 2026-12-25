@@ -3,7 +3,9 @@ import { delay, http, HttpResponse } from 'msw'
 
 import { env } from '@/config/env.ts'
 import { paths } from '@/config/paths.ts'
+import { checkChannel, startRecording, stopChannel } from '@/testing/mocks/channel-changes.ts'
 import { db } from '@/testing/mocks/db.ts'
+import { eventClients } from '@/testing/mocks/event-stream.ts'
 import { server } from '@/testing/mocks/server.ts'
 import { renderApp } from '@/testing/test-utils.tsx'
 
@@ -144,6 +146,67 @@ describe('paging', () => {
 
     await findCard('Mai Bakes')
     expect(screen.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument()
+  })
+})
+
+async function waitForEventStream() {
+  await waitFor(() => expect(eventClients.size).toBe(1))
+}
+
+describe('changes sent by the server', () => {
+  it('shows a check on its card without a request', async () => {
+    renderApp(paths.channels.getHref())
+    const card = await findCard('Night Desk Radio')
+    await waitForEventStream()
+    let requests = 0
+    server.events.on('request:start', () => {
+      requests += 1
+    })
+
+    checkChannel('Night Desk Radio', 'live', 'Songs for a long drive')
+
+    expect(await within(card).findByText('Songs for a long drive')).toBeInTheDocument()
+    expect(within(card).getByText('Live')).toBeInTheDocument()
+    expect(within(card).getByText('Checked just now')).toBeInTheDocument()
+    expect(requests).toBe(0)
+  })
+
+  it('moves cards in and out of a status filter', async () => {
+    renderApp(`${paths.channels.getHref()}?status=recording`)
+    await findCard('Mai Bakes')
+    await waitForEventStream()
+
+    startRecording('Night Desk Radio')
+    await findCard('Night Desk Radio')
+    stopChannel('Mai Bakes', 'planChanged')
+
+    await waitFor(async () =>
+      expect(await findCardNames()).toEqual(['Night Desk Radio', '古琴小课']),
+    )
+  })
+
+  it('moves the next page up when a card leaves a full page', async () => {
+    renderApp(`${paths.channels.getHref()}?status=stopped`)
+    await findCard('Garden Hour')
+    await waitForEventStream()
+    const [first, second] = await findCardNames()
+
+    startRecording(first!)
+
+    await waitFor(async () => expect((await findCardNames())[0]).toBe(second))
+    expect(await findCardNames()).toHaveLength(pageSize)
+  })
+
+  it('shows why the app stopped a channel, and frees its listener', async () => {
+    renderApp(paths.channels.getHref())
+    const card = await findCard('Night Desk Radio')
+    expect(await screen.findByText('5', { exact: true })).toBeInTheDocument()
+    await waitForEventStream()
+
+    stopChannel('Night Desk Radio', 'planChanged')
+
+    expect(await within(card).findByText('Your plan changed')).toBeInTheDocument()
+    expect(await screen.findByText('4', { exact: true })).toBeInTheDocument()
   })
 })
 

@@ -9,6 +9,7 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from '@/components/ui/empty.tsx'
+import { useChannelEvents } from '@/features/channels/api/channel-events.ts'
 import { useChannelList } from '@/features/channels/api/get-channel-list.ts'
 import { useChannelListParams } from '@/features/channels/hooks/use-channel-list-params.ts'
 import type { Channel } from '@/types/api.ts'
@@ -19,6 +20,8 @@ import { ChannelFilters } from './channel-filters.tsx'
 import { ChannelPagination } from './channel-pagination.tsx'
 
 export function Channels() {
+  useChannelEvents()
+
   return (
     <div className="flex flex-col gap-4">
       <ChannelFilters />

@@ -100,7 +100,8 @@ Copy the shape of `get-channel-list.ts` for a query and `start-listening.ts` for
 
 - Components call hooks. URLs, the client and query keys stay inside `api/` files.
 - Hooks, prefetches and invalidations read every key from the query options.
-- Freshness comes from the defaults in `lib/react-query.ts`. Never poll.
+- Freshness comes from the defaults in `lib/react-query.ts` and from server-sent events. Never poll.
+- Each feature subscribes to its own events in `features/<name>/api/`, such as `useChannelEvents`. An event updates or invalidates the query cache, never a copy in state.
 - Each endpoint gets an MSW handler in `testing/mocks/handlers/`, in the same change.
 - A page picks what to show from `data` before `isError`, so a failed background refetch keeps loaded content on screen.
 
