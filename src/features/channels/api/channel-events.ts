@@ -43,6 +43,16 @@ export function useChannelEvents() {
       source.addEventListener(name, ({ data }: MessageEvent<string>) => handle(JSON.parse(data)))
     }
 
+    // The browser reconnects by itself, but what the server sent meanwhile is lost.
+    let wasDropped = false
+    source.addEventListener('error', () => {
+      wasDropped = true
+    })
+    source.addEventListener('open', () => {
+      if (wasDropped) refetchChannels(queryClient)
+      wasDropped = false
+    })
+
     on('channelChecked', (check) => applyCheck(queryClient, check))
     on('channelStatusChanged', () => refetchChannels(queryClient))
     return () => source.close()

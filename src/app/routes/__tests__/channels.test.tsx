@@ -197,6 +197,17 @@ describe('changes sent by the server', () => {
     expect(await findCardNames()).toHaveLength(pageSize)
   })
 
+  it('catches up on what it missed while the connection was down', async () => {
+    renderApp(paths.channels.getHref())
+    const card = await findCard('Night Desk Radio')
+    await waitForEventStream()
+
+    for (const client of eventClients) client.close()
+    stopChannel('Night Desk Radio', 'planChanged')
+
+    expect(await within(card).findByText('Your plan changed')).toBeInTheDocument()
+  })
+
   it('shows why the app stopped a channel, and frees its listener', async () => {
     renderApp(paths.channels.getHref())
     const card = await findCard('Night Desk Radio')
