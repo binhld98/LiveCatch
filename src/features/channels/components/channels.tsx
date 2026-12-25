@@ -9,15 +9,29 @@ import {
   EmptyTitle,
 } from '@/components/ui/empty.tsx'
 import { useChannelList } from '@/features/channels/api/get-channel-list.ts'
+import { useChannelFilters } from '@/features/channels/hooks/use-channel-filters.ts'
 import type { Channel } from '@/types/api.ts'
 
 import { ChannelCardPlaceholder } from './channel-card/channel-card-placeholder.tsx'
 import { ChannelCard, type CardOverlayKind } from './channel-card/channel-card.tsx'
+import { ChannelFilters } from './channel-filters.tsx'
+
+export function Channels() {
+  return (
+    <div className="flex flex-col gap-4">
+      <ChannelFilters />
+      <ChannelResults />
+    </div>
+  )
+}
 
 // Picks the state from whether there's data, not from the query's status, so a refetch, failed or not,
 // leaves the grid as it was.
-export function Channels() {
-  const { data, isError, isFetching, refetch } = useChannelList()
+function ChannelResults() {
+  const { q, status } = useChannelFilters()
+  const { data, isError, isFetching, refetch } = useChannelList({
+    filters: { q: q || undefined, status: status ?? undefined },
+  })
 
   if (data) {
     return data.items.length === 0 ? <NoChannels /> : <ChannelGrid channels={data.items} />

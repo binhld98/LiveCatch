@@ -12,6 +12,54 @@ async function findCard(name: string) {
   return heading.closest('article')!
 }
 
+async function findCardNames() {
+  await screen.findAllByRole('article')
+  return screen.getAllByRole('heading', { level: 2 }).map(({ textContent }) => textContent)
+}
+
+describe('searching and filtering', () => {
+  it.each([
+    ['a name', '?q=mai+BAKES', ['Mai Bakes']],
+    ['an @username', `?q=${encodeURIComponent('@LC.demo.nightdesk')}`, ['Night Desk Radio']],
+    ['a 抖音号', '?q=LCDEMO_xiaoyu', ['小雨的厨房']],
+    ['a status', '?status=recording', ['Mai Bakes', '古琴小课']],
+    ['a search and a status', '?q=lcdemo&status=listening', ['小雨的厨房']],
+  ])('opens a link with %s', async (_, search, names) => {
+    renderApp(paths.channels.getHref() + search)
+
+    expect(await findCardNames()).toEqual(names)
+  })
+
+  it('shows every channel for a status it does not know', async () => {
+    renderApp(`${paths.channels.getHref()}?status=paused`)
+
+    expect(await findCardNames()).toHaveLength(db.channels.length)
+    expect(screen.getByRole('combobox')).toHaveTextContent('All statuses')
+  })
+
+  it('keeps a search still being typed when the status changes', async () => {
+    const { user } = renderApp(paths.channels.getHref())
+    await screen.findAllByRole('article')
+
+    await user.type(screen.getByRole('searchbox', { name: 'Search channels' }), 'lcdemo')
+    await user.click(screen.getByRole('combobox'))
+    await user.click(await screen.findByRole('option', { name: 'Listening' }))
+
+    await waitFor(async () => expect(await findCardNames()).toEqual(['小雨的厨房']))
+  })
+
+  it('empties the search box when a link drops the search', async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?q=mai`)
+    const searchBox = await screen.findByRole('searchbox', { name: 'Search channels' })
+    expect(searchBox).toHaveValue('mai')
+
+    await user.click(screen.getByRole('link', { name: 'Channels' }))
+
+    expect(searchBox).toHaveValue('')
+    await waitFor(async () => expect(await findCardNames()).toHaveLength(db.channels.length))
+  })
+})
+
 describe('removing a channel', () => {
   it('takes the card off the grid and says so', async () => {
     const { user } = renderApp(paths.channels.getHref())
