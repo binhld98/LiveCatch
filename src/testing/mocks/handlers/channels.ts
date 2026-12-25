@@ -1,3 +1,4 @@
+import { pick } from 'es-toolkit'
 import { http, HttpResponse } from 'msw'
 
 import { env } from '@/config/env.ts'
@@ -47,9 +48,26 @@ function getListeningRefusalCode(): ListeningRefusalCode | null {
   return null
 }
 
-function preview(platform: Platform, username: string, isLive: boolean): ChannelPreview {
+function preview(
+  platform: Platform,
+  username: string,
+  isLive: boolean,
+  platformId = `MS4wLjABAAAA-${platform}-${username}`,
+): ChannelPreview {
+  const listed = db.channels.find(
+    (channel) =>
+      channel.platform === platform &&
+      (channel.platformId === platformId || channel.username === username),
+  )
+  if (listed) {
+    return {
+      ...pick(listed, ['platformId', 'platform', 'name', 'username', 'avatarUrl']),
+      isLive,
+      isInList: true,
+    }
+  }
   return {
-    platformId: `MS4wLjABAAAA-${platform}-${username}`,
+    platformId,
     platform,
     name: username
       .split(/[._-]/)
@@ -58,6 +76,7 @@ function preview(platform: Platform, username: string, isLive: boolean): Channel
     username,
     avatarUrl: avatar('#0f766e'),
     isLive,
+    isInList: false,
   }
 }
 
@@ -77,7 +96,7 @@ function previewFromLink(link: string): ChannelPreview | null {
   }
   if (host === 'live.douyin.com' && first) return preview('douyin', first, true)
   if (host === 'douyin.com' && first === 'user' && second) {
-    return { ...preview('douyin', second.slice(-8), false), platformId: second }
+    return preview('douyin', second.slice(-8), false, second)
   }
   if (host === 'v.douyin.com' && first) return preview('douyin', first, false)
   return null

@@ -14,6 +14,8 @@ export function getChannelPreviewQueryOptions(link: string) {
     queryKey: ['channel-preview', link],
     // Reading the signal lets TanStack Query cancel a request nothing waits for, as when new input changes the key.
     queryFn: ({ signal }) => getChannelPreview(link, signal),
+    // Adding or removing a channel changes isInList, so a preview isn't kept once nothing shows it.
+    gcTime: 0,
   })
 }
 
