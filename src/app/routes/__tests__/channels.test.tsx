@@ -93,6 +93,17 @@ describe('paging', () => {
     expect(await screen.findByText('Page 1 of 2')).toBeInTheDocument()
   })
 
+  it('stays on the page when the current status is picked again', async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?page=3`)
+    await findCard('First Light Yoga')
+
+    await user.click(screen.getByRole('combobox'))
+    await user.click(await screen.findByRole('option', { name: 'All statuses' }))
+
+    await waitFor(() => expect(screen.queryByRole('option')).not.toBeInTheDocument())
+    expect(screen.getByText('Page 3 of 3')).toBeInTheDocument()
+  })
+
   it.each(['0', '-1', '1.5', 'abc'])('shows the first page for ?page=%s', async (page) => {
     renderApp(`${paths.channels.getHref()}?page=${page}`)
 

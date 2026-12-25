@@ -36,6 +36,8 @@ export function useChannelListParams() {
   )
 
   function setStatus(nextStatus: ChannelStatus | null) {
+    // The dropdown also reports a pick of the current status, which should keep the page.
+    if (nextStatus === status) return
     setSearchParams((params) => {
       if (nextStatus) params.set('status', nextStatus)
       else params.delete('status')
