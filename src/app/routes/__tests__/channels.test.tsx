@@ -12,6 +12,9 @@ async function findCard(name: string) {
   return heading.closest('article')!
 }
 
+// Fixed by the server.
+const pageSize = 12
+
 async function findCardNames() {
   await screen.findAllByRole('article')
   return screen.getAllByRole('heading', { level: 2 }).map(({ textContent }) => textContent)
@@ -33,7 +36,7 @@ describe('searching and filtering', () => {
   it('shows every channel for a status it does not know', async () => {
     renderApp(`${paths.channels.getHref()}?status=paused`)
 
-    expect(await findCardNames()).toHaveLength(db.channels.length)
+    expect(await findCardNames()).toHaveLength(pageSize)
     expect(screen.getByRole('combobox')).toHaveTextContent('All statuses')
   })
 
@@ -56,7 +59,7 @@ describe('searching and filtering', () => {
     await user.click(screen.getByRole('link', { name: 'Channels' }))
 
     expect(searchBox).toHaveValue('')
-    await waitFor(async () => expect(await findCardNames()).toHaveLength(db.channels.length))
+    await waitFor(async () => expect(await findCardNames()).toHaveLength(pageSize))
   })
 })
 
@@ -104,7 +107,7 @@ describe('when no channel matches', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Clear filters' }))
 
-    expect(await findCardNames()).toHaveLength(db.channels.length)
+    expect(await findCardNames()).toHaveLength(pageSize)
     expect(screen.getByRole('searchbox', { name: 'Search channels' })).toHaveValue('')
     expect(screen.getByRole('combobox')).toHaveTextContent('All statuses')
   })
