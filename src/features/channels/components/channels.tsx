@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Navigate } from 'react-router'
 
 import { Button } from '@/components/ui/button.tsx'
 import {
@@ -9,12 +10,13 @@ import {
   EmptyTitle,
 } from '@/components/ui/empty.tsx'
 import { useChannelList } from '@/features/channels/api/get-channel-list.ts'
-import { useChannelFilters } from '@/features/channels/hooks/use-channel-filters.ts'
+import { useChannelListParams } from '@/features/channels/hooks/use-channel-list-params.ts'
 import type { Channel } from '@/types/api.ts'
 
 import { ChannelCardPlaceholder } from './channel-card/channel-card-placeholder.tsx'
 import { ChannelCard, type CardOverlayKind } from './channel-card/channel-card.tsx'
 import { ChannelFilters } from './channel-filters.tsx'
+import { ChannelPagination } from './channel-pagination.tsx'
 
 export function Channels() {
   return (
@@ -25,20 +27,41 @@ export function Channels() {
   )
 }
 
+// The server's page size, which its answers don't carry.
+const channelsPerPage = 12
+
 // Picks the state from whether there's data, not from the query's status, so a refetch, failed or not,
 // leaves the grid as it was.
 function ChannelResults() {
-  const { q, status, clearFilters } = useChannelFilters()
+  const { q, status, page, setPage, getPageSearch, reset } = useChannelListParams()
   const { data, isError, isFetching, refetch } = useChannelList({
-    filters: { q: q || undefined, status: status ?? undefined },
+    request: { q: q || undefined, status: status ?? undefined, page: page > 1 ? page : undefined },
   })
 
   if (data) {
+    const pageCount = Math.ceil(data.total / channelsPerPage)
     if (data.items.length > 0) {
-      // A new grid per filter: a card can leave one with its overlay open, and it must not come back with it.
-      return <ChannelGrid key={`${status}:${q}`} channels={data.items} />
+      return (
+        <>
+          {/* A new grid per list: a card can leave one with its overlay open, and it must not come back with it. */}
+          <ChannelGrid key={`${status}:${page}:${q}`} channels={data.items} />
+          {pageCount > 1 && (
+            <ChannelPagination page={page} pageCount={pageCount} onPageChange={setPage} />
+          )}
+        </>
+      )
     }
-    return q || status ? <NoMatch onClear={clearFilters} /> : <NoChannels />
+    // Beyond the last page, as when its last card left. A copy can be older than an add that brought the page
+    // back, so only a fresh answer moves the user.
+    if (data.total > 0) {
+      return (
+        <>
+          {!isFetching && <Navigate replace to={{ search: getPageSearch(pageCount) }} />}
+          <ChannelGridPlaceholder />
+        </>
+      )
+    }
+    return q || status ? <NoMatch onClear={reset} /> : <NoChannels />
   }
   // isError stays true while "Try again" refetches, and the placeholders should show meanwhile.
   if (isError && !isFetching) {
@@ -79,7 +102,7 @@ function ChannelGrid({ channels }: ChannelGridProps) {
 function ChannelGridPlaceholder() {
   return (
     <div className={gridClassName}>
-      {Array.from({ length: 12 }, (_, index) => (
+      {Array.from({ length: channelsPerPage }, (_, index) => (
         <ChannelCardPlaceholder key={index} />
       ))}
     </div>

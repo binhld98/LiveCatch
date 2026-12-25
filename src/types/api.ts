@@ -27,14 +27,18 @@ export type Channel = {
   addedAt: string
 }
 
-export type ChannelFilters = {
+export type ChannelListRequest = {
   // Matches the name, the "@username" or the 抖音号, ignoring case.
   q?: string
   status?: ChannelStatus
+  // From 1, which is also the default. The server fixes how many channels a page holds.
+  page?: number
 }
 
 export type ChannelList = {
+  // One page of the matching channels. Empty beyond the last page.
   items: Channel[]
+  // Matching channels on every page.
   total: number
 }
 

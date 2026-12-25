@@ -28,6 +28,47 @@ function douyinProfile(n: number) {
 /** A channel as the fake back end keeps it, with the platform's stable ID the app never reads. */
 export type StoredChannel = Channel & { platformId: string }
 
+// Fills the later pages, with less detail than the first: Stopped, and older than every channel on it.
+const olderChannels = (
+  [
+    ['tiktok', 'Harbor Mornings', 'lc.demo.harbor'],
+    ['douyin', '木工小院', 'lcdemo_mugong'],
+    ['tiktok', 'Tiny Synths', 'lc.demo.tinysynths'],
+    ['tiktok', 'Paper Birds', 'lc.demo.paperbirds'],
+    ['douyin', '茶山日常', null],
+    ['tiktok', 'Second Shelf Books', 'lc.demo.secondshelf'],
+    ['douyin', '阿梅剪纸', 'lcdemo_amei'],
+    ['tiktok', 'Slow Rivers', 'lc.demo.slowrivers'],
+    ['tiktok', 'Bike Kitchen', 'lc.demo.bikekitchen'],
+    ['douyin', '夜市小吃', 'lcdemo_yeshi'],
+    ['tiktok', 'Quiet Chess', 'lc.demo.quietchess'],
+    ['tiktok', 'Loom and Thread', 'lc.demo.loom'],
+    ['douyin', '小城钓鱼', 'lcdemo_diaoyu'],
+    ['tiktok', 'Rooftop Beans', 'lc.demo.rooftopbeans'],
+    ['tiktok', 'Old Maps Club', 'lc.demo.oldmaps'],
+    ['douyin', '老街理发', null],
+    ['tiktok', 'Glass by Hand', 'lc.demo.glass'],
+    ['tiktok', 'First Light Yoga', 'lc.demo.firstlight'],
+  ] as const
+).map(([platform, name, username], index): StoredChannel => {
+  const n = 13 + index
+  return {
+    id: `ch_${n}`,
+    platformId: secUid(n),
+    platform,
+    name,
+    username,
+    avatarUrl: null,
+    profileUrl: platform === 'tiktok' ? tiktokProfile(username) : douyinProfile(n),
+    status: 'stopped',
+    liveStatus: null,
+    lastCheckedAt: null,
+    broadcastTitle: null,
+    stopReason: null,
+    addedAt: ago((60 + n) * DAY),
+  }
+})
+
 export const channelsSeed: StoredChannel[] = [
   {
     id: 'ch_01',
@@ -210,6 +251,7 @@ export const channelsSeed: StoredChannel[] = [
     stopReason: null,
     addedAt: ago(0.2 * DAY),
   },
+  ...olderChannels,
 ]
 
 export const planSeed: PlanUsage = {

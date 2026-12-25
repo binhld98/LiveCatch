@@ -121,16 +121,27 @@ function matchesSearch({ platform, name, username }: Channel, q: string) {
   return [name, account].some((text) => text.toLowerCase().includes(q.toLowerCase()))
 }
 
+const pageSize = 12
+
+function readPage(searchParams: URLSearchParams) {
+  const page = Number(searchParams.get('page'))
+  return Number.isInteger(page) && page >= 1 ? page : 1
+}
+
 export const channelsHandlers = [
   http.get(`${env.API_URL}/channels`, async ({ request }) => {
     await networkDelay()
     const { searchParams } = new URL(request.url)
     const q = searchParams.get('q') ?? ''
     const status = searchParams.get('status')
-    const items = db.channels
+    const start = (readPage(searchParams) - 1) * pageSize
+    const matches = db.channels
       .filter((channel) => matchesSearch(channel, q) && (!status || channel.status === status))
       .toSorted((a, b) => Date.parse(b.addedAt) - Date.parse(a.addedAt))
-    return HttpResponse.json<ChannelList>({ items, total: items.length })
+    return HttpResponse.json<ChannelList>({
+      items: matches.slice(start, start + pageSize),
+      total: matches.length,
+    })
   }),
 
   http.post<never, AddChannelRequest>(`${env.API_URL}/channels`, async ({ request }) => {

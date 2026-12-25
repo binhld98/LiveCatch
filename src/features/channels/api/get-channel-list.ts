@@ -2,26 +2,26 @@ import { queryOptions, useQuery } from '@tanstack/react-query'
 
 import { api } from '@/lib/api-client.ts'
 import type { QueryConfig } from '@/lib/react-query.ts'
-import type { ChannelFilters, ChannelList } from '@/types/api.ts'
+import type { ChannelList, ChannelListRequest } from '@/types/api.ts'
 
 /** Newest added first. */
-export function getChannelList(filters: ChannelFilters = {}): Promise<ChannelList> {
-  return api.get<ChannelList, ChannelList>('/channels', { params: filters })
+export function getChannelList(request: ChannelListRequest = {}): Promise<ChannelList> {
+  return api.get<ChannelList, ChannelList>('/channels', { params: request })
 }
 
-/** Without filters, the key also matches every filtered list, so invalidating it refreshes them all. */
-export function getChannelListQueryOptions(filters: ChannelFilters = {}) {
+/** Without a request, the key also matches every search and page, so invalidating it refreshes them all. */
+export function getChannelListQueryOptions(request: ChannelListRequest = {}) {
   return queryOptions({
-    queryKey: ['channels', filters],
-    queryFn: () => getChannelList(filters),
+    queryKey: ['channels', request],
+    queryFn: () => getChannelList(request),
   })
 }
 
 type UseChannelListOptions = {
-  filters?: ChannelFilters
+  request?: ChannelListRequest
   queryConfig?: QueryConfig<typeof getChannelListQueryOptions>
 }
 
-export function useChannelList({ filters, queryConfig }: UseChannelListOptions = {}) {
-  return useQuery({ ...getChannelListQueryOptions(filters), ...queryConfig })
+export function useChannelList({ request, queryConfig }: UseChannelListOptions = {}) {
+  return useQuery({ ...getChannelListQueryOptions(request), ...queryConfig })
 }

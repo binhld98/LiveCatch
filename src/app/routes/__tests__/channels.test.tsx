@@ -12,6 +12,9 @@ async function findCard(name: string) {
   return heading.closest('article')!
 }
 
+// Fixed by the server.
+const pageSize = 12
+
 async function findCardNames() {
   await screen.findAllByRole('article')
   return screen.getAllByRole('heading', { level: 2 }).map(({ textContent }) => textContent)
@@ -33,7 +36,7 @@ describe('searching and filtering', () => {
   it('shows every channel for a status it does not know', async () => {
     renderApp(`${paths.channels.getHref()}?status=paused`)
 
-    expect(await findCardNames()).toHaveLength(db.channels.length)
+    expect(await findCardNames()).toHaveLength(pageSize)
     expect(screen.getByRole('combobox')).toHaveTextContent('All statuses')
   })
 
@@ -56,7 +59,91 @@ describe('searching and filtering', () => {
     await user.click(screen.getByRole('link', { name: 'Channels' }))
 
     expect(searchBox).toHaveValue('')
-    await waitFor(async () => expect(await findCardNames()).toHaveLength(db.channels.length))
+    await waitFor(async () => expect(await findCardNames()).toHaveLength(pageSize))
+  })
+})
+
+describe('paging', () => {
+  it('goes to the next page and back', async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?page=2`)
+    await findCard('Harbor Mornings')
+    expect(screen.getByText('Page 2 of 3')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+    await findCard('First Light Yoga')
+    expect(screen.getByText('Page 3 of 3')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled()
+
+    await user.click(screen.getByRole('button', { name: 'Previous' }))
+    await findCard('Harbor Mornings')
+  })
+
+  it('returns to the first page when the search or status changes', async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?page=3`)
+    await findCard('First Light Yoga')
+
+    await user.click(screen.getByRole('combobox'))
+    await user.click(await screen.findByRole('option', { name: 'Stopped' }))
+    await findCard('Garden Hour')
+    expect(screen.getByText('Page 1 of 3')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+    await screen.findByText('Page 2 of 3')
+    await user.type(screen.getByRole('searchbox', { name: 'Search channels' }), 'lc')
+    expect(await screen.findByText('Page 1 of 2')).toBeInTheDocument()
+  })
+
+  it('stays on the page when the current status is picked again', async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?page=3`)
+    await findCard('First Light Yoga')
+
+    await user.click(screen.getByRole('combobox'))
+    await user.click(await screen.findByRole('option', { name: 'All statuses' }))
+
+    await waitFor(() => expect(screen.queryByRole('option')).not.toBeInTheDocument())
+    expect(screen.getByText('Page 3 of 3')).toBeInTheDocument()
+  })
+
+  it.each(['0', '-1', '1.5', 'abc'])('shows the first page for ?page=%s', async (page) => {
+    renderApp(`${paths.channels.getHref()}?page=${page}`)
+
+    await findCard('Garden Hour')
+    expect(screen.getByText('Page 1 of 3')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled()
+  })
+
+  it('opens the last page for one beyond it', async () => {
+    renderApp(`${paths.channels.getHref()}?status=stopped&page=9`)
+
+    await findCard('First Light Yoga')
+    expect(screen.getByText('Page 3 of 3')).toBeInTheDocument()
+  })
+
+  it('leaves a page whose last card is removed, until an add brings it back', async () => {
+    db.channels.splice(pageSize + 1)
+    const lastName = 'Garden Hour'
+    db.channels.find(({ name }) => name === lastName)!.addedAt = new Date(0).toISOString()
+    const { user } = renderApp(`${paths.channels.getHref()}?page=2`)
+    const card = await findCard(lastName)
+
+    await user.click(within(card).getByRole('button', { name: 'Remove' }))
+    await user.click(within(card).getByRole('button', { name: 'Remove channel' }))
+    await findCard('Mai Bakes')
+    expect(screen.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument()
+
+    const dialog = await pasteLink(user, 'https://www.tiktok.com/@mika.cooks')
+    await within(dialog).findByText('Mika Cooks')
+    await user.click(within(dialog).getByRole('button', { name: 'Add channel' }))
+    await user.click(await screen.findByRole('button', { name: 'Next' }))
+
+    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument()
+  })
+
+  it('hides the page buttons when everything fits on one page', async () => {
+    renderApp(`${paths.channels.getHref()}?status=recording`)
+
+    await findCard('Mai Bakes')
+    expect(screen.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument()
   })
 })
 
@@ -104,7 +191,7 @@ describe('when no channel matches', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Clear filters' }))
 
-    expect(await findCardNames()).toHaveLength(db.channels.length)
+    expect(await findCardNames()).toHaveLength(pageSize)
     expect(screen.getByRole('searchbox', { name: 'Search channels' })).toHaveValue('')
     expect(screen.getByRole('combobox')).toHaveTextContent('All statuses')
   })
@@ -227,8 +314,8 @@ describe('adding a channel', () => {
     expect(within(first!).getByRole('button', { name: 'Stop listening' })).toBeInTheDocument()
   })
 
-  it('clears a search and status that would hide the new card', async () => {
-    const { user } = renderApp(`${paths.channels.getHref()}?q=mai&status=recording`)
+  it('clears a search, status and page that would hide the new card', async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?q=lc&status=stopped&page=2`)
     const dialog = await pasteLink(user, link)
     await within(dialog).findByText('Mika Cooks')
 
