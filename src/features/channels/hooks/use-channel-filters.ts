@@ -39,5 +39,13 @@ export function useChannelFilters() {
     })
   }
 
-  return { q, status, setSearch, setStatus }
+  function clearFilters() {
+    setSearchParams((params) => {
+      params.delete('q')
+      params.delete('status')
+      return params
+    })
+  }
+
+  return { q, status, setSearch, setStatus, clearFilters }
 }

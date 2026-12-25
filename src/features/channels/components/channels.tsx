@@ -28,13 +28,14 @@ export function Channels() {
 // Picks the state from whether there's data, not from the query's status, so a refetch, failed or not,
 // leaves the grid as it was.
 function ChannelResults() {
-  const { q, status } = useChannelFilters()
+  const { q, status, clearFilters } = useChannelFilters()
   const { data, isError, isFetching, refetch } = useChannelList({
     filters: { q: q || undefined, status: status ?? undefined },
   })
 
   if (data) {
-    return data.items.length === 0 ? <NoChannels /> : <ChannelGrid channels={data.items} />
+    if (data.items.length > 0) return <ChannelGrid channels={data.items} />
+    return q || status ? <NoMatch onClear={clearFilters} /> : <NoChannels />
   }
   // isError stays true while "Try again" refetches, and the placeholders should show meanwhile.
   if (isError && !isFetching) {
@@ -95,6 +96,26 @@ function NoChannels() {
   )
 }
 
+type NoMatchProps = {
+  onClear: () => void
+}
+
+function NoMatch({ onClear }: NoMatchProps) {
+  return (
+    <Empty className="border">
+      <EmptyHeader>
+        <EmptyTitle>No channels match</EmptyTitle>
+        <EmptyDescription>Try another search or status.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button variant="outline" className="h-10" onClick={onClear}>
+          Clear filters
+        </Button>
+      </EmptyContent>
+    </Empty>
+  )
+}
+
 type LoadFailedProps = {
   onRetry: () => void
 }
@@ -107,7 +128,7 @@ function LoadFailed({ onRetry }: LoadFailedProps) {
         <EmptyDescription>Check your connection and try again.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button variant="outline" onClick={onRetry}>
+        <Button variant="outline" className="h-10" onClick={onRetry}>
           Try again
         </Button>
       </EmptyContent>

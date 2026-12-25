@@ -60,6 +60,18 @@ describe('searching and filtering', () => {
   })
 })
 
+describe('when no channel matches', () => {
+  it('clears the search and the status', async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?q=pottery&status=recording`)
+
+    await user.click(await screen.findByRole('button', { name: 'Clear filters' }))
+
+    expect(await findCardNames()).toHaveLength(db.channels.length)
+    expect(screen.getByRole('searchbox', { name: 'Search channels' })).toHaveValue('')
+    expect(screen.getByRole('combobox')).toHaveTextContent('All statuses')
+  })
+})
+
 describe('removing a channel', () => {
   it('takes the card off the grid and says so', async () => {
     const { user } = renderApp(paths.channels.getHref())
