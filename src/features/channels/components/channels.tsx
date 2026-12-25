@@ -30,7 +30,7 @@ export function Channels() {
 function ChannelResults() {
   const { q, status, clearFilters } = useChannelFilters()
   const { data, isError, isFetching, refetch } = useChannelList({
-    filters: { q: q || undefined, status: status ?? undefined },
+    request: { q: q || undefined, status: status ?? undefined },
   })
 
   if (data) {
