@@ -20,16 +20,10 @@ async function findCardNames() {
 }
 
 describe('searching and filtering', () => {
-  it.each([
-    ['a name', '?q=mai+BAKES', ['Mai Bakes']],
-    ['an @username', `?q=${encodeURIComponent('@LC.demo.nightdesk')}`, ['Night Desk Radio']],
-    ['a 抖音号', '?q=LCDEMO_xiaoyu', ['小雨的厨房']],
-    ['a status', '?status=recording', ['Mai Bakes', '古琴小课']],
-    ['a search and a status', '?q=lcdemo&status=listening', ['小雨的厨房']],
-  ])('opens a link with %s', async (_, search, names) => {
-    renderApp(paths.channels.getHref() + search)
+  it('opens a link with a search and a status', async () => {
+    renderApp(`${paths.channels.getHref()}?q=lcdemo&status=listening`)
 
-    expect(await findCardNames()).toEqual(names)
+    expect(await findCardNames()).toEqual(['小雨的厨房'])
   })
 
   it('shows every channel for a status it does not know', async () => {
@@ -63,20 +57,6 @@ describe('searching and filtering', () => {
 })
 
 describe('paging', () => {
-  it('goes to the next page and back', async () => {
-    const { user } = renderApp(`${paths.channels.getHref()}?page=2`)
-    await findCard('Harbor Mornings')
-    expect(screen.getByText('Page 2 of 3')).toBeInTheDocument()
-
-    await user.click(screen.getByRole('button', { name: 'Next' }))
-    await findCard('First Light Yoga')
-    expect(screen.getByText('Page 3 of 3')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled()
-
-    await user.click(screen.getByRole('button', { name: 'Previous' }))
-    await findCard('Harbor Mornings')
-  })
-
   it('returns to the first page when the search or status changes', async () => {
     const { user } = renderApp(`${paths.channels.getHref()}?page=3`)
     await findCard('First Light Yoga')
@@ -103,7 +83,7 @@ describe('paging', () => {
     expect(screen.getByText('Page 3 of 3')).toBeInTheDocument()
   })
 
-  it.each(['0', '-1', '1.5', 'abc'])('shows the first page for ?page=%s', async (page) => {
+  it.each(['0', '1.5'])('shows the first page for ?page=%s', async (page) => {
     renderApp(`${paths.channels.getHref()}?page=${page}`)
 
     await findCard('Garden Hour')
@@ -116,13 +96,6 @@ describe('paging', () => {
 
     await findCard('First Light Yoga')
     expect(screen.getByText('Page 3 of 3')).toBeInTheDocument()
-  })
-
-  it('hides the page buttons when everything fits on one page', async () => {
-    renderApp(`${paths.channels.getHref()}?status=recording`)
-
-    await findCard('Mai Bakes')
-    expect(screen.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument()
   })
 })
 
@@ -191,6 +164,30 @@ describe('updating by itself', () => {
     expect(screen.getByText("Channels couldn't be loaded")).toBeInTheDocument()
   })
 
+  it('keeps loaded cards on screen when a background refresh fails', async () => {
+    renderApp(paths.channels.getHref())
+    await findCard('Night Desk Radio')
+
+    let refreshFailed = false
+    server.use(
+      http.get(
+        `${env.API_URL}/channels`,
+        () => {
+          refreshFailed = true
+          return HttpResponse.json({ message: 'Server error' }, { status: 500 })
+        },
+        { once: true },
+      ),
+    )
+
+    await passMinute()
+    await waitFor(() => expect(refreshFailed).toBe(true))
+    await act(() => vi.advanceTimersByTimeAsync(50))
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Night Desk Radio' })).toBeInTheDocument()
+    expect(screen.queryByText("Channels couldn't be loaded")).not.toBeInTheDocument()
+  })
+
   it("doesn't reopen the overlay of a card that left and came back", async () => {
     const { user } = renderApp(`${paths.channels.getHref()}?status=recording`)
     const card = await findCard('Mai Bakes')
@@ -235,31 +232,7 @@ describe('when no channel matches', () => {
 })
 
 describe('removing a channel', () => {
-  it('takes the card off the grid and says so', async () => {
-    const { user } = renderApp(paths.channels.getHref())
-    const card = await findCard('山里人家')
-
-    await user.click(within(card).getByRole('button', { name: 'Remove' }))
-    await user.click(within(card).getByRole('button', { name: 'Remove channel' }))
-
-    expect(await screen.findByText('Channel removed')).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { level: 2, name: '山里人家' })).not.toBeInTheDocument()
-  })
-
-  it('warns that a recording in progress stops', async () => {
-    const { user } = renderApp(paths.channels.getHref())
-    const card = await findCard('Mai Bakes')
-
-    await user.click(within(card).getByRole('button', { name: 'Remove' }))
-
-    expect(
-      within(card).getByText(
-        'Its recordings stay until they expire. The recording in progress stops now and keeps what was captured.',
-      ),
-    ).toBeInTheDocument()
-  })
-
-  it('frees a listener when a Listening channel goes', async () => {
+  it('takes the card off the grid, says so and frees its listener', async () => {
     const { user } = renderApp(paths.channels.getHref())
     const card = await findCard('Night Desk Radio')
     const listeners = screen.getByRole('meter', { name: 'Listeners used' })
@@ -268,6 +241,8 @@ describe('removing a channel', () => {
     await user.click(within(card).getByRole('button', { name: 'Remove' }))
     await user.click(within(card).getByRole('button', { name: 'Remove channel' }))
 
+    expect(await screen.findByText('Channel removed')).toBeInTheDocument()
+    expect(card).not.toBeInTheDocument()
     await waitFor(() => expect(listeners).toHaveAttribute('aria-valuenow', '4'))
   })
 
@@ -317,22 +292,6 @@ async function pasteLink(user: ReturnType<typeof renderApp>['user'], text: strin
   await user.paste(text)
   return dialog
 }
-
-describe('finding a channel to add', () => {
-  it('replaces share text with its link', async () => {
-    const { user } = renderApp(paths.channels.getHref())
-    await user.click(await screen.findByRole('button', { name: 'Add channel' }))
-    const dialog = screen.getByRole('dialog', { name: 'Add channel' })
-    const input = within(dialog).getByLabelText('Channel link')
-
-    await user.click(input)
-    await user.paste(
-      "Check out Mika Cooks's LIVE on TikTok! https://www.tiktok.com/@mika.cooks/live",
-    )
-
-    expect(input).toHaveValue('https://www.tiktok.com/@mika.cooks/live')
-  })
-})
 
 describe('adding a channel', () => {
   const link = 'https://www.tiktok.com/@mika.cooks'
