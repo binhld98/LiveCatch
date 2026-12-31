@@ -53,6 +53,7 @@ import {
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group.tsx'
 import { paths } from '@/config/paths.ts'
 import { usePlanUsage } from '@/lib/plan-usage.ts'
+import { type Theme, useTheme } from '@/stores/theme.tsx'
 import { closeUpgradeDialog, useUpgradeDialog } from '@/stores/upgrade-dialog.ts'
 import { upgradeText } from '@/utils/upgrade-text.ts'
 
@@ -321,32 +322,45 @@ const menuLinks: { label: string; to: string; icon: LucideIcon }[] = [
   { label: 'Billing', to: paths.billing.getHref(), icon: CreditCardIcon },
 ]
 
-type ToggleOption = {
-  value: string
+type ToggleOption<Value extends string> = {
+  value: Value
   content: ReactNode
+  /** For content with no text, such as an icon. */
+  ariaLabel?: string
 }
 
-const themeOptions: ToggleOption[] = [
-  { value: 'light', content: <SunIcon className="size-4" /> },
-  { value: 'dark', content: <MoonIcon className="size-4" /> },
-  { value: 'system', content: <MonitorIcon className="size-4" /> },
+const themeOptions: ToggleOption<Theme>[] = [
+  { value: 'light', content: <SunIcon className="size-4" />, ariaLabel: 'Light' },
+  { value: 'dark', content: <MoonIcon className="size-4" />, ariaLabel: 'Dark' },
+  { value: 'system', content: <MonitorIcon className="size-4" />, ariaLabel: 'System' },
 ]
 
-const languageOptions: ToggleOption[] = [
+const languageOptions: ToggleOption<string>[] = [
   { value: 'vi', content: 'VN' },
   { value: 'en', content: 'EN' },
   { value: 'zh', content: 'CN' },
 ]
 
-type ToggleRowProps = {
+type ToggleRowProps<Value extends string> = {
   label: string
   icon: LucideIcon
-  value: string
-  onValueChange: (value: string) => void
-  options: ToggleOption[]
+  value: Value
+  onValueChange: (value: Value) => void
+  options: ToggleOption<Value>[]
 }
 
-function ToggleRow({ label, icon: Icon, value, onValueChange, options }: ToggleRowProps) {
+function ToggleRow<Value extends string>({
+  label,
+  icon: Icon,
+  value,
+  onValueChange,
+  options,
+}: ToggleRowProps<Value>) {
+  function pickOption(pressed: string[]) {
+    const option = options.find((candidate) => candidate.value === pressed[0])
+    if (option) onValueChange(option.value)
+  }
+
   return (
     <div className="flex h-10 items-center justify-between gap-2 px-2">
       <span className="flex items-center gap-2">
@@ -356,7 +370,7 @@ function ToggleRow({ label, icon: Icon, value, onValueChange, options }: ToggleR
       {/* Base UI lets a click unpress the pressed button, which would leave none, so that change is ignored. */}
       <ToggleGroup
         value={[value]}
-        onValueChange={(next) => next.length > 0 && onValueChange(next[0])}
+        onValueChange={pickOption}
         spacing={0.5}
         className="h-full rounded-lg border p-0.5"
       >
@@ -364,6 +378,7 @@ function ToggleRow({ label, icon: Icon, value, onValueChange, options }: ToggleR
           <ToggleGroupItem
             key={option.value}
             value={option.value}
+            aria-label={option.ariaLabel}
             className="h-full w-11 rounded-md px-0 text-xs font-semibold text-muted-foreground aria-pressed:text-foreground"
           >
             {option.content}
@@ -378,7 +393,7 @@ const rowClassName = 'h-10 justify-start gap-2 px-2 text-sm font-normal'
 
 // A Popover, not a Menu: the Theme and Language button groups don't fit a Menu's arrow-key rows.
 function UserMenu() {
-  const [theme, setTheme] = useState('system')
+  const { theme, setTheme } = useTheme()
   const [language, setLanguage] = useState('en')
   const [open, setOpen] = useState(false)
 
