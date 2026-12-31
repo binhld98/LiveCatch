@@ -25,7 +25,7 @@ export function CardOverlay({
       <div className="flex gap-2 pt-1">
         <Button
           variant="destructive"
-          className="h-10 flex-1 bg-destructive text-white hover:bg-destructive/90 dark:bg-destructive dark:hover:bg-destructive/90"
+          className="h-10 flex-1 bg-destructive text-white hover:bg-destructive/90 dark:bg-destructive/60 dark:hover:bg-destructive/50"
           disabled={busy}
           onClick={onConfirm}
         >
