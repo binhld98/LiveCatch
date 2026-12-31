@@ -161,6 +161,7 @@ Work is tracked on Trello, with one board and one design canvas per sprint.
 | `S0`   | [Phase 0 - Concept/Requirements](https://trello.com/b/AWtmVjbe/phase-0-concept-requirements) | N/A                                                                               |
 | `S1`   | [Sprint 1 - App Shell](https://trello.com/b/4mU9eMMY/sprint-1-app-shell)                     | [LiveCatch Shell Layout](https://claude.ai/artifact/JaDArZNkSaYorXak31SKQb)       |
 | `S2`   | [Sprint 2 - Channels](https://trello.com/b/lNKyrJkq/sprint-2-channels)                       | [LiveCatch Channels artboards](https://claude.ai/artifact/Gqe9siuuEATWK1cPq7xhmj) |
+| `S3`   | [Sprint 3 - Theme & Language](https://trello.com/b/aBfQaqnr/sprint-3-theme-language)         | N/A                                                                               |
 
 - **Lists:** Backlog → Queued → In Progress → In Review → Closed.
 - **Access:** agents can read, edit and move cards, including comments and labels. Never create or delete a card.
