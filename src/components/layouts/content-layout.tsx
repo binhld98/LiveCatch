@@ -4,10 +4,8 @@ import { Head } from '@/components/seo/head.tsx'
 import { useIsMobile } from '@/hooks/use-mobile.ts'
 
 type ContentLayoutProps = {
-  /** The tab title and the page's <h1>. */
   title: string
   description?: string
-  /** Page buttons: beside the title on desktop, at the bottom on phones. */
   actions?: ReactNode
   children?: ReactNode
 }

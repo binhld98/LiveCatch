@@ -12,7 +12,6 @@ const looks = {
 
 type ListeningButtonProps = {
   channel: Channel
-  /** Opens the card's overlay, which asks before stopping. */
   onStopRecording: () => void
 }
 

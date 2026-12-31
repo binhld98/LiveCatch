@@ -2,7 +2,6 @@ import { useSyncExternalStore } from 'react'
 
 const MINUTE = 60_000
 
-// One timer for the whole app, running only while something reads the clock.
 let now = Date.now()
 let timer: ReturnType<typeof setInterval> | undefined
 const listeners = new Set<() => void>()
@@ -26,7 +25,6 @@ function getSnapshot() {
   return now
 }
 
-// The current time in milliseconds, updated once a minute. Only the component that calls it re-renders.
 export function useMinuteClock() {
   return useSyncExternalStore(subscribe, getSnapshot)
 }

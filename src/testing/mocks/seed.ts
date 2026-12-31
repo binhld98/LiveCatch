@@ -2,12 +2,9 @@ import type { Channel, PlanUsage } from '@/types/api.ts'
 
 import { avatar } from './utils.ts'
 
-// The data the fake back end starts from. Never changed: db.ts copies it.
-
 const MINUTE = 60_000
 const DAY = 24 * 60 * MINUTE
 
-// Relative to when the app loads, so "Checked … ago" looks right on any day.
 function ago(ms: number) {
   return new Date(Date.now() - ms).toISOString()
 }
@@ -16,7 +13,6 @@ function tiktokProfile(username: string) {
   return `https://www.tiktok.com/@${username}`
 }
 
-// Made-up sec_uids in the real form, so their links open no one's profile.
 function secUid(n: number) {
   return `MS4wLjABAAAA${String(n).padStart(64, '0')}`
 }
@@ -25,10 +21,8 @@ function douyinProfile(n: number) {
   return `https://www.douyin.com/user/${secUid(n)}`
 }
 
-/** A channel as the fake back end keeps it, with the platform's stable ID the app never reads. */
 export type StoredChannel = Channel & { platformId: string }
 
-// Fills the later pages, with less detail than the first: Stopped, and older than every channel on it.
 const olderChannels = (
   [
     ['tiktok', 'Harbor Mornings', 'lc.demo.harbor'],

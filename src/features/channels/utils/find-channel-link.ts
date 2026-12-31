@@ -1,4 +1,3 @@
-// The accepted forms in the design's Input table, by host. Short links are opaque: the server follows them.
 const channelPaths: Record<string, RegExp> = {
   'tiktok.com': /^\/(?:@[^/]+(?:\/live|\/video\/\d+)?|t\/[^/]+)\/?$/,
   'www.tiktok.com': /^\/(?:@[^/]+(?:\/live|\/video\/\d+)?|t\/[^/]+)\/?$/,
@@ -11,10 +10,6 @@ const channelPaths: Record<string, RegExp> = {
   'v.douyin.com': /^\/[^/]+\/?$/,
 }
 
-/**
- * The first TikTok or Douyin channel link in any text, such as share text from the apps, or null.
- * A link without a scheme gets https://.
- */
 export function findChannelLink(text: string): string | null {
   // Share text runs Chinese straight into the link, so a link is a run of printable ASCII.
   for (const word of text.match(/[\x21-\x7e]+/g) ?? []) {

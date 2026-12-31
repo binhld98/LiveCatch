@@ -27,7 +27,6 @@ export function AppProvider({ children }: AppProviderProps) {
         <TooltipProvider>{children}</TooltipProvider>
         {/* Light until the app has a theme switch: with no ThemeProvider, the Toaster would follow the OS. */}
         <Toaster theme="light" position="top-center" />
-        {/* Renders nothing outside development. */}
         <ReactQueryDevtools />
       </QueryClientProvider>
     </ErrorBoundary>

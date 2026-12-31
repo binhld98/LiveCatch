@@ -36,7 +36,6 @@ function markStoppedByUser(channel: Channel) {
   } satisfies Partial<Channel>)
 }
 
-// The fake checks the channel at once, so it never sits Listening with no live status.
 function markListening(channel: Channel) {
   Object.assign(channel, {
     status: 'listening',
@@ -47,7 +46,6 @@ function markListening(channel: Channel) {
   } satisfies Partial<Channel>)
 }
 
-// Null when listening may start. An ended trial or plan wins over hours, and hours over the listener limit.
 function getListeningRefusalCode(): ListeningRefusalCode | null {
   const { plan, isEnded, hoursUsed, hoursTotal, listenerLimit } = db.plan
   if (isEnded) {
@@ -94,7 +92,6 @@ function preview(
   }
 }
 
-// The fake reads the channel from the link instead of asking the platform. A short link's code stands in for the username.
 function previewFromLink(link: string): ChannelPreview | null {
   if (!URL.canParse(link)) return null
   const { hostname, pathname } = new URL(link)

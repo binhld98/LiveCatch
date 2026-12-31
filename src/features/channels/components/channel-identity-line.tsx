@@ -6,12 +6,10 @@ type ChannelIdentityLineProps = {
   username: string | null
 }
 
-/** "@name · TikTok", or the platform alone when there's no account name. */
 export function ChannelIdentityLine({ platform, username }: ChannelIdentityLineProps) {
   const account = accountName({ platform, username })
 
   return (
-    // Only the account name is cut off, so the platform always shows.
     <p className="flex text-sm text-muted-foreground">
       {account !== null && (
         <>

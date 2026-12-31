@@ -15,7 +15,6 @@ function TestRouter({ url }: TestRouterProps) {
   return <RouterProvider router={router} />
 }
 
-/** Renders the whole app at `url` and waits for nothing: use findBy… for content that loads. */
 export function renderApp(url: string) {
   const user = userEvent.setup()
   const result = render(
@@ -26,7 +25,6 @@ export function renderApp(url: string) {
   return { ...result, user }
 }
 
-/** Resizes the jsdom window, so the stubbed matchMedia switches between the phone and desktop layouts. */
 export function setViewportWidth(width: number) {
   act(() => {
     window.innerWidth = width

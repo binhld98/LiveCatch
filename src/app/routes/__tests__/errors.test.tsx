@@ -29,7 +29,6 @@ vi.mock('@/components/layouts/app-layout.tsx', async (importOriginal) => {
 beforeEach(() => {
   crash.page = false
   crash.layout = false
-  // React and the router log each error they catch.
   vi.spyOn(console, 'error').mockImplementation(() => {})
 })
 

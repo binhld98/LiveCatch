@@ -8,7 +8,6 @@ import type { AddChannelRequest, AddChannelResult } from '@/types/api.ts'
 
 import { getChannelListQueryOptions } from './get-channel-list.ts'
 
-/** The channel is added even when the plan refuses to listen to it. Fails with 409 when it's already in the list. */
 export function addChannel(request: AddChannelRequest): Promise<AddChannelResult> {
   return api.post<AddChannelResult, AddChannelResult>('/channels', request)
 }
@@ -24,7 +23,6 @@ export function useAddChannel({ mutationConfig }: UseAddChannelOptions = {}) {
 
   return useMutation({
     ...config,
-    // Waits for the refetches, so the dialog stays busy until the new card is in the grid behind it.
     onSuccess: async (result, ...args) => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: getChannelListQueryOptions().queryKey }),

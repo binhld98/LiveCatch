@@ -29,9 +29,7 @@ const typingPauseMs = 500
 
 type AddChannelFormProps = {
   onAdded: () => void
-  /** Styles the box around the fields. */
   className?: string
-  /** The popup's footer, with the button that submits. */
   children: ReactNode
 }
 
@@ -54,14 +52,12 @@ export function AddChannelForm({ onAdded, className, children }: AddChannelFormP
     formState: { errors },
   } = form
   const add = useAddChannel()
-  // The link being looked up. Null shows nothing below the box.
   const [link, setLink] = useState<string | null>(null)
   const { data: preview, isError: lookupFailed } = useChannelPreview({
     link: link ?? '',
     queryConfig: { enabled: link !== null },
   })
   const { data: usage } = usePlanUsage()
-  // Until the plan loads, the choice stays open and the server decides.
   const refusal = usage ? getListeningRefusal(usage) : null
 
   async function lookUp() {
@@ -78,7 +74,6 @@ export function AddChannelForm({ onAdded, className, children }: AddChannelFormP
   useEffect(() => () => lookUpAfterPause.cancel(), [lookUpAfterPause])
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
-    // New input clears what shows below the box. Dropping the old link cancels its request.
     setLink(null)
     clearErrors('link')
     add.reset()
@@ -91,16 +86,13 @@ export function AddChannelForm({ onAdded, className, children }: AddChannelFormP
   }
 
   async function save({ startListening }: AddChannelValues) {
-    // Pressed before the typing pause ended, so nothing has been looked up yet.
     if (link === null) {
       lookUpAfterPause.cancel()
       await lookUp()
       return
     }
-    // The lookup is running or failed, or found a channel already in the list. What's on screen says so.
     if (!preview || preview.isInList) return
-    // In mutateAsync, not the hook: these callbacks are skipped once the dialog has closed, so a late
-    // answer can't close a dialog opened since. The failure shows from add.isError.
+    // Callback stays in mutateAsync: TanStack skips it if the dialog closes, so a late response won't close a new one.
     await add
       .mutateAsync(
         { link, startListening: startListening && refusal === null },
@@ -111,7 +103,6 @@ export function AddChannelForm({ onAdded, className, children }: AddChannelFormP
 
   return (
     <FormProvider {...form}>
-      {/* The form takes no box of its own, so the popup lays out the fields and the footer. */}
       <form className="contents" noValidate onSubmit={(event) => void handleSubmit(save)(event)}>
         <div className={cn('flex flex-col gap-3', className)}>
           <Field>

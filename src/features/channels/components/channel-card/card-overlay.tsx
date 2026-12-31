@@ -5,13 +5,11 @@ type CardOverlayProps = {
   title: string
   description: string
   confirmLabel: string
-  /** Shows the confirm button busy and holds the overlay open until the change is saved. */
   busy: boolean
   onConfirm: () => void
   onCancel: () => void
 }
 
-/** A confirmation that covers its card, which ChannelCard blurs beneath it. The rest of the grid stays usable. */
 export function CardOverlay({
   title,
   description,

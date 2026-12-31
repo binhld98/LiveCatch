@@ -8,7 +8,6 @@ import type { Channel } from '@/types/api.ts'
 
 import { getChannelListQueryOptions } from './get-channel-list.ts'
 
-/** Ends the recording, keeping what was captured, and stops listening. Any other channel just ends Stopped. */
 export function stopRecording(channelId: string): Promise<Channel> {
   return api.post<Channel, Channel>(`/channels/${channelId}/stop-recording`)
 }
@@ -26,7 +25,6 @@ export function useStopRecording({ mutationConfig }: UseStopRecordingOptions = {
       toast("Couldn't stop recording. Try again.")
     },
     ...config,
-    // Waits for the refetches, so the button stays busy until the card and the plan card show the change.
     onSuccess: async (...args) => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: getChannelListQueryOptions().queryKey }),

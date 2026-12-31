@@ -7,7 +7,6 @@ type NewTabLinkProps = {
   children: ReactNode
 }
 
-/** A link inside one of the dialog's messages. It opens a new tab, so the dialog keeps its input. */
 export function NewTabLink({ to, children }: NewTabLinkProps) {
   return (
     <Link
