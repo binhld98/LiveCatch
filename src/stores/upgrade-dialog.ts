@@ -1,6 +1,5 @@
 import { create } from 'zustand'
 
-/** Why the plan stops the user. The dialog turns it into its title and body. */
 export type UpgradeReason = 'listenerLimit' | 'noHoursLeft' | 'trialEnded' | 'planEnded'
 
 type UpgradeDialogState = {
@@ -11,7 +10,6 @@ type UpgradeDialogState = {
 
 export const useUpgradeDialog = create<UpgradeDialogState>(() => ({ reason: null, open: false }))
 
-/** Opens the upgrade dialog from anywhere, like sonner's toast(). AppLayout mounts it. */
 export function openUpgradeDialog(reason: UpgradeReason) {
   useUpgradeDialog.setState({ reason, open: true })
 }

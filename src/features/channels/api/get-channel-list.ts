@@ -4,7 +4,6 @@ import { api } from '@/lib/api-client.ts'
 import type { QueryConfig } from '@/lib/react-query.ts'
 import type { ChannelList, ChannelListRequest } from '@/types/api.ts'
 
-/** Newest added first. */
 export function getChannelList(request: ChannelListRequest = {}): Promise<ChannelList> {
   return api.get<ChannelList, ChannelList>('/channels', { params: request })
 }

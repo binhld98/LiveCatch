@@ -7,7 +7,6 @@ import type { MutationConfig } from '@/lib/react-query.ts'
 
 import { getChannelListQueryOptions } from './get-channel-list.ts'
 
-/** Stops any listening or recording first, keeping what was captured. The channel's recordings stay. */
 export function removeChannel(channelId: string): Promise<void> {
   return api.delete<void, void>(`/channels/${channelId}`)
 }
@@ -25,8 +24,7 @@ export function useRemoveChannel({ mutationConfig }: UseRemoveChannelOptions = {
       toast("Couldn't remove the channel. Try again.")
     },
     ...config,
-    // Waits for the refetches, so the overlay stays busy until the card leaves the grid. The toast is here,
-    // not in mutate(): TanStack skips mutate()'s callbacks once the removed card has unmounted.
+    // Toast stays in useMutation: TanStack skips mutate() callbacks once the removed card unmounts.
     onSuccess: async (...args) => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: getChannelListQueryOptions().queryKey }),

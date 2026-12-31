@@ -9,7 +9,6 @@ function isChannelStatus(value: string | null): value is ChannelStatus {
   return value !== null && statuses.includes(value)
 }
 
-/** The grid's search, channel status and page, kept in the URL. An unknown status counts as none, and an invalid page as 1. */
 export function useChannelListParams() {
   const [searchParams, setSearchParams] = useSearchParams()
   const q = searchParams.get('q')?.trim() ?? ''
@@ -46,7 +45,6 @@ export function useChannelListParams() {
     })
   }
 
-  /** The query string of another page of the same list. */
   function getPageSearch(nextPage: number) {
     const params = new URLSearchParams(searchParams)
     if (nextPage > 1) params.set('page', String(nextPage))
@@ -58,7 +56,6 @@ export function useChannelListParams() {
     setSearchParams(getPageSearch(nextPage))
   }
 
-  /** Back to the first page of every channel. */
   function reset() {
     // Already there, so no extra step for Back.
     if (!q && !status && page === 1) return

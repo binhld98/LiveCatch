@@ -1,7 +1,6 @@
 import { Head } from '@/components/seo/head.tsx'
 import { Button } from '@/components/ui/button.tsx'
 
-// The last resort, when the layout itself throws, shown as a full page.
 export function AppError() {
   return (
     <main className="flex min-h-svh items-center justify-center bg-background p-4 text-center">

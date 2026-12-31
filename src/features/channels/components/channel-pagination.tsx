@@ -9,7 +9,6 @@ type ChannelPaginationProps = {
 export function ChannelPagination({ page, pageCount, onPageChange }: ChannelPaginationProps) {
   function goTo(nextPage: number) {
     onPageChange(nextPage)
-    // The buttons sit below the cards, so the new page would open at its end.
     window.scrollTo(0, 0)
   }
 

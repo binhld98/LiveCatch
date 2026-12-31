@@ -13,8 +13,7 @@ function getSnapshot() {
   return window.matchMedia(MOBILE_QUERY).matches
 }
 
-// Differs from shadcn's generated hook, which starts as desktop and corrects itself in an effect.
-// This app never renders on a server, so the media query is read on the first render instead.
+// Reads matchMedia synchronously on first render (no SSR), unlike shadcn's effect-based hook.
 export function useIsMobile() {
   return React.useSyncExternalStore(subscribe, getSnapshot)
 }

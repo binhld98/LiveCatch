@@ -13,9 +13,7 @@ import { ListeningButton } from './listening-button.tsx'
 const iconButtonClassName = 'h-10 w-full'
 
 type IconActionProps = {
-  // Both the tooltip and the accessible label.
   label: string
-  // The link or button itself.
   render: ReactElement
   children: ReactNode
 }
@@ -61,7 +59,6 @@ export function ChannelCardFooter({ channel, onStopRecording, onRemove }: Channe
         >
           <ExternalLinkIcon />
         </IconAction>
-        {/* Recordings ignores the channel for now. */}
         <IconAction
           label="View recordings"
           render={

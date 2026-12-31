@@ -56,7 +56,6 @@ import { usePlanUsage } from '@/lib/plan-usage.ts'
 import { closeUpgradeDialog, useUpgradeDialog } from '@/stores/upgrade-dialog.ts'
 import { upgradeText } from '@/utils/upgrade-text.ts'
 
-// Picking a link in the phone drawer closes it; shadcn leaves it open.
 function useCloseDrawerOnPick() {
   const { isMobile, setOpenMobile } = useSidebar()
   return isMobile ? () => setOpenMobile(false) : undefined
@@ -90,7 +89,6 @@ function PlanUsageCard() {
 
   return (
     <section className="flex flex-col gap-3 rounded-lg border bg-background p-3 text-sm group-data-[collapsible=icon]:hidden">
-      {/* h-5 is the badge's height, so the row doesn't grow when the plan loads. */}
       <div className="flex h-5 items-center justify-between gap-2">
         <span className="text-muted-foreground">Current plan</span>
         {planText && <Badge variant="outline">{planText}</Badge>}
@@ -112,8 +110,6 @@ function PlanUsageCard() {
   )
 }
 
-/** openUpgradeDialog(reason) shows it, with "Maybe later" and "Upgrade plan". */
-// Phone below md, the app's breakpoint: shadcn's 16px from each side, with "Upgrade plan" above "Maybe later".
 function UpgradeDialog() {
   const { reason, open } = useUpgradeDialog()
   const text = reason && upgradeText(reason)
@@ -154,7 +150,6 @@ type Notification = {
   unread: boolean
 }
 
-// Placeholders until the app has notification data.
 const notifications: Notification[] = [
   {
     id: 1,
@@ -244,14 +239,12 @@ const notifications: Notification[] = [
 
 const unreadCount = notifications.filter((notification) => notification.unread).length
 
-// Rows do nothing yet, so they are buttons rather than links.
 function NotificationRow({ title, detail, time, unread }: Notification) {
   return (
     <button
       type="button"
       className="flex w-full items-start gap-3 rounded-lg border p-3 text-left outline-none hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:hover:bg-muted/50"
     >
-      {/* Read rows keep an empty slot so their text lines up with the unread rows. */}
       <span
         className={unread ? 'mt-1.5 size-2 shrink-0 rounded-full bg-foreground' : 'size-2 shrink-0'}
       />
@@ -268,9 +261,7 @@ function NotificationRow({ title, detail, time, unread }: Notification) {
   )
 }
 
-// A Popover at every width.
 function NotificationsMenu() {
-  // Controlled, so the link can close the panel.
   const [open, setOpen] = useState(false)
 
   return (
@@ -298,7 +289,6 @@ function NotificationsMenu() {
             <PopoverTitle className="text-base font-semibold">Notifications</PopoverTitle>
             <span className="text-xs text-muted-foreground">{unreadCount} unread</span>
           </div>
-          {/* Does nothing until the app has notification data. */}
           <Button variant="ghost" className="h-10 px-3 text-xs font-normal">
             Mark all read
           </Button>
@@ -323,7 +313,6 @@ function NotificationsMenu() {
   )
 }
 
-// Placeholders until the app has user data.
 const userName = 'User'
 const userEmail = 'user@example.com'
 
@@ -389,10 +378,8 @@ const rowClassName = 'h-10 justify-start gap-2 px-2 text-sm font-normal'
 
 // A Popover, not a Menu: the Theme and Language button groups don't fit a Menu's arrow-key rows.
 function UserMenu() {
-  // Placeholders: theming and translation are out of scope. Kept here so a choice survives closing the panel.
   const [theme, setTheme] = useState('system')
   const [language, setLanguage] = useState('en')
-  // Controlled, since Base UI's Close would give the links a button role.
   const [open, setOpen] = useState(false)
 
   return (
@@ -417,7 +404,6 @@ function UserMenu() {
           <span className="text-xs text-muted-foreground">{userEmail}</span>
         </div>
         <Separator />
-        {/* Picking a link closes the panel, even on its own page. */}
         {menuLinks.map(({ label, to, icon: Icon }) => (
           <Link
             key={to}
@@ -445,7 +431,6 @@ function UserMenu() {
           options={languageOptions}
         />
         <Separator />
-        {/* Auth is out of scope, so Log out only closes the panel for now. */}
         <Button variant="ghost" className={rowClassName} onClick={() => setOpen(false)}>
           <LogOutIcon />
           Log out
@@ -455,8 +440,6 @@ function UserMenu() {
   )
 }
 
-// Our own trigger, since shadcn's SidebarTrigger always draws the panel icon.
-// Ctrl/Cmd+B does the same, through shadcn's SidebarProvider.
 function AppSidebarTrigger() {
   const { isMobile, toggleSidebar } = useSidebar()
 
@@ -474,8 +457,6 @@ type NavItem = {
   end?: boolean
 }
 
-// Overview matches only `/`. The rest also match their child URLs, once areas have them.
-// Account and Billing live in the user menu, so no link here is active on their pages.
 const navItems: NavItem[] = [
   { label: 'Overview', to: paths.overview.getHref(), icon: LayoutDashboardIcon, end: true },
   { label: 'Channels', to: paths.channels.getHref(), icon: RadioIcon },
@@ -505,20 +486,16 @@ function NavMenuItem({ label, to, icon: Icon, end = false }: NavItem) {
   )
 }
 
-// Links keep 40px height and 6px padding everywhere, so icons don't move when the sidebar collapses.
 // No tooltip in the drawer: a focused link's hidden tooltip would still swallow the Esc that closes it.
 function AppSidebar() {
   const { isMobile } = useSidebar()
   const closeDrawer = useCloseDrawerOnPick()
 
   return (
-    // From 768px up it collapses to a 48px icon rail.
     <Sidebar collapsible="icon">
-      {/* Same 56px height as the top bar, so the two line up. */}
       <SidebarHeader className="h-14 flex-row items-center py-0">
         <SidebarMenu className="min-w-0 flex-1">
           <SidebarMenuItem>
-            {/* No left padding, so the LC circle sits 8px from the edge both expanded and in the rail. */}
             <SidebarMenuButton
               size="lg"
               className="pl-0"
@@ -551,7 +528,6 @@ function AppSidebar() {
           </SidebarGroup>
         </nav>
       </SidebarContent>
-      {/* Outside the scrolling content, so the usage card stays pinned to the bottom. */}
       <SidebarFooter>
         <PlanUsageCard />
       </SidebarFooter>
@@ -566,7 +542,6 @@ type AppLayoutProps = {
 export function AppLayout({ children }: AppLayoutProps) {
   return (
     // shadcn writes the desktop sidebar's state to this cookie but never reads it back, so a reload would expand it.
-    // The phone drawer isn't stored, so it always starts closed.
     <SidebarProvider defaultOpen={!document.cookie.includes('sidebar_state=false')}>
       <AppSidebar />
       {/* Not SidebarInset: it renders a <main> of its own, and the page's <main> lives in here. */}

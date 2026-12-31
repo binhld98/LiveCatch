@@ -27,11 +27,8 @@ export function Channels() {
   )
 }
 
-// The server's page size, which its answers don't carry.
 const channelsPerPage = 12
 
-// Picks the state from whether there's data, not from the query's status, so a refetch, failed or not,
-// leaves the grid as it was.
 function ChannelResults() {
   const { q, status, page, setPage, getPageSearch, reset } = useChannelListParams()
   const { data, isError, isFetching, refetch } = useChannelList({
@@ -51,8 +48,7 @@ function ChannelResults() {
         </>
       )
     }
-    // Beyond the last page, as when its last card left. A copy can be older than an add that brought the page
-    // back, so only a fresh answer moves the user.
+    // Wait for a fresh fetch: cached empty data from before an add would redirect off a valid page.
     if (data.total > 0) {
       return (
         <>
@@ -70,7 +66,6 @@ function ChannelResults() {
   return <ChannelGridPlaceholder />
 }
 
-// Columns at least 290px wide, up to 4, with equal row heights. Shared by the grid and its placeholders.
 const gridClassName =
   'grid auto-rows-fr grid-cols-[repeat(auto-fill,minmax(max(min(290px,100%),calc((100%-3rem)/4)),1fr))] gap-4'
 
@@ -79,7 +74,6 @@ type ChannelGridProps = {
 }
 
 function ChannelGrid({ channels }: ChannelGridProps) {
-  // One overlay at a time across the grid: opening another closes the first.
   const [openOverlay, setOpenOverlay] = useState<{
     channelId: string
     kind: CardOverlayKind

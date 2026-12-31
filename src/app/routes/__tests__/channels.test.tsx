@@ -12,7 +12,6 @@ async function findCard(name: string) {
   return heading.closest('article')!
 }
 
-// Fixed by the server.
 const pageSize = 12
 
 async function findCardNames() {
@@ -348,7 +347,6 @@ describe('adding a channel', () => {
     const { user } = renderApp(paths.channels.getHref())
     const dialog = await pasteLink(user, link)
     await within(dialog).findByRole('checkbox', { name: 'Start listening', checked: true })
-    // The last listener goes after the dialog has read the plan.
     db.plan.listenerLimit = 5
 
     await user.click(within(dialog).getByRole('button', { name: 'Add channel' }))

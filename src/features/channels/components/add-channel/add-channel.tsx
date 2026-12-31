@@ -35,7 +35,6 @@ export function AddChannel() {
 
   function handleAdded() {
     setOpen(false)
-    // The new card comes first, but a search, a status or a later page would hide it.
     reset()
   }
 
@@ -47,8 +46,6 @@ type AddChannelPopupProps = {
   onOpenChange: (open: boolean) => void
   onAdded: () => void
 }
-
-// The popups unmount their content when they close, so every way of closing drops the input and the lookup.
 
 function AddChannelDialog({ open, onOpenChange, onAdded }: AddChannelPopupProps) {
   return (
@@ -118,7 +115,6 @@ function AddChannelDrawer({ open, onOpenChange, onAdded }: AddChannelPopupProps)
   )
 }
 
-// Reads the form around it, so each popup places the button where its own footer needs it.
 function AddButton() {
   const { isSubmitting } = useFormState()
 

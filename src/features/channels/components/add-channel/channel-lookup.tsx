@@ -13,7 +13,6 @@ type ChannelLookupProps = {
   failed: boolean
 }
 
-/** What shows below the box while a link is looked up: a placeholder, then the preview or the failure. */
 export function ChannelLookup({ preview, failed }: ChannelLookupProps) {
   if (preview) {
     return (

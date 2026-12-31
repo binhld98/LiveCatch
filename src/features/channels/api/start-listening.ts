@@ -9,7 +9,6 @@ import type { StartListeningResult } from '@/types/api.ts'
 
 import { getChannelListQueryOptions } from './get-channel-list.ts'
 
-/** A channel already Listening or Recording comes back started and unchanged, never refused. */
 export function startListening(channelId: string): Promise<StartListeningResult> {
   return api.post<StartListeningResult, StartListeningResult>(
     `/channels/${channelId}/start-listening`,
@@ -29,9 +28,7 @@ export function useStartListening({ mutationConfig }: UseStartListeningOptions =
       toast("Couldn't start listening. Try again.")
     },
     ...config,
-    // Waits for the refetches, so the button stays busy until the card and the plan card show the change.
-    // Here, not in mutate(): TanStack skips mutate()'s callbacks once the card has unmounted, but the
-    // dialog must still open.
+    // Dialog opens in useMutation: TanStack skips mutate() callbacks once the card unmounts.
     onSuccess: async (result, ...args) => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: getChannelListQueryOptions().queryKey }),

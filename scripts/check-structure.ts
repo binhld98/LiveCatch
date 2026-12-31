@@ -17,7 +17,6 @@ function listFoldersDeep(dir: string): string[] {
   return listFolders(dir).flatMap((folder) => [folder, ...listFoldersDeep(folder)])
 }
 
-// oxlint can't tell a feature with no zone from one that follows the rules, so this does.
 function featuresWithoutZone(): string[] {
   const config = JSON.parse(readFileSync('.oxlintrc.json', 'utf8')) as OxlintConfig
   const zoned = new Set(config.overrides?.flatMap((override) => override.files))

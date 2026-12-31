@@ -4,7 +4,6 @@ function createDb() {
   return { channels: structuredClone(channelsSeed), plan: structuredClone(planSeed) }
 }
 
-/** The fake back end's store, shared by every handler. Changed in place, unlike the seed it copies. */
 export const db = createDb()
 
 export function resetDb() {

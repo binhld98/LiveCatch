@@ -1,4 +1,3 @@
-/** Hrefs leave out the Pages base path. */
 export const paths = {
   overview: { path: '/', getHref: () => '/' },
   channels: { path: '/channels', getHref: () => '/channels' },

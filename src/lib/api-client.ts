@@ -10,5 +10,4 @@ api.interceptors.request.use((config) => {
   return config
 })
 
-// Errors pass through as AxiosError: each mutation names its own failure, and the 401 redirect comes with auth.
 api.interceptors.response.use((response) => response.data)

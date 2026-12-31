@@ -10,9 +10,7 @@ beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 afterEach(() => {
   server.resetHandlers()
   resetDb()
-  // Sonner keeps its toasts at module level, so they'd show again in the next test's Toaster.
   toast.dismiss()
-  // Zustand stores live at module level too.
   useUpgradeDialog.setState(useUpgradeDialog.getInitialState())
 })
 afterAll(() => server.close())
@@ -27,8 +25,7 @@ function matchesWidthQuery(query: string) {
   return (!min || width >= Number(min[1])) && (!max || width <= Number(max[1]))
 }
 
-// jsdom has no matchMedia. The stub answers width queries from window.innerWidth and fires
-// "change" on resize when the answer flips, so setViewportWidth() can switch layouts.
+// jsdom has no matchMedia; fires "change" on resize so setViewportWidth() can switch layouts.
 window.matchMedia = (query) => {
   const mql = new EventTarget() as MediaQueryList
   let matches = matchesWidthQuery(query)

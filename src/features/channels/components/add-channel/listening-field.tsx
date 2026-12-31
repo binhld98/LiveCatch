@@ -11,7 +11,6 @@ import { NewTabLink } from './new-tab-link.tsx'
 type ListeningFieldProps = {
   checked: boolean
   onCheckedChange: (checked: boolean) => void
-  /** Why the plan stops listening, which unticks and disables the checkbox. */
   refusal: ListeningRefusalCode | null
 }
 

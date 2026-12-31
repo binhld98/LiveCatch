@@ -1,6 +1,5 @@
 import { Head } from '@/components/seo/head.tsx'
 
-// Shown centered in the content area when a page throws.
 export function PageError() {
   return (
     <div className="flex flex-1 items-center justify-center text-center">
