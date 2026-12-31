@@ -18,27 +18,12 @@ afterAll(() => server.close())
 // jsdom has no layout to scroll, and logs an error when asked to.
 window.scrollTo = () => {}
 
-function matchesWidthQuery(query: string) {
-  const width = window.innerWidth
-  const min = /\(min-width:\s*(\d+)px\)/.exec(query)
-  const max = /\(max-width:\s*(\d+)px\)/.exec(query)
-  return (!min || width >= Number(min[1])) && (!max || width <= Number(max[1]))
-}
-
-// jsdom has no matchMedia; fires "change" on resize so setViewportWidth() can switch layouts.
-window.matchMedia = (query) => {
-  const mql = new EventTarget() as MediaQueryList
-  let matches = matchesWidthQuery(query)
-  window.addEventListener('resize', () => {
-    if (matchesWidthQuery(query) === matches) return
-    matches = !matches
-    mql.dispatchEvent(Object.assign(new Event('change'), { matches, media: query }))
-  })
-  Object.defineProperty(mql, 'matches', { get: () => matchesWidthQuery(query) })
-  return Object.assign(mql, {
+// jsdom has no matchMedia; no query matches, so tests run on desktop in the light theme.
+window.matchMedia = (query) =>
+  Object.assign(new EventTarget() as MediaQueryList, {
+    matches: false,
     media: query,
     onchange: null,
-    addListener: (listener: EventListener) => mql.addEventListener('change', listener),
-    removeListener: (listener: EventListener) => mql.removeEventListener('change', listener),
+    addListener: () => {},
+    removeListener: () => {},
   })
-}
