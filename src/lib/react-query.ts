@@ -4,12 +4,6 @@ export const queryClientDefaults = {
   queries: {
     retry: false,
     staleTime: 0,
-    refetchOnMount: true,
-    refetchOnWindowFocus: true,
-    refetchOnReconnect: true,
-  },
-  mutations: {
-    retry: false,
   },
 } satisfies DefaultOptions
 

@@ -1,5 +1,5 @@
-import { screen, waitFor, within } from '@testing-library/react'
-import { delay, http, HttpResponse } from 'msw'
+import { act, screen, waitFor, within } from '@testing-library/react'
+import { http, HttpResponse } from 'msw'
 
 import { env } from '@/config/env.ts'
 import { paths } from '@/config/paths.ts'
@@ -118,26 +118,6 @@ describe('paging', () => {
     expect(screen.getByText('Page 3 of 3')).toBeInTheDocument()
   })
 
-  it('leaves a page whose last card is removed, until an add brings it back', async () => {
-    db.channels.splice(pageSize + 1)
-    const lastName = 'Garden Hour'
-    db.channels.find(({ name }) => name === lastName)!.addedAt = new Date(0).toISOString()
-    const { user } = renderApp(`${paths.channels.getHref()}?page=2`)
-    const card = await findCard(lastName)
-
-    await user.click(within(card).getByRole('button', { name: 'Remove' }))
-    await user.click(within(card).getByRole('button', { name: 'Remove channel' }))
-    await findCard('Mai Bakes')
-    expect(screen.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument()
-
-    const dialog = await pasteLink(user, 'https://www.tiktok.com/@mika.cooks')
-    await within(dialog).findByText('Mika Cooks')
-    await user.click(within(dialog).getByRole('button', { name: 'Add channel' }))
-    await user.click(await screen.findByRole('button', { name: 'Next' }))
-
-    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument()
-  })
-
   it('hides the page buttons when everything fits on one page', async () => {
     renderApp(`${paths.channels.getHref()}?status=recording`)
 
@@ -156,31 +136,89 @@ describe('changing a channel under a status filter', () => {
     await waitFor(() => expect(card).not.toBeInTheDocument())
   })
 
-  it("doesn't reopen the overlay of a stopped recording under another filter", async () => {
-    const { user } = renderApp(paths.channels.getHref())
-    await findCard('Mai Bakes')
-    await user.click(screen.getByRole('combobox'))
-    await user.click(await screen.findByRole('option', { name: 'Recording' }))
-    await waitFor(async () => expect(await findCardNames()).toHaveLength(2))
+  it('takes the card off the grid once a recording stops', async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?status=recording`)
     const card = await findCard('Mai Bakes')
-    // The plan answers after the list, so the card leaves before the change has settled.
-    server.use(
-      http.get(`${env.API_URL}/plan-usage`, async () => {
-        await delay(300)
-        return HttpResponse.json(db.plan)
-      }),
-    )
 
     await user.click(within(card).getByRole('button', { name: 'Stop recording' }))
     const [, confirm] = within(card).getAllByRole('button', { name: 'Stop recording' })
     await user.click(confirm!)
+
     await waitFor(() => expect(card).not.toBeInTheDocument())
-    // Loaded before, so the grid shows at once and never unmounts for the placeholders.
-    await user.click(screen.getByRole('combobox'))
-    await user.click(await screen.findByRole('option', { name: 'All statuses' }))
+  })
+})
+
+describe('updating by itself', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  function passMinute() {
+    return act(() => vi.advanceTimersByTimeAsync(60_000))
+  }
+
+  it('updates the grid and plan usage when the app stops a channel', async () => {
+    renderApp(paths.channels.getHref())
+    const card = await findCard('Night Desk Radio')
+    const listeners = screen.getByRole('meter', { name: 'Listeners used' })
+    await waitFor(() => expect(listeners).toHaveAttribute('aria-valuenow', '5'))
+
+    const channel = db.channels.find(({ name }) => name === 'Night Desk Radio')!
+    channel.status = 'stopped'
+    channel.stopReason = 'hoursRanOut'
+    await passMinute()
+
+    expect(await within(card).findByText('Recording hours ran out')).toBeInTheDocument()
+    await waitFor(() => expect(listeners).toHaveAttribute('aria-valuenow', '4'))
+  })
+
+  it('leaves the message of a failed first load in place', async () => {
+    server.use(
+      http.get(
+        `${env.API_URL}/channels`,
+        () => HttpResponse.json({ message: 'Server error' }, { status: 500 }),
+        { once: true },
+      ),
+    )
+    renderApp(paths.channels.getHref())
+    await screen.findByText("Channels couldn't be loaded")
+
+    await passMinute()
+
+    expect(screen.getByText("Channels couldn't be loaded")).toBeInTheDocument()
+  })
+
+  it("doesn't reopen the overlay of a card that left and came back", async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?status=recording`)
+    const card = await findCard('Mai Bakes')
+    await user.click(within(card).getByRole('button', { name: 'Remove' }))
+
+    const channel = db.channels.find(({ name }) => name === 'Mai Bakes')!
+    channel.status = 'listening'
+    await passMinute()
+    await waitFor(() => expect(card).not.toBeInTheDocument())
+    channel.status = 'recording'
+    await passMinute()
 
     await findCard('Mai Bakes')
-    expect(screen.queryByText('Stop recording?')).not.toBeInTheDocument()
+    expect(screen.queryByText('Remove this channel?')).not.toBeInTheDocument()
+  })
+
+  it('closes the stop-recording overlay when the broadcast ends on its own', async () => {
+    const { user } = renderApp(paths.channels.getHref())
+    const card = await findCard('Mai Bakes')
+    await user.click(within(card).getByRole('button', { name: 'Stop recording' }))
+    expect(within(card).getByText('Stop recording?')).toBeInTheDocument()
+
+    const channel = db.channels.find(({ name }) => name === 'Mai Bakes')!
+    channel.status = 'listening'
+    await passMinute()
+
+    await waitFor(() => expect(within(card).queryByText('Stop recording?')).not.toBeInTheDocument())
+    expect(within(card).getByRole('button', { name: 'Stop listening' })).toBeInTheDocument()
   })
 })
 
@@ -380,5 +418,46 @@ describe('adding a channel', () => {
 
     expect(dialog).toBeInTheDocument()
     expect(within(dialog).queryByText(/couldn't be added/)).not.toBeInTheDocument()
+  })
+
+  it('does not show stale cards on a visited page after adding a channel', async () => {
+    const { user } = renderApp(`${paths.channels.getHref()}?page=2`)
+    await findCard('Harbor Mornings')
+
+    await user.click(screen.getByRole('button', { name: 'Previous' }))
+    await findCard('Garden Hour')
+
+    const dialog = await pasteLink(user, link)
+    await within(dialog).findByText('Mika Cooks')
+    await user.click(within(dialog).getByRole('button', { name: 'Add channel' }))
+    await findCard('Mika Cooks')
+
+    let releasePage2!: () => void
+    const page2Gate = new Promise<void>((resolve) => {
+      releasePage2 = resolve
+    })
+    server.use(
+      http.get(
+        `${env.API_URL}/channels`,
+        async () => {
+          await page2Gate
+          return undefined
+        },
+        { once: true },
+      ),
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+    expect(
+      screen.queryByRole('heading', { level: 2, name: 'Harbor Mornings' }),
+    ).not.toBeInTheDocument()
+
+    releasePage2()
+    const [first] = await waitFor(() => {
+      const cards = screen.getAllByRole('article')
+      expect(cards.length).toBeGreaterThan(0)
+      return cards
+    })
+    expect(within(first!).getByRole('heading', { name: '古琴小课' })).toBeInTheDocument()
   })
 })

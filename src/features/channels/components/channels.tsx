@@ -40,19 +40,17 @@ function ChannelResults() {
     if (data.items.length > 0) {
       return (
         <>
-          {/* A new grid per list: a card can leave one with its overlay open, and it must not come back with it. */}
-          <ChannelGrid key={`${status}:${page}:${q}`} channels={data.items} />
+          <ChannelGrid channels={data.items} />
           {pageCount > 1 && (
             <ChannelPagination page={page} pageCount={pageCount} onPageChange={setPage} />
           )}
         </>
       )
     }
-    // Wait for a fresh fetch: cached empty data from before an add would redirect off a valid page.
     if (data.total > 0) {
       return (
         <>
-          {!isFetching && <Navigate replace to={{ search: getPageSearch(pageCount) }} />}
+          <Navigate replace to={{ search: getPageSearch(pageCount) }} />
           <ChannelGridPlaceholder />
         </>
       )
@@ -78,6 +76,15 @@ function ChannelGrid({ channels }: ChannelGridProps) {
     channelId: string
     kind: CardOverlayKind
   } | null>(null)
+
+  const overlayChannel = openOverlay && channels.find(({ id }) => id === openOverlay.channelId)
+  if (
+    openOverlay &&
+    (!overlayChannel ||
+      (openOverlay.kind === 'stopRecording' && overlayChannel.status !== 'recording'))
+  ) {
+    setOpenOverlay(null)
+  }
 
   return (
     <div className={gridClassName}>
