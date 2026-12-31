@@ -122,10 +122,13 @@ Copy the shape of `get-channel-list.ts` for a query and `start-listening.ts` for
 
 ## Tests
 
-- A change in behavior ships tests. Most are integration tests, one file per route, in `app/routes/__tests__/`.
-- Test what the user sees, starting from `renderApp(paths.<page>.getHref())`. Never assert on props, state or hooks.
-- Unit tests cover pure logic, in a `__tests__` folder next to the code they test.
-- Keep tests small, and focus on non-trivial logic and edge cases. Behavior a user can confirm at a glance needs no test.
+Ship tests for two cases only:
+
+- **API-backed flows:** integration tests, one file per route, in `app/routes/__tests__/`. Start from `renderApp(paths.<page>.getHref())` and test what the user sees — never assert on props, state or hooks.
+- **Non-trivial pure logic:** unit tests in a `__tests__` folder next to the code, when the logic has real branching or edge cases.
+
+Keep tests small and focus on edge cases. Everything else — client-only UI and simple helpers — needs no test.
+
 - Fake the server, not the code. Set up data in `db`, or override a handler with `server.use(…)` to make a request fail.
 - jsdom has no layout, so after a layout change look at the page in the browser pane at 390px and 1280px.
 
