@@ -100,7 +100,7 @@ Copy the shape of `get-channel-list.ts` for a query and `start-listening.ts` for
 
 - Components call hooks. URLs, the client and query keys stay inside `api/` files.
 - Hooks, prefetches and invalidations read every key from the query options.
-- Freshness comes from the defaults in `lib/react-query.ts`. Never poll.
+- Query defaults live in `lib/react-query.ts`. Override a query's options in its `getXQueryOptions()` only when it needs different behavior (commonly `staleTime`, `gcTime` or `refetchInterval`); keep `queryConfig` in components for local UI conditions such as `enabled`.
 - Each endpoint gets an MSW handler in `testing/mocks/handlers/`, in the same change.
 - A page picks what to show from `data` before `isError`, so a failed background refetch keeps loaded content on screen.
 
@@ -138,10 +138,10 @@ Copy the shape of `get-channel-list.ts` for a query and `start-listening.ts` for
 
 ## Code Comments
 
-Comment only what the code can't say, such as a reason, a constraint, or surprising library or browser behavior. Even these cases, use comment sparingly - when code needs a comment to say what it does, rename or rewrite it instead.
+**Default to no comments:** Most files need none. Add a comment only when omitting it would likely lead a future change to break something — a non-obvious invariant, an external constraint, or a library or browser quirk. If code isn't clear on its own, rename or simplify it instead.
 
-- **Concise:** keep comments brief and focused on intent, usually one short sentence. Say each reason once, where the code decides it.
-- **Doc comments:** use `/** */` for what a caller needs beyond the name and type, and `//` for implementation notes. Skip JSDoc types and `@param` or `@returns` lines that restate the signature.
+- **Brief:** when a comment earns its place, keep it to one short sentence, written once where the constraint lives.
+- **Doc comments:** use `/** */` for non-obvious caller contracts (such as preconditions or failure behavior) and `//` for inline constraints; skip JSDoc types, `@param` and `@returns`.
 - **Plans:** describe what the code does now. For unfinished work, name the card that adds it, such as `Does nothing yet: S2-3 adds start and stop listening.` Write no `TODO`, `FIXME` or `XXX`.
 - **Suppressions:** cover one line, name the rule and give a reason. Never suppress `react/rules-of-hooks` or `react/exhaustive-deps`.
 - **Generated code:** leave the comments in `src/components/ui` as shadcn generated them.
