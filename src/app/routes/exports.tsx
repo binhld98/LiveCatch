@@ -1,5 +1,9 @@
+import { useTranslation } from 'react-i18next'
+
 import { ContentLayout } from '@/components/layouts/content-layout.tsx'
 
 export function ExportsRoute() {
-  return <ContentLayout title="Exports" />
+  const { t } = useTranslation()
+
+  return <ContentLayout title={t('shared.nav.exports')} />
 }

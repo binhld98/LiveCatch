@@ -1,10 +1,10 @@
 import { useId } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { Checkbox } from '@/components/ui/checkbox.tsx'
 import { Field, FieldContent, FieldDescription, FieldLabel } from '@/components/ui/field.tsx'
 import { paths } from '@/config/paths.ts'
 import type { ListeningRefusalCode } from '@/types/api.ts'
-import { upgradeText } from '@/utils/upgrade-text.ts'
 
 import { NewTabLink } from './new-tab-link.tsx'
 
@@ -15,6 +15,7 @@ type ListeningFieldProps = {
 }
 
 export function ListeningField({ checked, onCheckedChange, refusal }: ListeningFieldProps) {
+  const { t } = useTranslation()
   const id = useId()
 
   return (
@@ -35,8 +36,8 @@ export function ListeningField({ checked, onCheckedChange, refusal }: ListeningF
       </Field>
       {refusal !== null && (
         <p className="text-sm text-destructive">
-          {upgradeText(refusal).title}.{' '}
-          <NewTabLink to={paths.billing.getHref()}>Upgrade plan</NewTabLink>
+          {t(`shared.upgradeTitle.${refusal}`)}.{' '}
+          <NewTabLink to={paths.billing.getHref()}>{t('shared.actions.upgradePlan')}</NewTabLink>
         </p>
       )}
     </div>

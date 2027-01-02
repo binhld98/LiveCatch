@@ -1,4 +1,3 @@
-import { capitalize } from 'es-toolkit'
 import type { LucideIcon } from 'lucide-react'
 import {
   BellIcon,
@@ -57,7 +56,6 @@ import { setLanguage } from '@/lib/i18n.ts'
 import { usePlanUsage } from '@/lib/plan-usage.ts'
 import { type Theme, useTheme } from '@/stores/theme.tsx'
 import { closeUpgradeDialog, useUpgradeDialog } from '@/stores/upgrade-dialog.ts'
-import { upgradeText } from '@/utils/upgrade-text.ts'
 
 function useCloseDrawerOnPick() {
   const { isMobile, setOpenMobile } = useSidebar()
@@ -85,20 +83,26 @@ function UsageMeter({ label, used, total }: UsageMeterProps) {
 }
 
 function PlanUsageCard() {
+  const { t } = useTranslation()
   const closeDrawer = useCloseDrawerOnPick()
   const { data: usage } = usePlanUsage()
-  const planName = usage && capitalize(usage.plan)
-  const planText = usage?.isEnded ? `${planName} ended` : planName
+  const planName = usage && t(`shared.planName.${usage.plan}`)
+  const planText =
+    planName && usage?.isEnded ? t('shared.plan.ended', { plan: planName }) : planName
 
   return (
     <section className="flex flex-col gap-3 rounded-lg border bg-background p-3 text-sm group-data-[collapsible=icon]:hidden">
       <div className="flex h-5 items-center justify-between gap-2">
-        <span className="text-muted-foreground">Current plan</span>
+        <span className="text-muted-foreground">{t('shared.plan.current')}</span>
         {planText && <Badge variant="outline">{planText}</Badge>}
       </div>
-      <UsageMeter label="Hours used" used={usage?.hoursUsed ?? 0} total={usage?.hoursTotal ?? 0} />
       <UsageMeter
-        label="Listeners used"
+        label={t('shared.plan.hoursUsed')}
+        used={usage?.hoursUsed ?? 0}
+        total={usage?.hoursTotal ?? 0}
+      />
+      <UsageMeter
+        label={t('shared.plan.listenersUsed')}
         used={usage?.listenersUsed ?? 0}
         total={usage?.listenerLimit ?? 0}
       />
@@ -107,26 +111,26 @@ function PlanUsageCard() {
         onClick={closeDrawer}
         className={buttonVariants({ className: 'h-10 w-full' })}
       >
-        Upgrade plan
+        {t('shared.actions.upgradePlan')}
       </Link>
     </section>
   )
 }
 
 function UpgradeDialog() {
+  const { t } = useTranslation()
   const { reason, open } = useUpgradeDialog()
-  const text = reason && upgradeText(reason)
 
   return (
     <Dialog open={open} onOpenChange={(nextOpen) => nextOpen || closeUpgradeDialog()}>
       <DialogContent showCloseButton={false} className="sm:max-w-[calc(100%-2rem)] md:max-w-lg">
         <DialogHeader>
-          <DialogTitle>{text?.title}</DialogTitle>
-          <DialogDescription>{text?.body}</DialogDescription>
+          <DialogTitle>{reason && t(`shared.upgradeTitle.${reason}`)}</DialogTitle>
+          <DialogDescription>{reason && t(`shared.upgradeBody.${reason}`)}</DialogDescription>
         </DialogHeader>
         <DialogFooter className="sm:flex-col-reverse md:flex-row">
           <DialogClose render={<Button variant="outline" className="h-10" />}>
-            Maybe later
+            {t('shared.actions.maybeLater')}
           </DialogClose>
           <DialogClose
             nativeButton={false}
@@ -137,7 +141,7 @@ function UpgradeDialog() {
               />
             }
           >
-            Upgrade plan
+            {t('shared.actions.upgradePlan')}
           </DialogClose>
         </DialogFooter>
       </DialogContent>
@@ -265,6 +269,7 @@ function NotificationRow({ title, detail, time, unread }: Notification) {
 }
 
 function NotificationsMenu() {
+  const { t } = useTranslation()
   const [open, setOpen] = useState(false)
 
   return (
@@ -289,11 +294,15 @@ function NotificationsMenu() {
       >
         <div className="flex shrink-0 items-center justify-between gap-3 border-b p-4">
           <div className="flex flex-col">
-            <PopoverTitle className="text-base font-semibold">Notifications</PopoverTitle>
-            <span className="text-xs text-muted-foreground">{unreadCount} unread</span>
+            <PopoverTitle className="text-base font-semibold">
+              {t('shared.nav.notifications')}
+            </PopoverTitle>
+            <span className="text-xs text-muted-foreground">
+              {t('shared.notifications.unread', { count: unreadCount })}
+            </span>
           </div>
           <Button variant="ghost" className="h-10 px-3 text-xs font-normal">
-            Mark all read
+            {t('shared.notifications.markAllRead')}
           </Button>
         </div>
         <ul className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-2">
@@ -309,7 +318,7 @@ function NotificationsMenu() {
           onClick={() => setOpen(false)}
           className="flex h-12 shrink-0 items-center justify-center border-t font-semibold outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset dark:hover:bg-muted/50"
         >
-          View all notifications
+          {t('shared.notifications.viewAll')}
         </Link>
       </PopoverContent>
     </Popover>
@@ -319,9 +328,9 @@ function NotificationsMenu() {
 const userName = 'User'
 const userEmail = 'user@example.com'
 
-const menuLinks: { label: string; to: string; icon: LucideIcon }[] = [
-  { label: 'Account', to: paths.account.getHref(), icon: UserIcon },
-  { label: 'Billing', to: paths.billing.getHref(), icon: CreditCardIcon },
+const menuLinks: { page: keyof typeof paths; icon: LucideIcon }[] = [
+  { page: 'account', icon: UserIcon },
+  { page: 'billing', icon: CreditCardIcon },
 ]
 
 type ToggleOption<Value extends string> = {
@@ -331,12 +340,6 @@ type ToggleOption<Value extends string> = {
   ariaLabel?: string
   disabled?: boolean
 }
-
-const themeOptions: ToggleOption<Theme>[] = [
-  { value: 'light', content: <SunIcon className="size-4" />, ariaLabel: 'Light' },
-  { value: 'dark', content: <MoonIcon className="size-4" />, ariaLabel: 'Dark' },
-  { value: 'system', content: <MonitorIcon className="size-4" />, ariaLabel: 'System' },
-]
 
 const languageOptions: ToggleOption<string>[] = [
   { value: 'vi', content: 'VN' },
@@ -400,6 +403,19 @@ function UserMenu() {
   const { theme, setTheme } = useTheme()
   const { t, i18n } = useTranslation()
   const [open, setOpen] = useState(false)
+  const themeOptions: ToggleOption<Theme>[] = [
+    {
+      value: 'light',
+      content: <SunIcon className="size-4" />,
+      ariaLabel: t('shared.theme.light'),
+    },
+    { value: 'dark', content: <MoonIcon className="size-4" />, ariaLabel: t('shared.theme.dark') },
+    {
+      value: 'system',
+      content: <MonitorIcon className="size-4" />,
+      ariaLabel: t('shared.theme.system'),
+    },
+  ]
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -423,27 +439,27 @@ function UserMenu() {
           <span className="text-xs text-muted-foreground">{userEmail}</span>
         </div>
         <Separator />
-        {menuLinks.map(({ label, to, icon: Icon }) => (
+        {menuLinks.map(({ page, icon: Icon }) => (
           <Link
-            key={to}
-            to={to}
+            key={page}
+            to={paths[page].getHref()}
             onClick={() => setOpen(false)}
             className={buttonVariants({ variant: 'ghost', className: rowClassName })}
           >
             <Icon />
-            {label}
+            {t(`shared.nav.${page}`)}
           </Link>
         ))}
         <Separator />
         <ToggleRow
-          label="Theme"
+          label={t('shared.userMenu.theme')}
           icon={SunMoonIcon}
           value={theme}
           onValueChange={setTheme}
           options={themeOptions}
         />
         <ToggleRow
-          label={t('layout.language')}
+          label={t('shared.userMenu.language')}
           icon={LanguagesIcon}
           value={i18n.language}
           onValueChange={setLanguage}
@@ -452,7 +468,7 @@ function UserMenu() {
         <Separator />
         <Button variant="ghost" className={rowClassName} onClick={() => setOpen(false)}>
           <LogOutIcon />
-          Log out
+          {t('shared.userMenu.logOut')}
         </Button>
       </PopoverContent>
     </Popover>
@@ -470,22 +486,24 @@ function AppSidebarTrigger() {
 }
 
 type NavItem = {
-  label: string
-  to: string
+  page: keyof typeof paths
   icon: LucideIcon
   end?: boolean
 }
 
 const navItems: NavItem[] = [
-  { label: 'Overview', to: paths.overview.getHref(), icon: LayoutDashboardIcon, end: true },
-  { label: 'Channels', to: paths.channels.getHref(), icon: RadioIcon },
-  { label: 'Recordings', to: paths.recordings.getHref(), icon: VideoIcon },
-  { label: 'Exports', to: paths.exports.getHref(), icon: DownloadIcon },
-  { label: 'Notifications', to: paths.notifications.getHref(), icon: BellIcon },
+  { page: 'overview', icon: LayoutDashboardIcon, end: true },
+  { page: 'channels', icon: RadioIcon },
+  { page: 'recordings', icon: VideoIcon },
+  { page: 'exports', icon: DownloadIcon },
+  { page: 'notifications', icon: BellIcon },
 ]
 
-function NavMenuItem({ label, to, icon: Icon, end = false }: NavItem) {
+function NavMenuItem({ page, icon: Icon, end = false }: NavItem) {
+  const { t } = useTranslation()
   const { isMobile } = useSidebar()
+  const to = paths[page].getHref()
+  const label = t(`shared.nav.${page}`)
   const isActive = useMatch({ path: to, end }) !== null
   const closeDrawer = useCloseDrawerOnPick()
 
@@ -541,7 +559,7 @@ function AppSidebar() {
           <SidebarGroup>
             <SidebarMenu className="gap-2">
               {navItems.map((item) => (
-                <NavMenuItem key={item.to} {...item} />
+                <NavMenuItem key={item.page} {...item} />
               ))}
             </SidebarMenu>
           </SidebarGroup>
