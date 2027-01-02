@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Navigate } from 'react-router'
 
 import { Button } from '@/components/ui/button.tsx'
@@ -111,13 +112,13 @@ function ChannelGridPlaceholder() {
 }
 
 function NoChannels() {
+  const { t } = useTranslation()
+
   return (
     <Empty className="border">
       <EmptyHeader>
-        <EmptyTitle>No channels yet</EmptyTitle>
-        <EmptyDescription>
-          Add a channel and LiveCatch records its broadcasts when listening is on.
-        </EmptyDescription>
+        <EmptyTitle>{t('channels.list.emptyTitle')}</EmptyTitle>
+        <EmptyDescription>{t('channels.list.emptyBody')}</EmptyDescription>
       </EmptyHeader>
     </Empty>
   )
@@ -128,15 +129,17 @@ type NoMatchProps = {
 }
 
 function NoMatch({ onClear }: NoMatchProps) {
+  const { t } = useTranslation()
+
   return (
     <Empty className="border">
       <EmptyHeader>
-        <EmptyTitle>No channels match</EmptyTitle>
-        <EmptyDescription>Try another search or status.</EmptyDescription>
+        <EmptyTitle>{t('channels.list.noMatchTitle')}</EmptyTitle>
+        <EmptyDescription>{t('channels.list.noMatchBody')}</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button variant="outline" className="h-10" onClick={onClear}>
-          Clear filters
+          {t('channels.list.clearFilters')}
         </Button>
       </EmptyContent>
     </Empty>
@@ -148,15 +151,17 @@ type LoadFailedProps = {
 }
 
 function LoadFailed({ onRetry }: LoadFailedProps) {
+  const { t } = useTranslation()
+
   return (
     <Empty className="border">
       <EmptyHeader>
-        <EmptyTitle>Channels couldn't be loaded</EmptyTitle>
-        <EmptyDescription>Check your connection and try again.</EmptyDescription>
+        <EmptyTitle>{t('channels.list.loadFailedTitle')}</EmptyTitle>
+        <EmptyDescription>{t('channels.list.loadFailedBody')}</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button variant="outline" className="h-10" onClick={onRetry}>
-          Try again
+          {t('shared.actions.tryAgain')}
         </Button>
       </EmptyContent>
     </Empty>

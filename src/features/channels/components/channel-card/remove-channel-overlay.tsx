@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 import { useRemoveChannel } from '@/features/channels/api/remove-channel.ts'
 import type { Channel } from '@/types/api.ts'
 
@@ -9,17 +11,18 @@ type RemoveChannelOverlayProps = {
 }
 
 export function RemoveChannelOverlay({ channel, onClose }: RemoveChannelOverlayProps) {
+  const { t } = useTranslation()
   const removeChannel = useRemoveChannel()
   const description =
     channel.status === 'recording'
-      ? 'Its recordings stay until they expire. The recording in progress stops now and keeps what was captured.'
-      : 'Its recordings stay until they expire.'
+      ? t('channels.card.removeRecordingBody')
+      : t('channels.card.removeBody')
 
   return (
     <CardOverlay
-      title="Remove this channel?"
+      title={t('channels.card.removeTitle')}
       description={description}
-      confirmLabel="Remove channel"
+      confirmLabel={t('channels.card.removeConfirm')}
       busy={removeChannel.isPending}
       onConfirm={() => removeChannel.mutate(channel.id, { onSettled: onClose })}
       onCancel={onClose}

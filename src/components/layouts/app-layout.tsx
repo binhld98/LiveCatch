@@ -336,10 +336,14 @@ const menuLinks: { page: keyof typeof paths; icon: LucideIcon }[] = [
 type ToggleOption<Value extends string> = {
   value: Value
   content: ReactNode
-  /** For content with no text, such as an icon. */
-  ariaLabel?: string
   disabled?: boolean
 }
+
+const themeOptions: ToggleOption<Theme>[] = [
+  { value: 'light', content: <SunIcon className="size-4" /> },
+  { value: 'dark', content: <MoonIcon className="size-4" /> },
+  { value: 'system', content: <MonitorIcon className="size-4" /> },
+]
 
 const languageOptions: ToggleOption<string>[] = [
   { value: 'vi', content: 'VN' },
@@ -384,7 +388,6 @@ function ToggleRow<Value extends string>({
           <ToggleGroupItem
             key={option.value}
             value={option.value}
-            aria-label={option.ariaLabel}
             disabled={option.disabled}
             className="h-full w-11 rounded-md px-0 text-xs font-semibold text-muted-foreground aria-pressed:text-foreground"
           >
@@ -403,19 +406,6 @@ function UserMenu() {
   const { theme, setTheme } = useTheme()
   const { t, i18n } = useTranslation()
   const [open, setOpen] = useState(false)
-  const themeOptions: ToggleOption<Theme>[] = [
-    {
-      value: 'light',
-      content: <SunIcon className="size-4" />,
-      ariaLabel: t('shared.theme.light'),
-    },
-    { value: 'dark', content: <MoonIcon className="size-4" />, ariaLabel: t('shared.theme.dark') },
-    {
-      value: 'system',
-      content: <MonitorIcon className="size-4" />,
-      ariaLabel: t('shared.theme.system'),
-    },
-  ]
 
   return (
     <Popover open={open} onOpenChange={setOpen}>

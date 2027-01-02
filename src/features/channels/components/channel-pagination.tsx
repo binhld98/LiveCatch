@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 import { Button } from '@/components/ui/button.tsx'
 
 type ChannelPaginationProps = {
@@ -7,6 +9,8 @@ type ChannelPaginationProps = {
 }
 
 export function ChannelPagination({ page, pageCount, onPageChange }: ChannelPaginationProps) {
+  const { t } = useTranslation()
+
   function goTo(nextPage: number) {
     onPageChange(nextPage)
     window.scrollTo(0, 0)
@@ -20,10 +24,10 @@ export function ChannelPagination({ page, pageCount, onPageChange }: ChannelPagi
         disabled={page <= 1}
         onClick={() => goTo(page - 1)}
       >
-        Previous
+        {t('channels.list.previous')}
       </Button>
       <span className="text-sm text-muted-foreground">
-        Page {page} of {pageCount}
+        {t('channels.list.pageOf', { page, total: pageCount })}
       </span>
       <Button
         variant="outline"
@@ -31,7 +35,7 @@ export function ChannelPagination({ page, pageCount, onPageChange }: ChannelPagi
         disabled={page >= pageCount}
         onClick={() => goTo(page + 1)}
       >
-        Next
+        {t('channels.list.next')}
       </Button>
     </div>
   )

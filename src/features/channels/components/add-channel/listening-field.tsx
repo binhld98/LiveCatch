@@ -28,10 +28,8 @@ export function ListeningField({ checked, onCheckedChange, refusal }: ListeningF
           onCheckedChange={onCheckedChange}
         />
         <FieldContent>
-          <FieldLabel htmlFor={id}>Start listening</FieldLabel>
-          <FieldDescription>
-            LiveCatch records every broadcast while listening is on.
-          </FieldDescription>
+          <FieldLabel htmlFor={id}>{t('channels.actions.startListening')}</FieldLabel>
+          <FieldDescription>{t('channels.addForm.listeningHint')}</FieldDescription>
         </FieldContent>
       </Field>
       {refusal !== null && (

@@ -3,6 +3,7 @@ import { cn } from 'cn'
 import { debounce, noop } from 'es-toolkit'
 import { type ChangeEvent, type ReactNode, useEffect, useId, useState } from 'react'
 import { Controller, FormProvider, useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
 
 import { Field, FieldLabel } from '@/components/ui/field.tsx'
@@ -17,9 +18,7 @@ import { ChannelLookup } from './channel-lookup.tsx'
 import { ListeningField } from './listening-field.tsx'
 
 const addChannelSchema = z.object({
-  link: z
-    .string()
-    .refine((text) => findChannelLink(text) !== null, 'Paste a TikTok or Douyin link.'),
+  link: z.string().refine((text) => findChannelLink(text) !== null),
   startListening: z.boolean(),
 })
 
@@ -34,6 +33,7 @@ type AddChannelFormProps = {
 }
 
 export function AddChannelForm({ onAdded, className, children }: AddChannelFormProps) {
+  const { t } = useTranslation()
   const id = useId()
   const form = useForm<AddChannelValues>({
     resolver: zodResolver(addChannelSchema),
@@ -106,15 +106,17 @@ export function AddChannelForm({ onAdded, className, children }: AddChannelFormP
       <form className="contents" noValidate onSubmit={(event) => void handleSubmit(save)(event)}>
         <div className={cn('flex flex-col gap-3', className)}>
           <Field>
-            <FieldLabel htmlFor={id}>Channel link</FieldLabel>
+            <FieldLabel htmlFor={id}>{t('channels.addForm.link')}</FieldLabel>
             <Input
               id={id}
               autoComplete="off"
-              placeholder="Paste a TikTok or Douyin link"
+              placeholder={t('channels.addForm.linkPlaceholder')}
               className="h-10"
               {...register('link', { onChange: handleChange })}
             />
-            {errors.link && <p className="text-sm text-destructive">{errors.link.message}</p>}
+            {errors.link && (
+              <p className="text-sm text-destructive">{t('channels.addForm.linkInvalid')}</p>
+            )}
           </Field>
           {link !== null && <ChannelLookup preview={preview} failed={lookupFailed} />}
           {preview && !preview.isInList && (
@@ -131,9 +133,7 @@ export function AddChannelForm({ onAdded, className, children }: AddChannelFormP
             />
           )}
           {add.isError && (
-            <p className="text-sm text-destructive">
-              The channel couldn&apos;t be added. Try again.
-            </p>
+            <p className="text-sm text-destructive">{t('channels.addForm.addFailed')}</p>
           )}
         </div>
         {children}

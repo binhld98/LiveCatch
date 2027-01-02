@@ -41,11 +41,6 @@ export const vi: Translation = {
       language: 'Ngôn ngữ',
       logOut: 'Đăng xuất',
     },
-    theme: {
-      light: 'Sáng',
-      dark: 'Tối',
-      system: 'Theo hệ thống',
-    },
     upgradeTitle: {
       listenerLimit: 'Đã đạt giới hạn kênh lắng nghe',
       noHoursLeft: 'Đã hết giờ ghi hình',
@@ -62,11 +57,86 @@ export const vi: Translation = {
     actions: {
       upgradePlan: 'Nâng cấp gói',
       maybeLater: 'Để sau',
+      cancel: 'Hủy',
+      tryAgain: 'Thử lại',
     },
   },
   channels: {
     page: {
       description: 'Thêm kênh và chọn kênh muốn lắng nghe.',
+    },
+    status: {
+      stopped: 'Đã ngừng',
+      listening: 'Đang lắng nghe',
+      recording: 'Đang ghi hình',
+    },
+    liveStatus: {
+      live: 'Đang live',
+      notLive: 'Không live',
+      unknown: 'Không rõ',
+    },
+    stopReason: {
+      hoursRanOut: 'Đã hết giờ ghi hình',
+      trialEnded: 'Gói dùng thử đã hết hạn',
+      planEnded: 'Gói của bạn đã hết hạn',
+      planChanged: 'Gói của bạn đã thay đổi',
+    },
+    lastChecked: {
+      justNow: 'Vừa kiểm tra',
+      ago: 'Kiểm tra {{value, relativetime}}',
+    },
+    actions: {
+      addChannel: 'Thêm kênh',
+      startListening: 'Bật lắng nghe',
+      stopListening: 'Ngừng lắng nghe',
+      stopRecording: 'Ngừng ghi hình',
+    },
+    card: {
+      openOn: 'Mở trên {{platform}}',
+      viewRecordings: 'Xem bản ghi',
+      remove: 'Xóa',
+      removeTitle: 'Xóa kênh này?',
+      removeBody: 'Các bản ghi vẫn được giữ đến khi hết hạn.',
+      removeRecordingBody:
+        'Các bản ghi vẫn được giữ đến khi hết hạn. Buổi đang ghi sẽ dừng ngay và lưu lại phần đã ghi.',
+      removeConfirm: 'Xóa kênh',
+      stopRecordingTitle: 'Ngừng ghi hình?',
+      stopRecordingBody:
+        'Buổi đang ghi sẽ dừng ngay và lưu lại phần đã ghi. Kênh cũng ngừng lắng nghe, nên các buổi live sau sẽ không được ghi cho đến khi bạn bật lắng nghe lại.',
+    },
+    addForm: {
+      link: 'Link kênh',
+      linkPlaceholder: 'Dán link TikTok hoặc Douyin',
+      linkInvalid: 'Vui lòng dán link TikTok hoặc Douyin hợp lệ.',
+      lookupFailed: 'Không nhận diện được kênh này. Vui lòng kiểm tra lại link.',
+      alreadyInList: 'Kênh này đã có trong danh sách.',
+      showInList: 'Xem trong danh sách',
+      listeningHint: 'LiveCatch tự động ghi lại mọi buổi live khi bật lắng nghe.',
+      addFailed: 'Không thể thêm kênh. Vui lòng thử lại.',
+    },
+    list: {
+      searchPlaceholder: 'Tìm theo tên hoặc username',
+      searchPlaceholderShort: 'Tên, username',
+      allStatuses: 'Mọi trạng thái',
+      previous: 'Trước',
+      next: 'Sau',
+      pageOf: 'Trang {{page}} / {{total}}',
+      emptyTitle: 'Chưa có kênh nào',
+      emptyBody: 'Thêm kênh để LiveCatch tự động ghi lại các buổi live khi bật lắng nghe.',
+      noMatchTitle: 'Không có kênh phù hợp',
+      noMatchBody: 'Thử từ khóa hoặc trạng thái khác.',
+      clearFilters: 'Xóa bộ lọc',
+      loadFailedTitle: 'Không tải được danh sách kênh',
+      loadFailedBody: 'Vui lòng kiểm tra kết nối mạng và thử lại.',
+    },
+    toast: {
+      added: 'Đã thêm kênh',
+      addedNotListening: 'Đã thêm kênh nhưng chưa thể bật lắng nghe.',
+      removed: 'Đã xóa kênh',
+      removeFailed: 'Không thể xóa kênh. Vui lòng thử lại.',
+      startListeningFailed: 'Không thể bật lắng nghe. Vui lòng thử lại.',
+      stopListeningFailed: 'Không thể ngừng lắng nghe. Vui lòng thử lại.',
+      stopRecordingFailed: 'Không thể ngừng ghi hình. Vui lòng thử lại.',
     },
   },
 }

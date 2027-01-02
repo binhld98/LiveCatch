@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 import { Badge } from '@/components/ui/badge.tsx'
 import { ChannelAvatar } from '@/features/channels/components/channel-avatar.tsx'
 import { ChannelIdentityLine } from '@/features/channels/components/channel-identity-line.tsx'
@@ -25,16 +27,19 @@ type ChannelStatusBadgeProps = {
 }
 
 function ChannelStatusBadge({ status }: ChannelStatusBadgeProps) {
+  const { t } = useTranslation()
+  const text = t(`channels.status.${status}`)
+
   switch (status) {
     case 'stopped':
-      return <Badge variant="outline">Stopped</Badge>
+      return <Badge variant="outline">{text}</Badge>
     case 'listening':
-      return <Badge variant="secondary">Listening</Badge>
+      return <Badge variant="secondary">{text}</Badge>
     case 'recording':
       return (
         <Badge variant="destructive">
           <span className="size-1.5 rounded-full bg-destructive" />
-          Recording
+          {text}
         </Badge>
       )
   }

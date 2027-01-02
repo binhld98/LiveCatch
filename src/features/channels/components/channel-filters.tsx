@@ -1,6 +1,7 @@
 import { debounce } from 'es-toolkit'
 import { SearchIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { Input } from '@/components/ui/input.tsx'
 import {
@@ -34,6 +35,7 @@ type ChannelSearchProps = {
 }
 
 function ChannelSearch({ q, onSearch }: ChannelSearchProps) {
+  const { t } = useTranslation()
   const isMobile = useIsMobile()
   const [text, setText] = useState(q)
   const [lastQ, setLastQ] = useState(q)
@@ -65,7 +67,11 @@ function ChannelSearch({ q, onSearch }: ChannelSearchProps) {
       <Input
         type="search"
         aria-label="Search channels"
-        placeholder={isMobile ? 'Name or username' : 'Search by name or username'}
+        placeholder={
+          isMobile
+            ? t('channels.list.searchPlaceholderShort')
+            : t('channels.list.searchPlaceholder')
+        }
         className="h-10 pl-9"
         value={text}
         onChange={(event) => setText(event.target.value)}
@@ -74,26 +80,27 @@ function ChannelSearch({ q, onSearch }: ChannelSearchProps) {
   )
 }
 
-const statusNames: Record<ChannelStatus | 'all', string> = {
-  all: 'All statuses',
-  stopped: 'Stopped',
-  listening: 'Listening',
-  recording: 'Recording',
-}
-
 type StatusSelectProps = {
   status: ChannelStatus | null
   onStatusChange: (status: ChannelStatus | null) => void
 }
 
 function StatusSelect({ status, onStatusChange }: StatusSelectProps) {
+  const { t } = useTranslation()
+  const statusNames: Record<ChannelStatus | 'all', string> = {
+    all: t('channels.list.allStatuses'),
+    stopped: t('channels.status.stopped'),
+    listening: t('channels.status.listening'),
+    recording: t('channels.status.recording'),
+  }
+
   return (
     <Select<ChannelStatus | 'all'>
       items={statusNames}
       value={status ?? 'all'}
       onValueChange={(value) => onStatusChange(value === 'all' ? null : value)}
     >
-      <SelectTrigger className="w-29 shrink-0 gap-1 data-[size=default]:h-10 md:w-35">
+      <SelectTrigger className="w-37 shrink-0 gap-1 data-[size=default]:h-10">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
