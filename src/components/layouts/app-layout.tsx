@@ -21,6 +21,7 @@ import {
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, useMatch } from 'react-router'
 
 import { Badge } from '@/components/ui/badge.tsx'
@@ -52,6 +53,7 @@ import {
 } from '@/components/ui/sidebar.tsx'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group.tsx'
 import { paths } from '@/config/paths.ts'
+import { setLanguage } from '@/lib/i18n.ts'
 import { usePlanUsage } from '@/lib/plan-usage.ts'
 import { type Theme, useTheme } from '@/stores/theme.tsx'
 import { closeUpgradeDialog, useUpgradeDialog } from '@/stores/upgrade-dialog.ts'
@@ -327,6 +329,7 @@ type ToggleOption<Value extends string> = {
   content: ReactNode
   /** For content with no text, such as an icon. */
   ariaLabel?: string
+  disabled?: boolean
 }
 
 const themeOptions: ToggleOption<Theme>[] = [
@@ -338,7 +341,7 @@ const themeOptions: ToggleOption<Theme>[] = [
 const languageOptions: ToggleOption<string>[] = [
   { value: 'vi', content: 'VN' },
   { value: 'en', content: 'EN' },
-  { value: 'zh', content: 'CN' },
+  { value: 'zh', content: 'CN', disabled: true },
 ]
 
 type ToggleRowProps<Value extends string> = {
@@ -379,6 +382,7 @@ function ToggleRow<Value extends string>({
             key={option.value}
             value={option.value}
             aria-label={option.ariaLabel}
+            disabled={option.disabled}
             className="h-full w-11 rounded-md px-0 text-xs font-semibold text-muted-foreground aria-pressed:text-foreground"
           >
             {option.content}
@@ -394,7 +398,7 @@ const rowClassName = 'h-10 justify-start gap-2 px-2 text-sm font-normal'
 // A Popover, not a Menu: the Theme and Language button groups don't fit a Menu's arrow-key rows.
 function UserMenu() {
   const { theme, setTheme } = useTheme()
-  const [language, setLanguage] = useState('en')
+  const { t, i18n } = useTranslation()
   const [open, setOpen] = useState(false)
 
   return (
@@ -439,9 +443,9 @@ function UserMenu() {
           options={themeOptions}
         />
         <ToggleRow
-          label="Language"
+          label={t('layout.language')}
           icon={LanguagesIcon}
-          value={language}
+          value={i18n.language}
           onValueChange={setLanguage}
           options={languageOptions}
         />
