@@ -1,6 +1,7 @@
 import { PlusIcon, XIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useFormState } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button.tsx'
 import {
@@ -48,31 +49,30 @@ type AddChannelPopupProps = {
 }
 
 function AddChannelDialog({ open, onOpenChange, onAdded }: AddChannelPopupProps) {
+  const { t } = useTranslation()
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger render={<Button className="h-10" />}>
         <PlusIcon />
-        Add channel
+        {t('channels.actions.addChannel')}
       </DialogTrigger>
       <DialogContent showCloseButton={false} className="sm:max-w-lg">
         <DialogHeader className="flex-row items-center justify-between">
-          <DialogTitle className="text-lg font-semibold">Add channel</DialogTitle>
+          <DialogTitle className="text-lg font-semibold">
+            {t('channels.actions.addChannel')}
+          </DialogTitle>
           <DialogClose
-            render={
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                className="-my-1.5 -mr-1.5"
-                aria-label="Close"
-              />
-            }
+            render={<Button variant="ghost" size="icon-sm" className="-my-1.5 -mr-1.5" />}
           >
             <XIcon />
           </DialogClose>
         </DialogHeader>
         <AddChannelForm onAdded={onAdded}>
           <DialogFooter>
-            <DialogClose render={<Button variant="outline" className="h-10" />}>Cancel</DialogClose>
+            <DialogClose render={<Button variant="outline" className="h-10" />}>
+              {t('shared.actions.cancel')}
+            </DialogClose>
             <AddButton />
           </DialogFooter>
         </AddChannelForm>
@@ -82,24 +82,21 @@ function AddChannelDialog({ open, onOpenChange, onAdded }: AddChannelPopupProps)
 }
 
 function AddChannelDrawer({ open, onOpenChange, onAdded }: AddChannelPopupProps) {
+  const { t } = useTranslation()
+
   return (
     <Drawer showSwipeHandle open={open} onOpenChange={onOpenChange}>
       <DrawerTrigger render={<Button className="h-10" />}>
         <PlusIcon />
-        Add channel
+        {t('channels.actions.addChannel')}
       </DrawerTrigger>
       <DrawerContent className="data-[swipe-axis=y]:[--drawer-content-max-height:85dvh]">
         <DrawerHeader className="flex-row items-center justify-between group-data-[swipe-axis=y]/drawer-popup:text-left">
-          <DrawerTitle className="text-lg font-semibold">Add channel</DrawerTitle>
+          <DrawerTitle className="text-lg font-semibold">
+            {t('channels.actions.addChannel')}
+          </DrawerTitle>
           <DrawerClose
-            render={
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                className="-my-1.5 -mr-1.5"
-                aria-label="Close"
-              />
-            }
+            render={<Button variant="ghost" size="icon-sm" className="-my-1.5 -mr-1.5" />}
           >
             <XIcon />
           </DrawerClose>
@@ -107,7 +104,9 @@ function AddChannelDrawer({ open, onOpenChange, onAdded }: AddChannelPopupProps)
         <AddChannelForm className="min-h-0 flex-1 overflow-y-auto p-4" onAdded={onAdded}>
           <DrawerFooter>
             <AddButton />
-            <DrawerClose render={<Button variant="outline" className="h-10" />}>Cancel</DrawerClose>
+            <DrawerClose render={<Button variant="outline" className="h-10" />}>
+              {t('shared.actions.cancel')}
+            </DrawerClose>
           </DrawerFooter>
         </AddChannelForm>
       </DrawerContent>
@@ -116,12 +115,13 @@ function AddChannelDrawer({ open, onOpenChange, onAdded }: AddChannelPopupProps)
 }
 
 function AddButton() {
+  const { t } = useTranslation()
   const { isSubmitting } = useFormState()
 
   return (
     <Button type="submit" className="h-10" disabled={isSubmitting}>
       {isSubmitting && <Spinner />}
-      Add channel
+      {t('channels.actions.addChannel')}
     </Button>
   )
 }

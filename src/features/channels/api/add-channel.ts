@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 
 import { api } from '@/lib/api-client.ts'
+import { i18n } from '@/lib/i18n.ts'
 import { getPlanUsageQueryOptions } from '@/lib/plan-usage.ts'
 import type { MutationConfig } from '@/lib/react-query.ts'
 import type { AddChannelRequest, AddChannelResult } from '@/types/api.ts'
@@ -28,7 +29,9 @@ export function useAddChannel({ mutationConfig }: UseAddChannelOptions = {}) {
         queryClient.invalidateQueries({ queryKey: getChannelListQueryOptions().queryKey }),
         queryClient.invalidateQueries({ queryKey: getPlanUsageQueryOptions().queryKey }),
       ])
-      toast(result.refusalCode ? "Channel added. Listening couldn't start." : 'Channel added')
+      toast(
+        i18n.t(result.refusalCode ? 'channels.toast.addedNotListening' : 'channels.toast.added'),
+      )
       await onSuccess?.(result, ...args)
     },
     mutationFn: addChannel,

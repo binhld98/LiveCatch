@@ -49,6 +49,7 @@
         "src/config/**",
         "src/hooks/**",
         "src/lib/**",
+        "src/locales/**",
         "src/stores/**",
         "src/testing/mocks/**",
         "src/types/**",

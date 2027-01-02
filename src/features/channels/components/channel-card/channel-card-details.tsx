@@ -1,20 +1,14 @@
 import type { LucideIcon } from 'lucide-react'
 import { ClockIcon, InfoIcon, RadioIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { Badge } from '@/components/ui/badge.tsx'
 import { useMinuteClock } from '@/features/channels/hooks/use-minute-clock.ts'
-import { checkedAgo } from '@/features/channels/utils/last-checked.ts'
-import type { Channel, LiveStatus, StopReason } from '@/types/api.ts'
+import { lastChecked } from '@/features/channels/utils/last-checked.ts'
+import type { Channel, LiveStatus } from '@/types/api.ts'
 
 const dash = <span className="text-muted-foreground">—</span>
-
-const stopReasonText: Record<StopReason, string> = {
-  hoursRanOut: 'Recording hours ran out',
-  trialEnded: 'Your trial ended',
-  planEnded: 'Your plan ended',
-  planChanged: 'Your plan changed',
-}
 
 type DetailLineProps = {
   icon: LucideIcon
@@ -37,6 +31,7 @@ type ChannelCardDetailsProps = {
 }
 
 export function ChannelCardDetails({ channel }: ChannelCardDetailsProps) {
+  const { t } = useTranslation()
   const { lastCheckedAt, liveStatus, broadcastTitle, stopReason } = channel
 
   return (
@@ -58,7 +53,7 @@ export function ChannelCardDetails({ channel }: ChannelCardDetailsProps) {
         {stopReason === null ? (
           dash
         ) : (
-          <span className="min-w-0 truncate">{stopReasonText[stopReason]}</span>
+          <span className="min-w-0 truncate">{t(`channels.stopReason.${stopReason}`)}</span>
         )}
       </DetailLine>
     </dl>
@@ -71,11 +66,15 @@ type LastCheckedProps = {
 
 // Its own component, so the minute clock re-renders only this text, not the card.
 function LastChecked({ lastCheckedAt }: LastCheckedProps) {
+  const { t } = useTranslation()
   const now = useMinuteClock()
+  const checked = lastChecked(lastCheckedAt, now)
 
   return (
     <time dateTime={lastCheckedAt} className="min-w-0 truncate">
-      {checkedAgo(lastCheckedAt, now)}
+      {checked
+        ? t('channels.lastChecked.ago', { value: -checked.count, range: checked.unit })
+        : t('channels.lastChecked.justNow')}
     </time>
   )
 }
@@ -85,15 +84,18 @@ type LiveStatusBadgeProps = {
 }
 
 function LiveStatusBadge({ liveStatus }: LiveStatusBadgeProps) {
+  const { t } = useTranslation()
+  const text = t(`channels.liveStatus.${liveStatus}`)
+
   switch (liveStatus) {
     case 'live':
-      return <Badge>Live</Badge>
+      return <Badge>{text}</Badge>
     case 'notLive':
-      return <Badge variant="outline">Not live</Badge>
+      return <Badge variant="outline">{text}</Badge>
     case 'unknown':
       return (
         <Badge variant="outline" className="border-dashed border-muted-foreground/50">
-          Unknown
+          {text}
         </Badge>
       )
   }

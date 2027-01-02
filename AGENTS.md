@@ -38,6 +38,7 @@ src/
   config/           env.ts and paths.ts
   hooks/            generic hooks
   lib/              preconfigured third-party libraries and global server data
+  locales/          the app's text, one file per language
   types/            shared TypeScript types
   utils/            pure helper functions
   stores/           application state stores
@@ -112,7 +113,17 @@ Copy the shape of `get-channel-list.ts` for a query and `start-listening.ts` for
 - Keep code, styles and state close to where they're used. A family of components gets its own folder.
 - Add generic components to `components/ui/` with the shadcn CLI, or wrap a third-party one there when shadcn has none.
 - `children` is the most basic optimization: it doesn't re-render when the wrapper's state changes.
-- For accessibility, add only an `aria-label` on elements with no visible text, so tests can find them with `getByRole`.
+- Add an `aria-label` only when a test needs it to find an element with `getByRole`. Reuse text already on screen, such as a tooltip, or else write it in English with no translation key.
+
+## Translation
+
+UI text lives in `locales/en.ts` and `locales/vi.ts`, and every key exists in both.
+
+- Keys are `shared.<block>.<key>` for App and Shared text, and `<feature>.<block>.<key>` for a feature's text. Keep every key at three levels, no flatter and no deeper.
+- A feature uses only its own keys and `shared`.
+- Each set of API codes gets its own block with the codes as keys, such as ``t(`channels.status.${status}`)``.
+- Reserve `_` in keys for i18next suffixes, such as `_one` and `_other`.
+- Components get text from `useTranslation`. Code outside components, such as a toast in `api/`, calls `i18n.t` at the moment it shows the text, so the text follows the current language.
 
 ## Errors
 

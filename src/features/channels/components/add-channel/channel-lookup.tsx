@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 import { Badge } from '@/components/ui/badge.tsx'
 import { Skeleton } from '@/components/ui/skeleton.tsx'
 import { paths } from '@/config/paths.ts'
@@ -14,6 +16,8 @@ type ChannelLookupProps = {
 }
 
 export function ChannelLookup({ preview, failed }: ChannelLookupProps) {
+  const { t } = useTranslation()
+
   if (preview) {
     return (
       <>
@@ -23,11 +27,7 @@ export function ChannelLookup({ preview, failed }: ChannelLookupProps) {
     )
   }
   if (failed) {
-    return (
-      <p className="text-sm text-destructive">
-        We couldn&apos;t recognize this channel. Check the link.
-      </p>
-    )
+    return <p className="text-sm text-destructive">{t('channels.addForm.lookupFailed')}</p>
   }
   return <ChannelPreviewPlaceholder />
 }
@@ -37,17 +37,22 @@ type ChannelPreviewProps = {
 }
 
 function AlreadyInList({ preview }: ChannelPreviewProps) {
+  const { t } = useTranslation()
   const search = encodeURIComponent(accountName(preview) ?? preview.name)
 
   return (
     <p className="text-sm text-destructive">
-      This channel is already in your list.{' '}
-      <NewTabLink to={`${paths.channels.getHref()}?q=${search}`}>Show in list</NewTabLink>
+      {t('channels.addForm.alreadyInList')}{' '}
+      <NewTabLink to={`${paths.channels.getHref()}?q=${search}`}>
+        {t('channels.addForm.showInList')}
+      </NewTabLink>
     </p>
   )
 }
 
 function ChannelPreviewCard({ preview }: ChannelPreviewProps) {
+  const { t } = useTranslation()
+
   return (
     <div className="flex items-center gap-3 rounded-xl border p-3">
       <ChannelAvatar name={preview.name} avatarUrl={preview.avatarUrl} />
@@ -55,17 +60,14 @@ function ChannelPreviewCard({ preview }: ChannelPreviewProps) {
         <p className="truncate font-semibold">{preview.name}</p>
         <ChannelIdentityLine platform={preview.platform} username={preview.username} />
       </div>
-      {preview.isLive && <Badge>Live</Badge>}
+      {preview.isLive && <Badge>{t('channels.liveStatus.live')}</Badge>}
     </div>
   )
 }
 
 function ChannelPreviewPlaceholder() {
   return (
-    <div
-      aria-label="Looking up the channel"
-      className="flex items-center gap-3 rounded-xl border p-3"
-    >
+    <div className="flex items-center gap-3 rounded-xl border p-3">
       <Skeleton className="size-12 rounded-full" />
       <div className="flex flex-1 flex-col gap-2">
         <Skeleton className="h-3.5 w-[55%]" />

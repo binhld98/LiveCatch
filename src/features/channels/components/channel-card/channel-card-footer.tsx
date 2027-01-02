@@ -1,6 +1,7 @@
 import { cn } from 'cn'
 import { ExternalLinkIcon, TrashIcon, VideoIcon } from 'lucide-react'
 import type { ReactElement, ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
 import { Button, buttonVariants } from '@/components/ui/button.tsx'
@@ -36,6 +37,7 @@ type ChannelCardFooterProps = {
 }
 
 export function ChannelCardFooter({ channel, onStopRecording, onRemove }: ChannelCardFooterProps) {
+  const { t } = useTranslation()
   // cn, as in Button: buttonVariants alone keeps the base's transparent border and 32px size.
   const linkClassName = cn(
     buttonVariants({ variant: 'outline', size: 'icon' }),
@@ -47,7 +49,7 @@ export function ChannelCardFooter({ channel, onStopRecording, onRemove }: Channe
       <ListeningButton channel={channel} onStopRecording={onStopRecording} />
       <div className="grid grid-cols-3 gap-1">
         <IconAction
-          label={`Open on ${platformNames[channel.platform]}`}
+          label={t('channels.card.openOn', { platform: platformNames[channel.platform] })}
           render={
             <a
               href={channel.profileUrl}
@@ -60,7 +62,7 @@ export function ChannelCardFooter({ channel, onStopRecording, onRemove }: Channe
           <ExternalLinkIcon />
         </IconAction>
         <IconAction
-          label="View recordings"
+          label={t('channels.card.viewRecordings')}
           render={
             <Link
               to={`/recordings?channel=${encodeURIComponent(channel.id)}`}
@@ -71,7 +73,7 @@ export function ChannelCardFooter({ channel, onStopRecording, onRemove }: Channe
           <VideoIcon />
         </IconAction>
         <IconAction
-          label="Remove"
+          label={t('channels.card.remove')}
           render={
             <Button
               variant="outline"
